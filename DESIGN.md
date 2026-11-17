@@ -165,6 +165,15 @@ Shadows are layered: an ambient hairline plus a long, soft directional shadow ti
 paper's brown. Sheets lift slightly on hover (fine pointers only). Rotations stay within ±2°.
 On phones the tilt is halved, and body text is never rotated.
 
+Two deliberate exceptions, both on loose sheets the visitor handles:
+
+- **Model track** (`js/ml-track.js`): sheets fan in 3D with `rotateY` up to 16° per card (8° on
+  phones) and fall back in depth. Their Z tilt stays within ±1.5°.
+- **Scratchbook desk** (`js/desk.js`): sheet tilts go to ±2.4° in the pile (halved for back sheets,
+  about a third for the front one). Pinned scraps and sticky notes on a sheet go to ±3.2°.
+
+Text on those sheets is rotated with its sheet; it is never rotated on its own.
+
 ## Components
 
 ### Section head (`.sec-head`)
@@ -233,7 +242,8 @@ motion shows the finished drawing.
 - Don't invent results, dates, measurements or builds. Nothing physical has been built yet.
 - Don't add paragraphs where a figure would do.
 - Don't use red and blue on the same element, or use colour as the only signal.
-- Don't rotate body text, or rotate anything by more than 2°.
+- Don't rotate body text on its own, or rotate anything by more than 2° outside the two exceptions
+  under Elevation & depth.
 - Don't add a font, a framework or a bundler.
 
 ## Interface rules (Vercel Web Interface Guidelines, as applied here)
@@ -244,7 +254,8 @@ motion shows the finished drawing.
   tap-highlight tinted to the brand.
 - **State:**
   - Tabs follow the APG pattern.
-  - Drag and swipe in the scratchbook have button and keyboard equivalents.
+  - Drag and swipe on the model track and the scratchbook desk have button and keyboard
+    equivalents (track: arrow buttons, ←/→, Home/End; desk: tabs, the index list, arrow keys).
   - Async text uses polite `aria-live`.
 - **Layout:**
   - No horizontal page scroll; wide drawings scroll inside their own region.

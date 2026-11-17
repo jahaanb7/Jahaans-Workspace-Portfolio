@@ -62,13 +62,16 @@ if (orbital) whenNear(orbital, () => {
 const bench = document.getElementById('workbench');
 if (bench) safe('workbench', () => initWorkbench(bench, { whenNear, loadRoughNotation }));
 
-// The scratchbook loads when the section is about to be seen.
-const nb = document.getElementById('notebook');
-if (nb) {
-  const start = () => import('./notebook.js').then((m) => m.initNotebook(nb)).catch((err) => console.warn('scratchbook unavailable', err));
-  if (/^#(notebook|xp-)/.test(location.hash)) start();
-  else whenNear(nb, start, '900px 0px');
-}
+// The model sheets: dealt across the desk as the section pins. Started at load, not
+// lazily: the pin adds scroll length, and adding it later would shift every anchor below.
+const mlTrack = document.querySelector('[data-ml-track]');
+if (mlTrack) import('./ml-track.js').then((m) => m.initTrack(mlTrack)).catch((err) => console.warn('model track unavailable', err));
+
+// The scratchbook desk: loose sheets, picked up and dragged (js/desk.js).
+const desk = document.querySelector('[data-desk]');
+// Started at load too: the pile is shorter than the stacked sheets, and changing that
+// later would move the anchors below it.
+if (desk) import('./desk.js').then((m) => m.initDesk(desk)).catch((err) => console.warn('scratchbook unavailable', err));
 
 // Scroll motion on tablets and desktops without reduced motion; motion.js checks again.
 import('./motion.js').then((m) => m.initMotion()).catch((err) => console.warn('motion unavailable', err));

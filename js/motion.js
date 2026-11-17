@@ -5,8 +5,8 @@
 // is back to its static layout.
 //
 // Lead moment: the workbench line studies plot themselves in (js/workbench.js, CSS only).
-// Supporting: the Orion print (hero.js, its own loop) and the scratchbook page turn
-// (notebook.js, explicit input only). Secondary: fluid frames follow scroll, prints drift slightly.
+// Supporting: the Orion print (hero.js, its own loop), the model track (ml-track.js)
+// and the scratchbook desk (desk.js, explicit input only). Secondary: fluid frames follow scroll, prints drift slightly.
 
 export const MOTION = {
   fast: 0.18,
@@ -31,6 +31,28 @@ function script(src) {
   });
 }
 
+// Scroll the page through Lenis when it is running, so the two never fight.
+let lenisRef = null;
+export function scrollToY(y, instant = false) {
+  if (lenisRef) lenisRef.scrollTo(y, { immediate: instant, duration: instant ? 0 : 0.8 });
+  else window.scrollTo({ top: y, behavior: instant ? 'auto' : 'smooth' });
+}
+
+// One shared load of GSAP + ScrollTrigger (+ Lenis) for everything that needs them.
+let vendorLoad = null;
+export function loadGsap() {
+  vendorLoad ??= (async () => {
+    if (!window.gsap) {
+      await script('gsap-3.12.5.min.js');
+      await script('ScrollTrigger-3.12.5.min.js');
+    }
+    if (!window.Lenis) await script('lenis-1.1.20.min.js').catch(() => {});
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    return window.gsap;
+  })();
+  return vendorLoad;
+}
+
 export async function initMotion() {
   if (!window.matchMedia(MOTION.query).matches) {
     // Load later if the window grows into the desktop layout.
@@ -39,13 +61,8 @@ export async function initMotion() {
     mq.addEventListener('change', once);
     return;
   }
-  if (!window.gsap) {
-    await script('gsap-3.12.5.min.js');
-    await script('ScrollTrigger-3.12.5.min.js');
-  }
-  if (!window.Lenis) await script('lenis-1.1.20.min.js').catch(() => {});
+  await loadGsap();
   const { gsap, ScrollTrigger } = window;
-  gsap.registerPlugin(ScrollTrigger);
   gsap.defaults({ ease: MOTION.ease, duration: MOTION.reveal });
 
   const mm = gsap.matchMedia();
@@ -56,10 +73,11 @@ export async function initMotion() {
     if (!window.Lenis) return;
     const lenis = new window.Lenis({ lerp: 0.1, anchors: { offset: -64 }, prevent: (n) => n.closest?.('.nav, .sheet-scroll, [data-lenis-prevent]') });
     lenis.on('scroll', ScrollTrigger.update);
+    lenisRef = lenis;
     const tick = (t) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
-    return () => { gsap.ticker.remove(tick); lenis.destroy(); };
+    return () => { gsap.ticker.remove(tick); lenis.destroy(); lenisRef = null; };
   });
 
   /* Section titles blur in word by word (react-bits BlurText, rebuilt on GSAP). */

@@ -8,7 +8,7 @@
 //   <!-- catalogue:status:<projectId>:start --> ... :end -->   status / milestone / next step
 //   <!-- catalogue:svg:<file>:start --> ... :end -->           inline copy of assets/drawings/<file>.svg
 //   <!-- catalogue:sketch:<file>:start --> ... :end -->        inline copy of assets/sketches/<file>.svg
-//   <!-- catalogue:notebook:start --> ... :end -->             experiment notebook (reading view markup)
+//   <!-- catalogue:notebook:start --> ... :end -->             the scratchbook desk (loose sheets)
 //   <!-- catalogue:writing:start --> ... :end -->              writing contents spread
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -25,7 +25,7 @@ const skills = await readJson('data/skills.json');
 const esc = (s = '') => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-const safeUrl = (u = '') => (/^(https:\/\/|projects\/|assets\/|#)/.test(u) ? esc(u) : '');
+const safeUrl = (u = '') => (/^(https:\/\/|projects\/|models\/|assets\/|#)/.test(u) ? esc(u) : '');
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const fmtDate = (iso, short = false) => {
@@ -72,63 +72,89 @@ function figureHtml(f, n) {
             </figure>`;
 }
 
+// The scratchbook is a desk: one loose sheet per experiment. With JS on wide screens
+// (js/desk.js) the sheets lie in a pile and can be picked up, dragged and put down;
+// without it they stack down the page. Pile positions come from experiments[].desk.
+function sheetFigure(f) {
+  if (f.type === 'code') {
+    return `<figure class="ds-print ds-code">
+                <pre tabindex="0" aria-label="${esc(f.lang)} source from ${esc(f.file)}"><code>${esc(f.code)}</code></pre>
+                <figcaption><span class="mono">${esc(f.file)}</span></figcaption>
+              </figure>`;
+  }
+  return `<figure class="ds-print">
+                <img src="${safeUrl(f.src)}" width="${f.width}" height="${f.height}" alt="${esc(f.alt)}" loading="lazy" decoding="async">
+                <figcaption>${esc(f.caption)}</figcaption>
+              </figure>`;
+}
+
 function notebookHtml() {
-  const contents = experiments.map((x, i) => {
+  const total = String(experiments.length).padStart(2, '0');
+  const sheets = experiments.map((x, i) => {
     const p = byId.get(x.projectId);
-    return `<li><a href="#xp-${esc(p.id)}" data-xp-link="${esc(p.id)}"><span class="toc-no">${i + 1}</span><span class="toc-title">${esc(p.title)}</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-meta">${esc(x.kicker)}</span></a></li>`;
-  }).join('\n            ');
-  const articles = experiments.map((x, i) => {
-    const p = byId.get(x.projectId);
-    const n = i + 1;
+    const nn = String(i + 1).padStart(2, '0');
+    const d = x.desk || {};
     const sketch = x.sketch ? `
-              <figure class="xp-sketch">
+              <figure class="ds-print ds-sketch">
                 ${readFileSync(path.join(root, 'assets/sketches', `${x.sketch}.svg`), 'utf8').trim()}
                 <figcaption>${esc(x.sketchCaption || '')}</figcaption>
               </figure>` : '';
-    const nn = String(n).padStart(2, '0');
-    const total = String(experiments.length).padStart(2, '0');
-    return `
-          <article class="xp" id="xp-${esc(p.id)}" data-xp="${esc(p.id)}" data-tab="${esc(x.tab || p.title)}" data-layout="${esc(x.layout || 'plain')}" aria-labelledby="xp-${esc(p.id)}-title">
-            <div class="xp-a">
-              <p class="xp-kicker"><span class="xp-no">Experiment ${nn}</span> / ${esc(x.kicker)}</p>
-              <h3 id="xp-${esc(p.id)}-title">${esc(x.headline || p.title)}</h3>
-              <p class="xp-sub">${esc(p.title)}</p>
-              <p class="xp-q">${esc(p.question)}</p>
-              <p class="xp-desc">${esc(x.explanation)}</p>${x.equation ? `
-              <p class="xp-eq" aria-label="Equation: ${esc(x.equation)}">${esc(x.equation)}</p>` : ''}
-              <p class="xp-tags" translate="no">${x.tools.map(esc).join(' / ')}</p>
-              <div class="xp-foot">
-                <span class="xp-state"><span class="dot" aria-hidden="true"></span>${esc(p.status)}</span>
-                ${p.repoUrl ? `<a class="xp-open-link" href="${safeUrl(p.repoUrl)}">Open the project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>` : ''}
-              </div>
-              <p class="xp-folio mono" aria-hidden="true">${nn} / ${total}</p>
-            </div>
-            <div class="xp-b" data-figs="${1 + (x.sketch ? 1 : 0) + (x.gallery || []).length}">
-              ${figureHtml(x.figure, n)}${sketch}${(x.gallery || []).map((g) => `
-              <figure class="xp-fig xp-more">
+    const extras = (x.gallery || []).slice(0, 2).map((g, k) => `
+              <figure class="ds-print ds-small ds-small-${k + 1}">
                 <img src="${safeUrl(g.src)}" width="${g.width}" height="${g.height}" alt="${esc(g.alt)}" loading="lazy" decoding="async">
                 <figcaption>${esc(g.caption)}</figcaption>
-              </figure>`).join('')}${x.note ? `
-              <p class="hand xp-note">${esc(x.note)}</p>` : ''}
-              <p class="xp-obs">${esc(x.observation)}</p>${x.openQuestion ? `
-              <p class="xp-openq"><span class="mono">Open question</span> ${esc(x.openQuestion)}</p>` : ''}
+              </figure>`).join('');
+    return `
+          <article class="dsheet" id="xp-${esc(p.id)}" data-sheet="${i}" style="--rot:${d.rot ?? 0}deg;--x:${d.x ?? 0}%;--y:${d.y ?? 0}px" aria-labelledby="xp-${esc(p.id)}-title">
+            <p class="ds-tab"><button type="button" class="ds-grab" data-grab aria-label="Pick up ${esc(p.title)}"><span class="ds-no">${nn}</span> ${esc(x.tab || p.title)}</button><span class="ds-tape" aria-hidden="true"></span></p>
+            <div class="ds-body">
+              <div class="ds-words">
+                <p class="xp-kicker"><span class="xp-no">Experiment ${nn}</span> / ${esc(x.kicker)}</p>
+                <h3 id="xp-${esc(p.id)}-title">${esc(x.headline || p.title)}</h3>
+                <p class="ds-sub">${esc(p.title)}</p>
+                <p class="ds-q">${esc(p.question)}</p>
+                <p class="ds-desc">${esc(x.explanation)}</p>${x.equation ? `
+                <p class="ds-eq" aria-label="Equation: ${esc(x.equation)}">${esc(x.equation)}</p>` : ''}
+                <p class="ds-tags mono" translate="no">${x.tools.map(esc).join(' / ')}</p>
+                <p class="ds-foot"><span class="status" data-status="${esc(p.status)}">${esc(p.status)}</span>${x.link ? ` <a class="ds-link" href="${safeUrl(x.link.href)}">${esc(x.link.label)} <span aria-hidden="true">→</span></a>` : ''}${p.repoUrl ? ` <a class="ds-link" href="${safeUrl(p.repoUrl)}">Source <span aria-hidden="true">↗</span></a>` : ''}</p>
+                <div class="ds-notes">
+                  <div class="ds-scrap">
+                    <p>${esc(x.observation)}</p>${x.note ? `
+                    <p class="hand">${esc(x.note)}</p>` : ''}
+                  </div>${x.openQuestion ? `
+                  <p class="ds-sticky"><span class="mono">Still asking</span> ${esc(x.openQuestion)}</p>` : ''}
+                </div>
+              </div>
+              <div class="ds-pinboard" data-prints="${(x.sketch ? 1 : 0) + Math.min(2, (x.gallery || []).length)}">
+              ${sheetFigure(x.figure)}${sketch}${extras}
+              </div>
             </div>
+            <p class="ds-folio mono" aria-hidden="true">${nn} / ${total}</p>
           </article>`;
   }).join('');
+  const index = experiments.map((x, i) => {
+    const p = byId.get(x.projectId);
+    return `<li><a href="#xp-${esc(p.id)}" data-pick-sheet="${i}"><span class="ds-no">${String(i + 1).padStart(2, '0')}</span> ${esc(p.title)}</a></li>`;
+  }).join('\n              ');
   const qs = nextQuestions.map((q) => `<li>${esc(q)}</li>`).join('\n              ');
   return `
-        <div class="reading" id="notebook-reading" data-reading>
-          <nav class="reading-contents" aria-label="Experiments in this notebook">
-            <p class="mono">Contents</p>
-            <ol>
-            ${contents}
-            </ol>
-          </nav>${articles}
-          <aside class="xp-open" aria-labelledby="open-q-title">
-            <h3 id="open-q-title">Open questions</h3>
-            <ol>
+        <div class="desk" data-desk>
+          <p class="desk-hint hand" aria-hidden="true">pick one up ↘</p>
+          <div class="desk-pile" data-desk-pile>${sheets}
+          </div>
+          <aside class="desk-side">
+            <nav class="desk-index" aria-label="Sheets on the desk">
+              <p class="mono">On the desk</p>
+              <ol>
+              ${index}
+              </ol>
+            </nav>
+            <section class="desk-open" aria-labelledby="open-q-title">
+              <h3 id="open-q-title" class="mono">Questions I haven&rsquo;t answered</h3>
+              <ol>
               ${qs}
-            </ol>
+              </ol>
+            </section>
           </aside>
         </div>`;
 }
