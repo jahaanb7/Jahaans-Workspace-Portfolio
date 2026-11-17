@@ -39,8 +39,6 @@ Downloaded once, resized and converted to WebP. `Galileo_moon_phases.jpg` (Commo
 | Newsreader (text cut, plus display roman and italic instanced at opsz 60 from [google/fonts](https://github.com/google/fonts/tree/main/ofl/newsreader)) | SIL OFL 1.1 (`OFL-newsreader.txt`) | `assets/fonts/` |
 | Caveat | SIL OFL 1.1 | `assets/fonts/` (`OFL-caveat.txt`) |
 | Suzanne mesh | Blender Foundation test model | via the Rasterix repository |
-| `data/ml/house_prices.csv` (500 rows) | Copied from Jahaan's Machine-Learning-Models repository; the original source of the data is not recorded there | `models/`, model track |
-| `data/ml/HeartDisease.csv` (270 rows, 13 measurements) | Copied from the same repository; its columns and size match the UCI Statlog (Heart) dataset, but the repository does not say where it came from | `models/`, model track |
 
 The print-pile interaction is an original re-implementation of the idea in Codrops' StackMotionHoverEffects; no code or artwork from that demo is included.
 
@@ -50,4 +48,3 @@ The print-pile interaction is an original re-implementation of the idea in Codro
 | --- | --- |
 | [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) (Vercel Web Interface Guidelines) | Accessibility, focus, targets, motion and typography rules; see `DESIGN.md` |
 | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | The `DESIGN.md` format (Google Stitch): tokens in front matter, then rules. No design was copied |
-| Codrops, "Exploring 3D Image Rotations on Scroll"; Jairus Joer, "Delightful animations I: gallery" | The model track's perspective wrapper and pinned horizontal motion (`js/ml-track.js`); no code copied. See `review/creative-direction.md` |

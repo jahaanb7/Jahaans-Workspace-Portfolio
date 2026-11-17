@@ -11,7 +11,7 @@
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jahaan’s Workspace">
-  <meta property="og:description" content="I build things to find out how they work: renderers, simulations, small ML models and a rocket that is still on paper.">
+  <meta property="og:description" content="A maker driven by endless questions about how things work.">
   <meta property="og:url" content="https://jahaanbhavsar.vercel.app/">
   <meta property="og:image" content="https://jahaanbhavsar.vercel.app/assets/images/hero-orion.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -36,7 +36,6 @@
         <ul>
           <li><a href="#investigations">Investigations</a></li>
           <li><a href="#workbench">Workbench</a></li>
-          <li><a href="#models">Models</a></li>
           <li><a href="#notebook">Scratchbook</a></li>
           <li><a href="#writing">Writing</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -60,7 +59,7 @@
           <div class="wrap hero-copy">
             <p class="hero-kicker mono">Jahaan Bhavsar · student engineer</p>
             <h1 id="hero-title"><span class="line"><span>Jahaan’s</span></span> <span class="line"><span><em class="mark-word">Workspace</em></span></span></h1>
-            <p class="lede">I build things to find out how they work. Mostly renderers and simulations, plus a rocket that is still on paper.</p>
+            <p class="lede">A maker driven by his endless questions about how things work.</p>
             <div class="actions">
               <a class="btn btn-ink" href="#investigations">See the work <span aria-hidden="true">↓</span></a>
               <a class="btn" href="https://github.com/jahaanb7">GitHub <span aria-hidden="true">↗</span></a>
@@ -99,7 +98,7 @@
           <header class="ras-head">
             <div>
               <p class="ras-kicker mono"><span translate="no">Rasterix</span></p>
-              <h3 class="ras-title" id="rasterix-title">Triangles to pixels, <em>all on the CPU.</em></h3>
+              <h3 class="ras-title" id="rasterix-title">Triangles in. <em>Worlds out.</em></h3>
             </div>
             <p class="ras-spec mono" translate="no">Java</p>
           </header>
@@ -308,7 +307,7 @@
           <header class="ras-head fl-head">
             <div>
               <p class="ras-kicker mono">Fluid simulation</p>
-              <h3 class="ras-title" id="fluid-title">Particles that <em>act like water.</em></h3>
+              <h3 class="ras-title" id="fluid-title">Small rules. <em>Fluid behaviour.</em></h3>
             </div>
             <div class="fl-side">
               <p class="fl-lede">How local particle interactions become fluid motion: smoothed particle hydrodynamics in C++, running here as WebAssembly.</p>
@@ -345,7 +344,7 @@
           </figure>
 
           <div class="fl-foot">
-            <p class="hand fl-note">each particle only listens to its neighbours</p>
+            <p class="hand fl-note">The interesting part happens between the particles.</p>
             <div class="fl-meta">
               <!-- catalogue:status:fluid-simulation:start --><p class="slip"><span class="status" data-status="Working prototype">Working prototype</span> <span class="slip-date">updated <time datetime="2026-04-24">Apr 2026</time></span></p><!-- catalogue:status:fluid-simulation:end -->
               <div class="actions">
@@ -354,7 +353,7 @@
               </div>
             </div>
           </div>
-          <p class="fl-tail mono">Change the radius to see which particles count as neighbours.</p>
+          <p class="fl-tail mono">Change the radius. See who counts.</p>
         </div>
       </article>
     </section>
@@ -365,9 +364,9 @@
         <header class="sec-head">
           <div>
             <p class="eyebrow"><span class="sec-no">02</span> Workbench</p>
-            <h2 class="display-title" id="bench-title">Hardware, <em>mostly on paper so far.</em></h2>
+            <h2 class="display-title" id="bench-title">Code meets <em>the physical world.</em></h2>
           </div>
-          <p class="sec-tag">A rocket, a vibrating plate and a radio dish.<br>None of them is built yet. The drawings are real.</p>
+          <p class="sec-tag">Circuits, mechanisms, and instruments.<br>Still being designed. Already teaching me things.</p>
         </header>
 
         <div class="bench-grid">
@@ -424,7 +423,7 @@
                 <h3 id="orion-title">Orion</h3>
                 <a class="arrow-link" href="https://github.com/jahaanb7/Orion" aria-label="Orion repository on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
-              <p class="card-sub">A rocket that steers its own motor.</p>
+              <p class="card-sub">A flight computer. A gimbal. A lesson in control.</p>
               <p class="card-desc">Custom avionics and a thrust-vector control mechanism for an actively stabilised model rocket.</p>
               <p class="card-tags" translate="no">KiCad / STM32 / Control theory</p>
               <!-- catalogue:status:orion:start --><p class="slip"><span class="status" data-status="In progress">In progress</span> <span class="slip-date">updated <time datetime="2026-10-06">Oct 2026</time></span></p><!-- catalogue:status:orion:end -->
@@ -492,7 +491,7 @@
                 <h3 id="chladni-title">Seeing sound</h3>
                 <a class="arrow-link" href="https://github.com/jahaanb7/ChladniPlate" aria-label="Chladni plate repository on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
-              <p class="card-sub">Sand on a vibrating plate collects where the plate stays still.</p>
+              <p class="card-sub">Standing waves, made visible.</p>
               <p class="card-desc">A custom enclosure and vibrating plate for finding patterns in resonance.</p>
               <p class="card-tags" translate="no">Acoustics / Electronics / Mechanical design</p>
               <!-- catalogue:status:chladni-plate:start --><p class="slip"><span class="status" data-status="In progress">In progress</span> <span class="slip-date">updated <time datetime="2026-10-02">Oct 2026</time></span></p><!-- catalogue:status:chladni-plate:end -->
@@ -526,160 +525,98 @@
       </div>
     </section>
 
-    <!-- ============ 03 Models ============ -->
-    <section class="section models-section" id="models" aria-labelledby="models-title">
-      <div class="wrap">
-        <header class="sec-head">
-          <div>
-            <p class="eyebrow"><span class="sec-no">03</span> Models</p>
-            <h2 class="display-title" id="models-title">Five models, from the maths up</h2>
-          </div>
-          <p class="sec-tag">Four from my NumPy notebooks, one written for this page.<br>Open one and it retrains on the real data in your browser.</p>
-        </header>
-      </div>
-      <!-- catalogue:mltrack:start -->
-      <div class="mt" data-ml-track>
-        <div class="mt-stage">
-          <ol class="mt-track" aria-label="Machine learning models">
-          <li class="mt-card" style="--tilt:-1.2deg;--nudge:4px" data-i="0">
-            <a class="mt-sheet" href="models/linear-regression.html">
-              <span class="mt-tape" aria-hidden="true"></span>
-              <span class="mt-no mono">01 / 05</span>
-              <span class="mt-name">Linear regression</span>
-              <span class="mt-q">Can I fit house prices without a library telling me the answer?</span>
-              <span class="mt-fig"><svg class="plot " viewBox="0 0 320 240" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><path class="pl-grid" d="M20 0V240M40 0V240M60 0V240M80 0V240M100 0V240M120 0V240M140 0V240M160 0V240M180 0V240M200 0V240M220 0V240M240 0V240M260 0V240M280 0V240M300 0V240M0 20H320M0 40H320M0 60H320M0 80H320M0 100H320M0 120H320M0 140H320M0 160H320M0 180H320M0 200H320M0 220H320"/><path class="pl-axis" d="M34 17V206H303"/><text class="pl-ax" x="303" y="220" text-anchor="end">sq ft (z)</text><text class="pl-ax" x="38" y="27">price (z)</text><g class="pl-dot"><circle cx="120" cy="142.2" r="2.2"/><circle cx="109.5" cy="141.6" r="2.2"/><circle cx="191.7" cy="135.7" r="2.2"/><circle cx="128.5" cy="97.9" r="2.2"/><circle cx="187.5" cy="136.4" r="2.2"/><circle cx="170.6" cy="120.6" r="2.2"/><circle cx="145.3" cy="156.1" r="2.2"/><circle cx="288.6" cy="68" r="2.2"/><circle cx="204.3" cy="103.2" r="2.2"/><circle cx="101.1" cy="145.6" r="2.2"/><circle cx="120" cy="139.9" r="2.2"/><circle cx="99" cy="169" r="2.2"/><circle cx="208.5" cy="92.2" r="2.2"/><circle cx="164.3" cy="115.2" r="2.2"/><circle cx="80" cy="195.9" r="2.2"/><circle cx="217" cy="61.8" r="2.2"/><circle cx="217" cy="117.6" r="2.2"/><circle cx="164.3" cy="138" r="2.2"/><circle cx="139" cy="138.4" r="2.2"/><circle cx="105.3" cy="122" r="2.2"/><circle cx="71.6" cy="151.3" r="2.2"/><circle cx="162.2" cy="152.5" r="2.2"/><circle cx="151.6" cy="80.2" r="2.2"/><circle cx="162.2" cy="123.8" r="2.2"/><circle cx="160.1" cy="140.3" r="2.2"/><circle cx="185.4" cy="98.5" r="2.2"/><circle cx="195.9" cy="138.5" r="2.2"/><circle cx="90.5" cy="181.4" r="2.2"/><circle cx="204.3" cy="110.6" r="2.2"/><circle cx="130.6" cy="113.9" r="2.2"/><circle cx="206.4" cy="63.1" r="2.2"/><circle cx="210.6" cy="86.4" r="2.2"/><circle cx="134.8" cy="123.2" r="2.2"/><circle cx="208.5" cy="128.1" r="2.2"/><circle cx="193.8" cy="166.8" r="2.2"/><circle cx="153.8" cy="80" r="2.2"/><circle cx="90.5" cy="150.5" r="2.2"/><circle cx="193.8" cy="106.7" r="2.2"/><circle cx="149.5" cy="123.8" r="2.2"/><circle cx="191.7" cy="133.9" r="2.2"/><circle cx="204.3" cy="107.6" r="2.2"/><circle cx="174.8" cy="82.2" r="2.2"/><circle cx="63.2" cy="170.5" r="2.2"/><circle cx="143.2" cy="156" r="2.2"/><circle cx="149.5" cy="126.3" r="2.2"/><circle cx="147.4" cy="108" r="2.2"/><circle cx="187.5" cy="108.6" r="2.2"/><circle cx="195.9" cy="87.2" r="2.2"/><circle cx="257" cy="119.6" r="2.2"/><circle cx="176.9" cy="105.1" r="2.2"/><circle cx="166.4" cy="155.4" r="2.2"/><circle cx="250.7" cy="115.5" r="2.2"/><circle cx="145.3" cy="180.2" r="2.2"/><circle cx="191.7" cy="149.1" r="2.2"/><circle cx="162.2" cy="139" r="2.2"/><circle cx="103.2" cy="145.4" r="2.2"/><circle cx="151.6" cy="131.2" r="2.2"/><circle cx="166.4" cy="130.1" r="2.2"/><circle cx="225.4" cy="41" r="2.2"/><circle cx="153.8" cy="99.6" r="2.2"/><circle cx="149.5" cy="146.8" r="2.2"/><circle cx="176.9" cy="106" r="2.2"/><circle cx="198" cy="102.3" r="2.2"/><circle cx="168.5" cy="99.9" r="2.2"/><circle cx="144.1" cy="111.7" r="2.2"/><circle cx="138.6" cy="103.9" r="2.2"/><circle cx="144.3" cy="125" r="2.2"/><circle cx="137.5" cy="104.7" r="2.2"/><circle cx="181.1" cy="121.6" r="2.2"/><circle cx="147.6" cy="132.6" r="2.2"/><circle cx="164.7" cy="119.6" r="2.2"/><circle cx="192.9" cy="107.6" r="2.2"/><circle cx="203.5" cy="99" r="2.2"/><circle cx="184.7" cy="89.1" r="2.2"/><circle cx="191" cy="96.4" r="2.2"/><circle cx="149.7" cy="109.7" r="2.2"/><circle cx="188.9" cy="113.3" r="2.2"/><circle cx="201.6" cy="114.7" r="2.2"/><circle cx="188.3" cy="138.2" r="2.2"/><circle cx="210.6" cy="111.7" r="2.2"/><circle cx="195.5" cy="85.6" r="2.2"/><circle cx="159.9" cy="103" r="2.2"/><circle cx="188.1" cy="95.6" r="2.2"/><circle cx="133.1" cy="115.3" r="2.2"/><circle cx="214.9" cy="89.3" r="2.2"/><circle cx="114.8" cy="136.9" r="2.2"/><circle cx="160.1" cy="110" r="2.2"/><circle cx="215.1" cy="113.2" r="2.2"/><circle cx="191" cy="88.4" r="2.2"/><circle cx="128.7" cy="99.4" r="2.2"/><circle cx="170" cy="104.3" r="2.2"/><circle cx="176.5" cy="83.9" r="2.2"/><circle cx="155.2" cy="90.9" r="2.2"/><circle cx="178.4" cy="106.1" r="2.2"/><circle cx="219.7" cy="109.4" r="2.2"/><circle cx="241.6" cy="93.7" r="2.2"/><circle cx="131.8" cy="126.4" r="2.2"/><circle cx="102.8" cy="122.8" r="2.2"/><circle cx="129.5" cy="138.2" r="2.2"/><circle cx="179.7" cy="111.8" r="2.2"/><circle cx="191.5" cy="88.4" r="2.2"/><circle cx="137.1" cy="111.7" r="2.2"/><circle cx="190.2" cy="97.1" r="2.2"/><circle cx="131.2" cy="145.8" r="2.2"/><circle cx="188.5" cy="85.9" r="2.2"/><circle cx="190.8" cy="110" r="2.2"/><circle cx="130.2" cy="143.3" r="2.2"/><circle cx="161.5" cy="126.3" r="2.2"/><circle cx="149.7" cy="107.3" r="2.2"/><circle cx="179.5" cy="118.3" r="2.2"/><circle cx="129.1" cy="142.1" r="2.2"/><circle cx="169.8" cy="103.9" r="2.2"/><circle cx="178.6" cy="131.3" r="2.2"/><circle cx="160.5" cy="109.7" r="2.2"/><circle cx="160.5" cy="96.9" r="2.2"/><circle cx="214.2" cy="130" r="2.2"/><circle cx="160.5" cy="122.1" r="2.2"/><circle cx="143.6" cy="111.8" r="2.2"/><circle cx="191" cy="116.8" r="2.2"/><circle cx="160.5" cy="132.5" r="2.2"/><circle cx="129.9" cy="133.8" r="2.2"/><circle cx="214.2" cy="91.7" r="2.2"/><circle cx="160.5" cy="131.3" r="2.2"/><circle cx="193.1" cy="122.1" r="2.2"/><circle cx="127.8" cy="131.3" r="2.2"/><circle cx="191" cy="122.1" r="2.2"/><circle cx="193.1" cy="91.7" r="2.2"/><circle cx="212.1" cy="105.5" r="2.2"/><circle cx="148.9" cy="107.9" r="2.2"/><circle cx="127.8" cy="131.3" r="2.2"/><circle cx="170" cy="122.1" r="2.2"/><circle cx="148.9" cy="91.7" r="2.2"/><circle cx="191" cy="105.5" r="2.2"/><circle cx="172.1" cy="107.9" r="2.2"/><circle cx="193.1" cy="131.3" r="2.2"/><circle cx="191" cy="122.1" r="2.2"/><circle cx="212.1" cy="91.7" r="2.2"/><circle cx="148.9" cy="105.5" r="2.2"/><circle cx="127.8" cy="107.9" r="2.2"/><circle cx="170" cy="131.3" r="2.2"/><circle cx="148.9" cy="122.1" r="2.2"/><circle cx="191" cy="91.7" r="2.2"/><circle cx="172.1" cy="105.5" r="2.2"/><circle cx="193.1" cy="107.9" r="2.2"/><circle cx="191" cy="131.3" r="2.2"/><circle cx="212.1" cy="122.1" r="2.2"/><circle cx="148.9" cy="91.7" r="2.2"/><circle cx="127.8" cy="105.5" r="2.2"/><circle cx="170" cy="107.9" r="2.2"/><circle cx="148.9" cy="131.3" r="2.2"/><circle cx="191" cy="122.1" r="2.2"/><circle cx="172.1" cy="91.7" r="2.2"/><circle cx="193.1" cy="105.5" r="2.2"/><circle cx="191" cy="107.9" r="2.2"/><circle cx="212.1" cy="131.3" r="2.2"/><circle cx="148.9" cy="122.1" r="2.2"/><circle cx="127.8" cy="91.7" r="2.2"/><circle cx="170" cy="105.5" r="2.2"/><circle cx="148.9" cy="107.9" r="2.2"/><circle cx="191" cy="131.3" r="2.2"/><circle cx="172.1" cy="122.1" r="2.2"/><circle cx="193.1" cy="91.7" r="2.2"/><circle cx="191" cy="105.5" r="2.2"/><circle cx="212.1" cy="107.9" r="2.2"/><circle cx="148.9" cy="131.3" r="2.2"/><circle cx="127.8" cy="122.1" r="2.2"/><circle cx="170" cy="91.7" r="2.2"/><circle cx="148.9" cy="105.5" r="2.2"/><circle cx="191" cy="107.9" r="2.2"/><circle cx="172.1" cy="131.3" r="2.2"/><circle cx="193.1" cy="122.1" r="2.2"/><circle cx="191" cy="91.7" r="2.2"/><circle cx="212.1" cy="105.5" r="2.2"/><circle cx="148.9" cy="107.9" r="2.2"/><circle cx="127.8" cy="131.3" r="2.2"/><circle cx="170" cy="122.1" r="2.2"/><circle cx="148.9" cy="91.7" r="2.2"/><circle cx="191" cy="105.5" r="2.2"/><circle cx="172.1" cy="107.9" r="2.2"/><circle cx="193.1" cy="131.3" r="2.2"/><circle cx="191" cy="122.1" r="2.2"/><circle cx="212.1" cy="91.7" r="2.2"/><circle cx="148.9" cy="105.5" r="2.2"/><circle cx="127.8" cy="107.9" r="2.2"/><circle cx="170" cy="131.3" r="2.2"/><circle cx="148.9" cy="122.1" r="2.2"/><circle cx="191" cy="91.7" r="2.2"/><circle cx="172.1" cy="105.5" r="2.2"/><circle cx="193.1" cy="107.9" r="2.2"/><circle cx="191" cy="131.3" r="2.2"/><circle cx="212.1" cy="122.1" r="2.2"/><circle cx="148.9" cy="91.7" r="2.2"/><circle cx="127.8" cy="105.5" r="2.2"/><circle cx="170" cy="107.9" r="2.2"/><circle cx="148.9" cy="131.3" r="2.2"/><circle cx="191" cy="122.1" r="2.2"/><circle cx="172.1" cy="91.7" r="2.2"/><circle cx="193.1" cy="105.5" r="2.2"/><circle cx="191" cy="107.9" r="2.2"/><circle cx="212.1" cy="131.3" r="2.2"/><circle cx="148.9" cy="122.1" r="2.2"/><circle cx="127.8" cy="91.7" r="2.2"/><circle cx="170" cy="105.5" r="2.2"/><circle cx="148.9" cy="107.9" r="2.2"/><circle cx="191" cy="131.3" r="2.2"/><circle cx="172.1" cy="122.1" r="2.2"/><circle cx="193.1" cy="91.7" r="2.2"/><circle cx="191" cy="105.5" r="2.2"/><circle cx="212.1" cy="107.9" r="2.2"/><circle cx="148.9" cy="131.3" r="2.2"/><circle cx="127.8" cy="122.1" r="2.2"/><circle cx="170" cy="91.7" r="2.2"/><circle cx="148.9" cy="105.5" r="2.2"/><circle cx="191" cy="107.9" r="2.2"/><circle cx="172.1" cy="131.3" r="2.2"/><circle cx="193.1" cy="122.1" r="2.2"/><circle cx="191" cy="91.7" r="2.2"/><circle cx="212.1" cy="105.5" r="2.2"/><circle cx="148.9" cy="107.9" r="2.2"/><circle cx="127.8" cy="131.3" r="2.2"/><circle cx="170" cy="122.1" r="2.2"/><circle cx="148.9" cy="91.7" r="2.2"/><circle cx="191" cy="105.5" r="2.2"/><circle cx="172.1" cy="107.9" r="2.2"/><circle cx="193.1" cy="131.3" r="2.2"/><circle cx="191" cy="122.1" r="2.2"/><circle cx="212.1" cy="91.7" r="2.2"/><circle cx="148.9" cy="105.5" r="2.2"/><circle cx="127.8" cy="107.9" r="2.2"/><circle cx="170" cy="131.3" r="2.2"/><circle cx="148.9" cy="122.1" r="2.2"/><circle cx="191" cy="91.7" r="2.2"/><circle cx="172.1" cy="105.5" r="2.2"/><circle cx="193.1" cy="107.9" r="2.2"/><circle cx="191" cy="131.3" r="2.2"/><circle cx="212.1" cy="122.1" r="2.2"/><circle cx="148.9" cy="91.7" r="2.2"/><circle cx="127.8" cy="105.5" r="2.2"/><circle cx="170" cy="107.9" r="2.2"/><circle cx="148.9" cy="131.3" r="2.2"/><circle cx="191" cy="122.1" r="2.2"/><circle cx="172.1" cy="91.7" r="2.2"/><circle cx="193.1" cy="105.5" r="2.2"/><circle cx="191" cy="107.9" r="2.2"/><circle cx="212.1" cy="131.3" r="2.2"/><circle cx="148.9" cy="122.1" r="2.2"/><circle cx="127.8" cy="91.7" r="2.2"/><circle cx="170" cy="105.5" r="2.2"/><circle cx="148.9" cy="107.9" r="2.2"/><circle cx="191" cy="131.3" r="2.2"/></g><g class="pl-guess"><circle cx="120" cy="150.2" r="2.2"/><circle cx="109.5" cy="135.2" r="2.2"/><circle cx="191.7" cy="112.9" r="2.2"/><circle cx="128.5" cy="122.6" r="2.2"/><circle cx="187.5" cy="106.6" r="2.2"/><circle cx="170.6" cy="125.8" r="2.2"/><circle cx="145.3" cy="129.7" r="2.2"/><circle cx="288.6" cy="81.4" r="2.2"/><circle cx="204.3" cy="111" r="2.2"/><circle cx="101.1" cy="153.1" r="2.2"/><circle cx="120" cy="133.6" r="2.2"/><circle cx="99" cy="136.8" r="2.2"/><circle cx="208.5" cy="93.7" r="2.2"/><circle cx="164.3" cy="110.2" r="2.2"/><circle cx="80" cy="156.4" r="2.2"/><circle cx="217" cy="92.4" r="2.2"/><circle cx="217" cy="109" r="2.2"/><circle cx="164.3" cy="143.4" r="2.2"/><circle cx="139" cy="147.3" r="2.2"/><circle cx="105.3" cy="135.9" r="2.2"/><circle cx="71.6" cy="157.7" r="2.2"/><circle cx="162.2" cy="143.7" r="2.2"/><circle cx="151.6" cy="119.1" r="2.2"/><circle cx="162.2" cy="134" r="2.2"/><circle cx="160.1" cy="144" r="2.2"/><circle cx="185.4" cy="123.5" r="2.2"/><circle cx="195.9" cy="128.9" r="2.2"/><circle cx="90.5" cy="138.1" r="2.2"/><circle cx="204.3" cy="120.6" r="2.2"/><circle cx="130.6" cy="122.3" r="2.2"/><circle cx="206.4" cy="110.6" r="2.2"/><circle cx="210.6" cy="93.4" r="2.2"/><circle cx="134.8" cy="131.3" r="2.2"/><circle cx="208.5" cy="110.3" r="2.2"/><circle cx="193.8" cy="122.2" r="2.2"/><circle cx="153.8" cy="118.7" r="2.2"/><circle cx="90.5" cy="138.1" r="2.2"/><circle cx="193.8" cy="112.6" r="2.2"/><circle cx="149.5" cy="129.1" r="2.2"/><circle cx="191.7" cy="122.6" r="2.2"/><circle cx="204.3" cy="111" r="2.2"/><circle cx="174.8" cy="141.8" r="2.2"/><circle cx="63.2" cy="159" r="2.2"/><circle cx="143.2" cy="113.4" r="2.2"/><circle cx="149.5" cy="119.4" r="2.2"/><circle cx="147.4" cy="112.8" r="2.2"/><circle cx="187.5" cy="123.2" r="2.2"/><circle cx="195.9" cy="95.6" r="2.2"/><circle cx="257" cy="102.8" r="2.2"/><circle cx="176.9" cy="124.8" r="2.2"/><circle cx="166.4" cy="126.5" r="2.2"/><circle cx="250.7" cy="103.8" r="2.2"/><circle cx="145.3" cy="129.7" r="2.2"/><circle cx="191.7" cy="122.6" r="2.2"/><circle cx="162.2" cy="117.4" r="2.2"/><circle cx="103.2" cy="152.8" r="2.2"/><circle cx="151.6" cy="145.3" r="2.2"/><circle cx="166.4" cy="100.2" r="2.2"/><circle cx="225.4" cy="64.8" r="2.2"/><circle cx="153.8" cy="128.4" r="2.2"/><circle cx="149.5" cy="136" r="2.2"/><circle cx="176.9" cy="141.4" r="2.2"/><circle cx="198" cy="95.3" r="2.2"/><circle cx="168.5" cy="116.5" r="2.2"/><circle cx="144.1" cy="129.9" r="2.2"/><circle cx="138.6" cy="130.7" r="2.2"/><circle cx="144.3" cy="120.2" r="2.2"/><circle cx="137.5" cy="104.6" r="2.2"/><circle cx="181.1" cy="114.5" r="2.2"/><circle cx="147.6" cy="119.7" r="2.2"/><circle cx="164.7" cy="126.7" r="2.2"/><circle cx="192.9" cy="122.4" r="2.2"/><circle cx="203.5" cy="94.5" r="2.2"/><circle cx="184.7" cy="107" r="2.2"/><circle cx="191" cy="122.7" r="2.2"/><circle cx="149.7" cy="129" r="2.2"/><circle cx="188.9" cy="123" r="2.2"/><circle cx="201.6" cy="121" r="2.2"/><circle cx="188.3" cy="139.7" r="2.2"/><circle cx="210.6" cy="119.7" r="2.2"/><circle cx="195.5" cy="105.4" r="2.2"/><circle cx="159.9" cy="101.2" r="2.2"/><circle cx="188.1" cy="123.1" r="2.2"/><circle cx="133.1" cy="121.9" r="2.2"/><circle cx="214.9" cy="92.7" r="2.2"/><circle cx="114.8" cy="134.4" r="2.2"/><circle cx="160.1" cy="110.8" r="2.2"/><circle cx="215.1" cy="119" r="2.2"/><circle cx="191" cy="96.4" r="2.2"/><circle cx="128.7" cy="106" r="2.2"/><circle cx="170" cy="109.3" r="2.2"/><circle cx="176.5" cy="98.6" r="2.2"/><circle cx="155.2" cy="101.9" r="2.2"/><circle cx="178.4" cy="108" r="2.2"/><circle cx="219.7" cy="118.3" r="2.2"/><circle cx="241.6" cy="114.9" r="2.2"/><circle cx="131.8" cy="131.8" r="2.2"/><circle cx="102.8" cy="110" r="2.2"/><circle cx="129.5" cy="148.7" r="2.2"/><circle cx="179.7" cy="114.7" r="2.2"/><circle cx="191.5" cy="96.3" r="2.2"/><circle cx="137.1" cy="104.7" r="2.2"/><circle cx="190.2" cy="96.5" r="2.2"/><circle cx="131.2" cy="148.5" r="2.2"/><circle cx="188.5" cy="96.8" r="2.2"/><circle cx="190.8" cy="122.7" r="2.2"/><circle cx="130.2" cy="148.6" r="2.2"/><circle cx="161.5" cy="127.2" r="2.2"/><circle cx="149.7" cy="102.7" r="2.2"/><circle cx="179.5" cy="114.8" r="2.2"/><circle cx="129.1" cy="148.8" r="2.2"/><circle cx="169.8" cy="99.7" r="2.2"/><circle cx="178.6" cy="141.2" r="2.2"/><circle cx="160.5" cy="101.1" r="2.2"/><circle cx="160.5" cy="101.1" r="2.2"/><circle cx="214.2" cy="135.7" r="2.2"/><circle cx="160.5" cy="117.7" r="2.2"/><circle cx="143.6" cy="103.7" r="2.2"/><circle cx="191" cy="122.7" r="2.2"/><circle cx="160.5" cy="134.3" r="2.2"/><circle cx="129.9" cy="132.1" r="2.2"/><circle cx="214.2" cy="92.8" r="2.2"/><circle cx="160.5" cy="127.4" r="2.2"/><circle cx="193.1" cy="122.3" r="2.2"/><circle cx="127.8" cy="132.4" r="2.2"/><circle cx="191" cy="113" r="2.2"/><circle cx="193.1" cy="96.1" r="2.2"/><circle cx="212.1" cy="109.8" r="2.2"/><circle cx="148.9" cy="112.5" r="2.2"/><circle cx="127.8" cy="132.4" r="2.2"/><circle cx="170" cy="109.3" r="2.2"/><circle cx="148.9" cy="102.9" r="2.2"/><circle cx="191" cy="113" r="2.2"/><circle cx="172.1" cy="115.9" r="2.2"/><circle cx="193.1" cy="122.3" r="2.2"/><circle cx="191" cy="113" r="2.2"/><circle cx="212.1" cy="93.1" r="2.2"/><circle cx="148.9" cy="102.9" r="2.2"/><circle cx="127.8" cy="115.8" r="2.2"/><circle cx="170" cy="125.9" r="2.2"/><circle cx="148.9" cy="119.5" r="2.2"/><circle cx="191" cy="96.4" r="2.2"/><circle cx="172.1" cy="99.3" r="2.2"/><circle cx="193.1" cy="105.7" r="2.2"/><circle cx="191" cy="122.7" r="2.2"/><circle cx="212.1" cy="109.8" r="2.2"/><circle cx="148.9" cy="102.9" r="2.2"/><circle cx="127.8" cy="106.1" r="2.2"/><circle cx="170" cy="109.3" r="2.2"/><circle cx="148.9" cy="129.2" r="2.2"/><circle cx="191" cy="113" r="2.2"/><circle cx="172.1" cy="99.3" r="2.2"/><circle cx="193.1" cy="96.1" r="2.2"/><circle cx="191" cy="106.1" r="2.2"/><circle cx="212.1" cy="119.4" r="2.2"/><circle cx="148.9" cy="119.5" r="2.2"/><circle cx="127.8" cy="106.1" r="2.2"/><circle cx="170" cy="99.6" r="2.2"/><circle cx="148.9" cy="112.5" r="2.2"/><circle cx="191" cy="122.7" r="2.2"/><circle cx="172.1" cy="115.9" r="2.2"/><circle cx="193.1" cy="96.1" r="2.2"/><circle cx="191" cy="96.4" r="2.2"/><circle cx="212.1" cy="102.8" r="2.2"/><circle cx="148.9" cy="129.2" r="2.2"/><circle cx="127.8" cy="122.7" r="2.2"/><circle cx="170" cy="99.6" r="2.2"/><circle cx="148.9" cy="102.9" r="2.2"/><circle cx="191" cy="106.1" r="2.2"/><circle cx="172.1" cy="125.6" r="2.2"/><circle cx="193.1" cy="112.7" r="2.2"/><circle cx="191" cy="96.4" r="2.2"/><circle cx="212.1" cy="93.1" r="2.2"/><circle cx="148.9" cy="112.5" r="2.2"/><circle cx="127.8" cy="132.4" r="2.2"/><circle cx="170" cy="116.2" r="2.2"/><circle cx="148.9" cy="102.9" r="2.2"/><circle cx="191" cy="96.4" r="2.2"/><circle cx="172.1" cy="109" r="2.2"/><circle cx="193.1" cy="122.3" r="2.2"/><circle cx="191" cy="113" r="2.2"/><circle cx="212.1" cy="93.1" r="2.2"/><circle cx="148.9" cy="102.9" r="2.2"/><circle cx="127.8" cy="115.8" r="2.2"/><circle cx="170" cy="125.9" r="2.2"/><circle cx="148.9" cy="119.5" r="2.2"/><circle cx="191" cy="96.4" r="2.2"/><circle cx="172.1" cy="99.3" r="2.2"/><circle cx="193.1" cy="105.7" r="2.2"/><circle cx="191" cy="122.7" r="2.2"/><circle cx="212.1" cy="109.8" r="2.2"/><circle cx="148.9" cy="102.9" r="2.2"/><circle cx="127.8" cy="106.1" r="2.2"/><circle cx="170" cy="109.3" r="2.2"/><circle cx="148.9" cy="129.2" r="2.2"/><circle cx="191" cy="113" r="2.2"/><circle cx="172.1" cy="99.3" r="2.2"/><circle cx="193.1" cy="96.1" r="2.2"/><circle cx="191" cy="106.1" r="2.2"/><circle cx="212.1" cy="119.4" r="2.2"/><circle cx="148.9" cy="119.5" r="2.2"/><circle cx="127.8" cy="106.1" r="2.2"/><circle cx="170" cy="99.6" r="2.2"/><circle cx="148.9" cy="112.5" r="2.2"/><circle cx="191" cy="122.7" r="2.2"/><circle cx="172.1" cy="115.9" r="2.2"/><circle cx="193.1" cy="96.1" r="2.2"/><circle cx="191" cy="96.4" r="2.2"/><circle cx="212.1" cy="102.8" r="2.2"/><circle cx="148.9" cy="129.2" r="2.2"/><circle cx="127.8" cy="122.7" r="2.2"/><circle cx="170" cy="99.6" r="2.2"/><circle cx="148.9" cy="102.9" r="2.2"/><circle cx="191" cy="106.1" r="2.2"/><circle cx="172.1" cy="125.6" r="2.2"/><circle cx="193.1" cy="112.7" r="2.2"/><circle cx="191" cy="96.4" r="2.2"/><circle cx="212.1" cy="93.1" r="2.2"/><circle cx="148.9" cy="112.5" r="2.2"/><circle cx="127.8" cy="132.4" r="2.2"/><circle cx="170" cy="116.2" r="2.2"/><circle cx="148.9" cy="102.9" r="2.2"/><circle cx="191" cy="96.4" r="2.2"/><circle cx="172.1" cy="109" r="2.2"/><circle cx="193.1" cy="122.3" r="2.2"/><circle cx="191" cy="113" r="2.2"/><circle cx="212.1" cy="93.1" r="2.2"/><circle cx="148.9" cy="102.9" r="2.2"/><circle cx="127.8" cy="115.8" r="2.2"/><circle cx="170" cy="125.9" r="2.2"/><circle cx="148.9" cy="119.5" r="2.2"/><circle cx="191" cy="96.4" r="2.2"/><circle cx="172.1" cy="99.3" r="2.2"/><circle cx="193.1" cy="105.7" r="2.2"/><circle cx="191" cy="122.7" r="2.2"/><circle cx="212.1" cy="109.8" r="2.2"/><circle cx="148.9" cy="102.9" r="2.2"/><circle cx="127.8" cy="106.1" r="2.2"/><circle cx="170" cy="109.3" r="2.2"/><circle cx="148.9" cy="129.2" r="2.2"/><circle cx="191" cy="113" r="2.2"/><circle cx="172.1" cy="99.3" r="2.2"/><circle cx="193.1" cy="96.1" r="2.2"/><circle cx="191" cy="106.1" r="2.2"/><circle cx="212.1" cy="119.4" r="2.2"/><circle cx="148.9" cy="119.5" r="2.2"/><circle cx="127.8" cy="106.1" r="2.2"/><circle cx="170" cy="99.6" r="2.2"/><circle cx="148.9" cy="112.5" r="2.2"/><circle cx="191" cy="122.7" r="2.2"/></g></svg></span>
-              <span class="mt-eq" aria-hidden="true">ŷ = Xw + b</span>
-              <span class="mt-foot"><span class="mt-status mono">Notebook</span><span class="mt-note hand" aria-hidden="true">random start, same answer</span></span>
-            </a>
-          </li>
-          <li class="mt-card" style="--tilt:1.4deg;--nudge:-6px" data-i="1">
-            <a class="mt-sheet" href="models/normal-equation.html">
-              <span class="mt-tape" aria-hidden="true"></span>
-              <span class="mt-no mono">02 / 05</span>
-              <span class="mt-name">Normal equation</span>
-              <span class="mt-q">If gradient descent walks toward an answer, where exactly is it walking to?</span>
-              <span class="mt-fig"><svg class="plot " viewBox="0 0 320 240" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><path class="pl-grid" d="M20 0V240M40 0V240M60 0V240M80 0V240M100 0V240M120 0V240M140 0V240M160 0V240M180 0V240M200 0V240M220 0V240M240 0V240M260 0V240M280 0V240M300 0V240M0 20H320M0 40H320M0 60H320M0 80H320M0 100H320M0 120H320M0 140H320M0 160H320M0 180H320M0 200H320M0 220H320"/><path class="pl-axis" d="M34 17V206H303"/><text class="pl-ax" x="303" y="220" text-anchor="end">sq ft</text><text class="pl-ax" x="38" y="27">price</text><g class="pl-dot"><circle cx="120" cy="142.2" r="2.2"/><circle cx="109.5" cy="141.6" r="2.2"/><circle cx="191.7" cy="135.7" r="2.2"/><circle cx="128.5" cy="97.9" r="2.2"/><circle cx="187.5" cy="136.4" r="2.2"/><circle cx="170.6" cy="120.6" r="2.2"/><circle cx="145.3" cy="156.1" r="2.2"/><circle cx="288.6" cy="68" r="2.2"/><circle cx="204.3" cy="103.2" r="2.2"/><circle cx="101.1" cy="145.6" r="2.2"/><circle cx="120" cy="139.9" r="2.2"/><circle cx="99" cy="169" r="2.2"/><circle cx="208.5" cy="92.2" r="2.2"/><circle cx="164.3" cy="115.2" r="2.2"/><circle cx="80" cy="195.9" r="2.2"/><circle cx="217" cy="61.8" r="2.2"/><circle cx="217" cy="117.6" r="2.2"/><circle cx="164.3" cy="138" r="2.2"/><circle cx="139" cy="138.4" r="2.2"/><circle cx="105.3" cy="122" r="2.2"/><circle cx="71.6" cy="151.3" r="2.2"/><circle cx="162.2" cy="152.5" r="2.2"/><circle cx="151.6" cy="80.2" r="2.2"/><circle cx="162.2" cy="123.8" r="2.2"/><circle cx="160.1" cy="140.3" r="2.2"/><circle cx="185.4" cy="98.5" r="2.2"/><circle cx="195.9" cy="138.5" r="2.2"/><circle cx="90.5" cy="181.4" r="2.2"/><circle cx="204.3" cy="110.6" r="2.2"/><circle cx="130.6" cy="113.9" r="2.2"/><circle cx="206.4" cy="63.1" r="2.2"/><circle cx="210.6" cy="86.4" r="2.2"/><circle cx="134.8" cy="123.2" r="2.2"/><circle cx="208.5" cy="128.1" r="2.2"/><circle cx="193.8" cy="166.8" r="2.2"/><circle cx="153.8" cy="80" r="2.2"/><circle cx="90.5" cy="150.5" r="2.2"/><circle cx="193.8" cy="106.7" r="2.2"/><circle cx="149.5" cy="123.8" r="2.2"/><circle cx="191.7" cy="133.9" r="2.2"/><circle cx="204.3" cy="107.6" r="2.2"/><circle cx="174.8" cy="82.2" r="2.2"/><circle cx="63.2" cy="170.5" r="2.2"/><circle cx="143.2" cy="156" r="2.2"/><circle cx="149.5" cy="126.3" r="2.2"/><circle cx="147.4" cy="108" r="2.2"/><circle cx="187.5" cy="108.6" r="2.2"/><circle cx="195.9" cy="87.2" r="2.2"/><circle cx="257" cy="119.6" r="2.2"/><circle cx="176.9" cy="105.1" r="2.2"/><circle cx="166.4" cy="155.4" r="2.2"/><circle cx="250.7" cy="115.5" r="2.2"/><circle cx="145.3" cy="180.2" r="2.2"/><circle cx="191.7" cy="149.1" r="2.2"/><circle cx="162.2" cy="139" r="2.2"/><circle cx="103.2" cy="145.4" r="2.2"/><circle cx="151.6" cy="131.2" r="2.2"/><circle cx="166.4" cy="130.1" r="2.2"/><circle cx="225.4" cy="41" r="2.2"/><circle cx="153.8" cy="99.6" r="2.2"/><circle cx="149.5" cy="146.8" r="2.2"/><circle cx="176.9" cy="106" r="2.2"/><circle cx="198" cy="102.3" r="2.2"/><circle cx="168.5" cy="99.9" r="2.2"/><circle cx="144.1" cy="111.7" r="2.2"/><circle cx="138.6" cy="103.9" r="2.2"/><circle cx="144.3" cy="125" r="2.2"/><circle cx="137.5" cy="104.7" r="2.2"/><circle cx="181.1" cy="121.6" r="2.2"/><circle cx="147.6" cy="132.6" r="2.2"/><circle cx="164.7" cy="119.6" r="2.2"/><circle cx="192.9" cy="107.6" r="2.2"/><circle cx="203.5" cy="99" r="2.2"/><circle cx="184.7" cy="89.1" r="2.2"/><circle cx="191" cy="96.4" r="2.2"/><circle cx="149.7" cy="109.7" r="2.2"/><circle cx="188.9" cy="113.3" r="2.2"/><circle cx="201.6" cy="114.7" r="2.2"/><circle cx="188.3" cy="138.2" r="2.2"/><circle cx="210.6" cy="111.7" r="2.2"/><circle cx="195.5" cy="85.6" r="2.2"/><circle cx="159.9" cy="103" r="2.2"/><circle cx="188.1" cy="95.6" r="2.2"/><circle cx="133.1" cy="115.3" r="2.2"/><circle cx="214.9" cy="89.3" r="2.2"/><circle cx="114.8" cy="136.9" r="2.2"/><circle cx="160.1" cy="110" r="2.2"/><circle cx="215.1" cy="113.2" r="2.2"/><circle cx="191" cy="88.4" r="2.2"/><circle cx="128.7" cy="99.4" r="2.2"/><circle cx="170" cy="104.3" r="2.2"/><circle cx="176.5" cy="83.9" r="2.2"/><circle cx="155.2" cy="90.9" r="2.2"/><circle cx="178.4" cy="106.1" r="2.2"/><circle cx="219.7" cy="109.4" r="2.2"/><circle cx="241.6" cy="93.7" r="2.2"/><circle cx="131.8" cy="126.4" r="2.2"/><circle cx="102.8" cy="122.8" r="2.2"/><circle cx="129.5" cy="138.2" r="2.2"/><circle cx="179.7" cy="111.8" r="2.2"/><circle cx="191.5" cy="88.4" r="2.2"/><circle cx="137.1" cy="111.7" r="2.2"/><circle cx="190.2" cy="97.1" r="2.2"/><circle cx="131.2" cy="145.8" r="2.2"/><circle cx="188.5" cy="85.9" r="2.2"/><circle cx="190.8" cy="110" r="2.2"/><circle cx="130.2" cy="143.3" r="2.2"/><circle cx="161.5" cy="126.3" r="2.2"/><circle cx="149.7" cy="107.3" r="2.2"/><circle cx="179.5" cy="118.3" r="2.2"/><circle cx="129.1" cy="142.1" r="2.2"/><circle cx="169.8" cy="103.9" r="2.2"/><circle cx="178.6" cy="131.3" r="2.2"/><circle cx="160.5" cy="109.7" r="2.2"/><circle cx="160.5" cy="96.9" r="2.2"/><circle cx="214.2" cy="130" r="2.2"/><circle cx="160.5" cy="122.1" r="2.2"/><circle cx="143.6" cy="111.8" r="2.2"/><circle cx="191" cy="116.8" r="2.2"/><circle cx="160.5" cy="132.5" r="2.2"/><circle cx="129.9" cy="133.8" r="2.2"/><circle cx="214.2" cy="91.7" r="2.2"/><circle cx="160.5" cy="131.3" r="2.2"/><circle cx="193.1" cy="122.1" r="2.2"/><circle cx="127.8" cy="131.3" r="2.2"/><circle cx="191" cy="122.1" r="2.2"/><circle cx="193.1" cy="91.7" r="2.2"/><circle cx="212.1" cy="105.5" r="2.2"/><circle cx="148.9" cy="107.9" r="2.2"/><circle cx="127.8" cy="131.3" r="2.2"/><circle cx="170" cy="122.1" r="2.2"/><circle cx="148.9" cy="91.7" r="2.2"/><circle cx="191" cy="105.5" r="2.2"/><circle cx="172.1" cy="107.9" r="2.2"/><circle cx="193.1" cy="131.3" r="2.2"/><circle cx="191" cy="122.1" r="2.2"/><circle cx="212.1" cy="91.7" r="2.2"/><circle cx="148.9" cy="105.5" r="2.2"/><circle cx="127.8" cy="107.9" r="2.2"/><circle cx="170" cy="131.3" r="2.2"/><circle cx="148.9" cy="122.1" r="2.2"/><circle cx="191" cy="91.7" r="2.2"/><circle cx="172.1" cy="105.5" r="2.2"/><circle cx="193.1" cy="107.9" r="2.2"/><circle cx="191" cy="131.3" r="2.2"/><circle cx="212.1" cy="122.1" r="2.2"/><circle cx="148.9" cy="91.7" r="2.2"/><circle cx="127.8" cy="105.5" r="2.2"/><circle cx="170" cy="107.9" r="2.2"/><circle cx="148.9" cy="131.3" r="2.2"/><circle cx="191" cy="122.1" r="2.2"/><circle cx="172.1" cy="91.7" r="2.2"/><circle cx="193.1" cy="105.5" r="2.2"/><circle cx="191" cy="107.9" r="2.2"/><circle cx="212.1" cy="131.3" r="2.2"/><circle cx="148.9" cy="122.1" r="2.2"/><circle cx="127.8" cy="91.7" r="2.2"/><circle cx="170" cy="105.5" r="2.2"/><circle cx="148.9" cy="107.9" r="2.2"/><circle cx="191" cy="131.3" r="2.2"/><circle cx="172.1" cy="122.1" r="2.2"/><circle cx="193.1" cy="91.7" r="2.2"/><circle cx="191" cy="105.5" r="2.2"/><circle cx="212.1" cy="107.9" r="2.2"/><circle cx="148.9" cy="131.3" r="2.2"/><circle cx="127.8" cy="122.1" r="2.2"/><circle cx="170" cy="91.7" r="2.2"/><circle cx="148.9" cy="105.5" r="2.2"/><circle cx="191" cy="107.9" r="2.2"/><circle cx="172.1" cy="131.3" r="2.2"/><circle cx="193.1" cy="122.1" r="2.2"/><circle cx="191" cy="91.7" r="2.2"/><circle cx="212.1" cy="105.5" r="2.2"/><circle cx="148.9" cy="107.9" r="2.2"/><circle cx="127.8" cy="131.3" r="2.2"/><circle cx="170" cy="122.1" r="2.2"/><circle cx="148.9" cy="91.7" r="2.2"/><circle cx="191" cy="105.5" r="2.2"/><circle cx="172.1" cy="107.9" r="2.2"/><circle cx="193.1" cy="131.3" r="2.2"/><circle cx="191" cy="122.1" r="2.2"/><circle cx="212.1" cy="91.7" r="2.2"/><circle cx="148.9" cy="105.5" r="2.2"/><circle cx="127.8" cy="107.9" r="2.2"/><circle cx="170" cy="131.3" r="2.2"/><circle cx="148.9" cy="122.1" r="2.2"/><circle cx="191" cy="91.7" r="2.2"/><circle cx="172.1" cy="105.5" r="2.2"/><circle cx="193.1" cy="107.9" r="2.2"/><circle cx="191" cy="131.3" r="2.2"/><circle cx="212.1" cy="122.1" r="2.2"/><circle cx="148.9" cy="91.7" r="2.2"/><circle cx="127.8" cy="105.5" r="2.2"/><circle cx="170" cy="107.9" r="2.2"/><circle cx="148.9" cy="131.3" r="2.2"/><circle cx="191" cy="122.1" r="2.2"/><circle cx="172.1" cy="91.7" r="2.2"/><circle cx="193.1" cy="105.5" r="2.2"/><circle cx="191" cy="107.9" r="2.2"/><circle cx="212.1" cy="131.3" r="2.2"/><circle cx="148.9" cy="122.1" r="2.2"/><circle cx="127.8" cy="91.7" r="2.2"/><circle cx="170" cy="105.5" r="2.2"/><circle cx="148.9" cy="107.9" r="2.2"/><circle cx="191" cy="131.3" r="2.2"/><circle cx="172.1" cy="122.1" r="2.2"/><circle cx="193.1" cy="91.7" r="2.2"/><circle cx="191" cy="105.5" r="2.2"/><circle cx="212.1" cy="107.9" r="2.2"/><circle cx="148.9" cy="131.3" r="2.2"/><circle cx="127.8" cy="122.1" r="2.2"/><circle cx="170" cy="91.7" r="2.2"/><circle cx="148.9" cy="105.5" r="2.2"/><circle cx="191" cy="107.9" r="2.2"/><circle cx="172.1" cy="131.3" r="2.2"/><circle cx="193.1" cy="122.1" r="2.2"/><circle cx="191" cy="91.7" r="2.2"/><circle cx="212.1" cy="105.5" r="2.2"/><circle cx="148.9" cy="107.9" r="2.2"/><circle cx="127.8" cy="131.3" r="2.2"/><circle cx="170" cy="122.1" r="2.2"/><circle cx="148.9" cy="91.7" r="2.2"/><circle cx="191" cy="105.5" r="2.2"/><circle cx="172.1" cy="107.9" r="2.2"/><circle cx="193.1" cy="131.3" r="2.2"/><circle cx="191" cy="122.1" r="2.2"/><circle cx="212.1" cy="91.7" r="2.2"/><circle cx="148.9" cy="105.5" r="2.2"/><circle cx="127.8" cy="107.9" r="2.2"/><circle cx="170" cy="131.3" r="2.2"/><circle cx="148.9" cy="122.1" r="2.2"/><circle cx="191" cy="91.7" r="2.2"/><circle cx="172.1" cy="105.5" r="2.2"/><circle cx="193.1" cy="107.9" r="2.2"/><circle cx="191" cy="131.3" r="2.2"/><circle cx="212.1" cy="122.1" r="2.2"/><circle cx="148.9" cy="91.7" r="2.2"/><circle cx="127.8" cy="105.5" r="2.2"/><circle cx="170" cy="107.9" r="2.2"/><circle cx="148.9" cy="131.3" r="2.2"/><circle cx="191" cy="122.1" r="2.2"/><circle cx="172.1" cy="91.7" r="2.2"/><circle cx="193.1" cy="105.5" r="2.2"/><circle cx="191" cy="107.9" r="2.2"/><circle cx="212.1" cy="131.3" r="2.2"/><circle cx="148.9" cy="122.1" r="2.2"/><circle cx="127.8" cy="91.7" r="2.2"/><circle cx="170" cy="105.5" r="2.2"/><circle cx="148.9" cy="107.9" r="2.2"/><circle cx="191" cy="131.3" r="2.2"/></g><g class="pl-hit"><circle cx="185.4" cy="140.1" r="5"/><path d="M185.4 206V140.1H34"/></g></svg></span>
-              <span class="mt-eq" aria-hidden="true">θ = (XᵀX)⁻¹ Xᵀy</span>
-              <span class="mt-foot"><span class="mt-status mono">Notebook</span><span class="mt-note hand" aria-hidden="true">116,025 both ways</span></span>
-            </a>
-          </li>
-          <li class="mt-card" style="--tilt:-0.8deg;--nudge:8px" data-i="2">
-            <a class="mt-sheet" href="models/logistic-regression.html">
-              <span class="mt-tape" aria-hidden="true"></span>
-              <span class="mt-no mono">03 / 05</span>
-              <span class="mt-name">Logistic regression</span>
-              <span class="mt-q">How does a model say “probably” instead of a number?</span>
-              <span class="mt-fig"><svg class="plot " viewBox="0 0 320 240" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><path class="pl-grid" d="M20 0V240M40 0V240M60 0V240M80 0V240M100 0V240M120 0V240M140 0V240M160 0V240M180 0V240M200 0V240M220 0V240M240 0V240M260 0V240M280 0V240M300 0V240M0 20H320M0 40H320M0 60H320M0 80H320M0 100H320M0 120H320M0 140H320M0 160H320M0 180H320M0 200H320M0 220H320"/><path class="pl-axis" d="M34 17V206H303"/><text class="pl-ax" x="303" y="220" text-anchor="end">w·x + b</text><text class="pl-ax" x="38" y="27">p</text><path class="pl-mid" d="M168.5 17V206"/><g class="pl-dot"><circle cx="180.8" cy="197.8" r="2.2"/><circle cx="226.2" cy="196.3" r="2.2"/><circle cx="135.9" cy="195.5" r="2.2"/><circle cx="151.2" cy="194.7" r="2.2"/><circle cx="169.3" cy="190.8" r="2.2"/><circle cx="209.7" cy="190" r="2.2"/><circle cx="129.5" cy="189.3" r="2.2"/><circle cx="143" cy="187.7" r="2.2"/><circle cx="110.2" cy="186.9" r="2.2"/><circle cx="131.2" cy="184.6" r="2.2"/><circle cx="140.1" cy="183.8" r="2.2"/><circle cx="122" cy="201.8" r="2.2"/><circle cx="145.1" cy="201" r="2.2"/><circle cx="127.7" cy="200.2" r="2.2"/><circle cx="117.4" cy="199.5" r="2.2"/><circle cx="106.3" cy="198.7" r="2.2"/><circle cx="150.3" cy="197.9" r="2.2"/><circle cx="110.8" cy="197.1" r="2.2"/><circle cx="106.7" cy="195.6" r="2.2"/><circle cx="196.1" cy="194" r="2.2"/><circle cx="82.9" cy="193.2" r="2.2"/><circle cx="117.9" cy="188.5" r="2.2"/><circle cx="128.6" cy="187.8" r="2.2"/><circle cx="92" cy="186.2" r="2.2"/><circle cx="132" cy="185.4" r="2.2"/><circle cx="99" cy="184.6" r="2.2"/><circle cx="111.2" cy="202.6" r="2.2"/><circle cx="73.8" cy="198" r="2.2"/><circle cx="138.4" cy="197.2" r="2.2"/><circle cx="106.5" cy="196.4" r="2.2"/><circle cx="97.6" cy="195.6" r="2.2"/><circle cx="80.8" cy="194.8" r="2.2"/><circle cx="83.7" cy="193.3" r="2.2"/><circle cx="137.6" cy="190.9" r="2.2"/><circle cx="111.2" cy="189.4" r="2.2"/><circle cx="72.7" cy="188.6" r="2.2"/><circle cx="147.6" cy="187.8" r="2.2"/><circle cx="158" cy="186.3" r="2.2"/><circle cx="123.8" cy="184.7" r="2.2"/><circle cx="132.2" cy="201.9" r="2.2"/><circle cx="131.9" cy="201.1" r="2.2"/><circle cx="121.6" cy="200.4" r="2.2"/><circle cx="136.1" cy="199.6" r="2.2"/><circle cx="180" cy="198" r="2.2"/><circle cx="64.1" cy="197.2" r="2.2"/><circle cx="88.2" cy="196.5" r="2.2"/><circle cx="97.3" cy="195.7" r="2.2"/><circle cx="150.1" cy="192.6" r="2.2"/><circle cx="184.3" cy="191.8" r="2.2"/><circle cx="156.9" cy="191" r="2.2"/><circle cx="100.7" cy="190.2" r="2.2"/><circle cx="207.6" cy="189.4" r="2.2"/><circle cx="86.7" cy="188.7" r="2.2"/><circle cx="120.5" cy="187.1" r="2.2"/><circle cx="158.7" cy="202" r="2.2"/><circle cx="139.6" cy="200.4" r="2.2"/><circle cx="80.3" cy="199.6" r="2.2"/><circle cx="75.8" cy="198.9" r="2.2"/><circle cx="107.3" cy="197.3" r="2.2"/><circle cx="142.8" cy="194.2" r="2.2"/><circle cx="77.7" cy="191.8" r="2.2"/><circle cx="101.9" cy="190.3" r="2.2"/><circle cx="80.4" cy="188.7" r="2.2"/><circle cx="111" cy="187.9" r="2.2"/><circle cx="92.5" cy="187.2" r="2.2"/><circle cx="121.1" cy="184.8" r="2.2"/><circle cx="138.1" cy="200.5" r="2.2"/><circle cx="177.9" cy="199.7" r="2.2"/><circle cx="118.4" cy="198.9" r="2.2"/><circle cx="105.2" cy="197.4" r="2.2"/><circle cx="129.4" cy="196.6" r="2.2"/><circle cx="130.8" cy="193.5" r="2.2"/><circle cx="173.5" cy="191.9" r="2.2"/><circle cx="145.1" cy="191.1" r="2.2"/><circle cx="117.3" cy="190.4" r="2.2"/><circle cx="64.9" cy="188.8" r="2.2"/><circle cx="166" cy="188" r="2.2"/><circle cx="141.1" cy="186.5" r="2.2"/><circle cx="159.8" cy="184.9" r="2.2"/><circle cx="112.8" cy="199.8" r="2.2"/><circle cx="107.6" cy="199" r="2.2"/><circle cx="103.9" cy="198.2" r="2.2"/><circle cx="92.2" cy="197.4" r="2.2"/><circle cx="188" cy="196.7" r="2.2"/><circle cx="112.7" cy="195.9" r="2.2"/><circle cx="57.4" cy="195.1" r="2.2"/><circle cx="124.4" cy="193.5" r="2.2"/><circle cx="139" cy="192.8" r="2.2"/><circle cx="109.8" cy="189.6" r="2.2"/><circle cx="147" cy="188.1" r="2.2"/><circle cx="154.1" cy="187.3" r="2.2"/><circle cx="109" cy="186.5" r="2.2"/><circle cx="137.3" cy="185.7" r="2.2"/><circle cx="151" cy="185" r="2.2"/><circle cx="138.3" cy="183.4" r="2.2"/><circle cx="125.7" cy="200.6" r="2.2"/><circle cx="91" cy="199.8" r="2.2"/><circle cx="111.8" cy="195.9" r="2.2"/><circle cx="136.3" cy="195.2" r="2.2"/><circle cx="137.2" cy="192.8" r="2.2"/><circle cx="172.5" cy="192" r="2.2"/><circle cx="165.1" cy="191.3" r="2.2"/><circle cx="198.8" cy="189.7" r="2.2"/><circle cx="156.6" cy="188.9" r="2.2"/><circle cx="144.2" cy="187.4" r="2.2"/><circle cx="131.7" cy="185.8" r="2.2"/><circle cx="138.7" cy="184.2" r="2.2"/><circle cx="110" cy="183.5" r="2.2"/><circle cx="131.5" cy="202.2" r="2.2"/><circle cx="97.2" cy="201.5" r="2.2"/><circle cx="120.9" cy="200.7" r="2.2"/><circle cx="170.5" cy="199.1" r="2.2"/><circle cx="130.3" cy="195.2" r="2.2"/><circle cx="106.2" cy="194.4" r="2.2"/><circle cx="174.9" cy="193.7" r="2.2"/><circle cx="155.7" cy="192.1" r="2.2"/><circle cx="135.7" cy="190.5" r="2.2"/><circle cx="94" cy="189.8" r="2.2"/><circle cx="103.2" cy="188.2" r="2.2"/><circle cx="92.4" cy="187.4" r="2.2"/><circle cx="98.1" cy="186.6" r="2.2"/><circle cx="166.1" cy="185.9" r="2.2"/><circle cx="170.8" cy="185.1" r="2.2"/><circle cx="96.8" cy="184.3" r="2.2"/><circle cx="122.1" cy="201.5" r="2.2"/><circle cx="105.5" cy="200" r="2.2"/><circle cx="146.2" cy="199.2" r="2.2"/><circle cx="79" cy="196.8" r="2.2"/><circle cx="107.8" cy="196.1" r="2.2"/><circle cx="131.9" cy="193.7" r="2.2"/><circle cx="230" cy="192.2" r="2.2"/><circle cx="118.2" cy="190.6" r="2.2"/><circle cx="140.3" cy="189" r="2.2"/><circle cx="109.2" cy="188.3" r="2.2"/><circle cx="142.1" cy="186.7" r="2.2"/><circle cx="137" cy="185.9" r="2.2"/><circle cx="155.2" cy="184.4" r="2.2"/><circle cx="112.4" cy="201.6" r="2.2"/><circle cx="106.1" cy="198.5" r="2.2"/><circle cx="119.7" cy="196.9" r="2.2"/><circle cx="117.8" cy="196.1" r="2.2"/><circle cx="137.7" cy="195.3" r="2.2"/><circle cx="150.8" cy="194.6" r="2.2"/><circle cx="151.1" cy="192.2" r="2.2"/><circle cx="92.7" cy="191.4" r="2.2"/><circle cx="109.9" cy="189.1" r="2.2"/><circle cx="145.2" cy="187.5" r="2.2"/><circle cx="127.4" cy="186.8" r="2.2"/><circle cx="120.7" cy="186" r="2.2"/><circle cx="164.6" cy="185.2" r="2.2"/></g><g class="pl-hit"><circle cx="258.2" cy="35.7" r="2.2"/><circle cx="139.8" cy="34.1" r="2.2"/><circle cx="192.4" cy="31" r="2.2"/><circle cx="219.8" cy="30.2" r="2.2"/><circle cx="234.5" cy="29.4" r="2.2"/><circle cx="271.7" cy="28.7" r="2.2"/><circle cx="165.2" cy="25.5" r="2.2"/><circle cx="270" cy="23.2" r="2.2"/><circle cx="210.1" cy="22.4" r="2.2"/><circle cx="256.3" cy="39.6" r="2.2"/><circle cx="189.8" cy="33.4" r="2.2"/><circle cx="189.4" cy="31.8" r="2.2"/><circle cx="264" cy="29.5" r="2.2"/><circle cx="217" cy="28.7" r="2.2"/><circle cx="219.3" cy="27.9" r="2.2"/><circle cx="226.5" cy="27.2" r="2.2"/><circle cx="135.3" cy="26.4" r="2.2"/><circle cx="161.5" cy="24" r="2.2"/><circle cx="169.9" cy="20.9" r="2.2"/><circle cx="195.6" cy="38.9" r="2.2"/><circle cx="145.3" cy="38.1" r="2.2"/><circle cx="240.2" cy="37.4" r="2.2"/><circle cx="241.9" cy="36.6" r="2.2"/><circle cx="219.6" cy="35.8" r="2.2"/><circle cx="219.6" cy="31.1" r="2.2"/><circle cx="155.7" cy="29.6" r="2.2"/><circle cx="203.7" cy="28.8" r="2.2"/><circle cx="179.5" cy="27.2" r="2.2"/><circle cx="246.1" cy="24.1" r="2.2"/><circle cx="129.6" cy="22.6" r="2.2"/><circle cx="113.7" cy="21" r="2.2"/><circle cx="231.9" cy="39.8" r="2.2"/><circle cx="280.9" cy="35.9" r="2.2"/><circle cx="226.3" cy="32" r="2.2"/><circle cx="201.2" cy="31.2" r="2.2"/><circle cx="223.4" cy="30.4" r="2.2"/><circle cx="220" cy="25" r="2.2"/><circle cx="121.5" cy="23.4" r="2.2"/><circle cx="251.9" cy="22.6" r="2.2"/><circle cx="196.5" cy="21.8" r="2.2"/><circle cx="197.2" cy="21.1" r="2.2"/><circle cx="211" cy="20.3" r="2.2"/><circle cx="164.2" cy="38.3" r="2.2"/><circle cx="173.7" cy="35.2" r="2.2"/><circle cx="268.3" cy="33.6" r="2.2"/><circle cx="213" cy="32.8" r="2.2"/><circle cx="183.1" cy="32" r="2.2"/><circle cx="220.5" cy="30.5" r="2.2"/><circle cx="188.4" cy="29.7" r="2.2"/><circle cx="210" cy="28.1" r="2.2"/><circle cx="134.9" cy="26.6" r="2.2"/><circle cx="180.3" cy="23.5" r="2.2"/><circle cx="277.7" cy="22.7" r="2.2"/><circle cx="226.2" cy="21.1" r="2.2"/><circle cx="227.6" cy="20.3" r="2.2"/><circle cx="252.6" cy="39.1" r="2.2"/><circle cx="255" cy="38.3" r="2.2"/><circle cx="257.8" cy="35.2" r="2.2"/><circle cx="199.1" cy="32.9" r="2.2"/><circle cx="169.3" cy="32.1" r="2.2"/><circle cx="176.5" cy="31.3" r="2.2"/><circle cx="232.2" cy="29.8" r="2.2"/><circle cx="186" cy="26.6" r="2.2"/><circle cx="238.6" cy="24.3" r="2.2"/><circle cx="182" cy="22.7" r="2.2"/><circle cx="185.3" cy="21.2" r="2.2"/><circle cx="267.1" cy="20.4" r="2.2"/><circle cx="143.1" cy="39.2" r="2.2"/><circle cx="211.7" cy="38.4" r="2.2"/><circle cx="212" cy="37.6" r="2.2"/><circle cx="250.6" cy="31.4" r="2.2"/><circle cx="201.7" cy="29" r="2.2"/><circle cx="159.2" cy="28.3" r="2.2"/><circle cx="147.7" cy="27.5" r="2.2"/><circle cx="269.4" cy="25.9" r="2.2"/><circle cx="127.2" cy="21.2" r="2.2"/><circle cx="249.1" cy="39.2" r="2.2"/><circle cx="220.6" cy="38.5" r="2.2"/><circle cx="201.4" cy="36.1" r="2.2"/><circle cx="303" cy="35.3" r="2.2"/><circle cx="167.6" cy="34.6" r="2.2"/><circle cx="187.2" cy="33.8" r="2.2"/><circle cx="249.6" cy="31.4" r="2.2"/><circle cx="155.5" cy="30.7" r="2.2"/><circle cx="238.2" cy="27.5" r="2.2"/><circle cx="242.6" cy="25.2" r="2.2"/><circle cx="216.3" cy="23.6" r="2.2"/><circle cx="197.4" cy="22.1" r="2.2"/><circle cx="221" cy="37" r="2.2"/><circle cx="211.5" cy="35.4" r="2.2"/><circle cx="240.5" cy="34.6" r="2.2"/><circle cx="193.3" cy="33.8" r="2.2"/><circle cx="247.9" cy="33.1" r="2.2"/><circle cx="197.4" cy="29.9" r="2.2"/><circle cx="164.7" cy="28.4" r="2.2"/><circle cx="278.6" cy="26.1" r="2.2"/><circle cx="226.7" cy="20.6" r="2.2"/><circle cx="232.3" cy="39.4" r="2.2"/><circle cx="265.1" cy="37.8" r="2.2"/><circle cx="179.7" cy="35.5" r="2.2"/><circle cx="198" cy="34.7" r="2.2"/><circle cx="192.8" cy="32.4" r="2.2"/><circle cx="178.7" cy="31.6" r="2.2"/><circle cx="196.1" cy="30" r="2.2"/><circle cx="270.7" cy="28.5" r="2.2"/><circle cx="217.9" cy="26.9" r="2.2"/><circle cx="203.9" cy="24.6" r="2.2"/><circle cx="205.1" cy="22.2" r="2.2"/><circle cx="210.6" cy="20.7" r="2.2"/><circle cx="197.7" cy="39.4" r="2.2"/><circle cx="156.8" cy="37.9" r="2.2"/><circle cx="273.8" cy="37.1" r="2.2"/><circle cx="203.7" cy="36.3" r="2.2"/><circle cx="168.7" cy="34.8" r="2.2"/><circle cx="239.3" cy="30.9" r="2.2"/><circle cx="133.7" cy="30.1" r="2.2"/><circle cx="257.6" cy="27.7" r="2.2"/><circle cx="138.3" cy="27" r="2.2"/><circle cx="143.4" cy="25.4" r="2.2"/><circle cx="279.2" cy="21.5" r="2.2"/></g><path class="pl-line" d="M34 192.8L37.4 192.8L40.7 192.8L44.1 192.8L47.5 192.7L50.8 192.7L54.2 192.6L57.5 192.5L60.9 192.5L64.3 192.4L67.6 192.2L71 192.1L74.4 191.9L77.7 191.7L81.1 191.5L84.4 191.2L87.8 190.9L91.2 190.4L94.5 190L97.9 189.4L101.3 188.7L104.6 187.9L108 186.9L111.3 185.7L114.7 184.4L118.1 182.8L121.4 180.9L124.8 178.7L128.1 176.2L131.5 173.3L134.9 170L138.2 166.2L141.6 161.9L145 157.1L148.3 151.8L151.7 146L155 139.7L158.4 133L161.8 126.1L165.1 118.8L168.5 111.5L171.9 104.2L175.2 96.9L178.6 90L182 83.3L185.3 77L188.7 71.2L192 65.9L195.4 61.1L198.8 56.8L202.1 53L205.5 49.7L208.9 46.8L212.2 44.3L215.6 42.1L218.9 40.2L222.3 38.6L225.7 37.3L229 36.1L232.4 35.1L235.8 34.3L239.1 33.6L242.5 33L245.8 32.6L249.2 32.1L252.6 31.8L255.9 31.5L259.3 31.3L262.7 31.1L266 30.9L269.4 30.8L272.7 30.6L276.1 30.5L279.5 30.5L282.8 30.4L286.2 30.3L289.6 30.3L292.9 30.2L296.3 30.2L299.6 30.2L303 30.2"/></svg></span>
-              <span class="mt-eq" aria-hidden="true">p = σ(w·x + b)</span>
-              <span class="mt-foot"><span class="mt-status mono">Notebook</span><span class="mt-note hand" aria-hidden="true">one patient at a time</span></span>
-            </a>
-          </li>
-          <li class="mt-card" style="--tilt:1deg;--nudge:-3px" data-i="3">
-            <a class="mt-sheet" href="models/gradient-descent.html">
-              <span class="mt-tape" aria-hidden="true"></span>
-              <span class="mt-no mono">04 / 05</span>
-              <span class="mt-name">Gradient descent</span>
-              <span class="mt-q">What does the learning rate actually change?</span>
-              <span class="mt-fig"><svg class="plot " viewBox="0 0 320 240" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><path class="pl-grid" d="M20 0V240M40 0V240M60 0V240M80 0V240M100 0V240M120 0V240M140 0V240M160 0V240M180 0V240M200 0V240M220 0V240M240 0V240M260 0V240M280 0V240M300 0V240M0 20H320M0 40H320M0 60H320M0 80H320M0 100H320M0 120H320M0 140H320M0 160H320M0 180H320M0 200H320M0 220H320"/><path class="pl-iso" d="M184 133.3L179.9 132M192 132.5L184 133.3M192.9 132L192 132.5M176 129.9L172.9 126M179.9 132L176 129.9M192.9 132L199.5 126M172.9 126L171.3 120M199.5 126L200 124.7M201 120L200 124.7M171.3 120L172.9 114M200 115.3L199.5 114M201 120L200 115.3M172.9 114L176 110.1M179.9 108L176 110.1M199.5 114L192.9 108M179.9 108L184 106.7M192 107.5L184 106.7M192.9 108L192 107.5M168 151.6L165.1 150M176 154.3L168 151.6M184 155.5L176 154.3M192 155.1L184 155.5M200 153.2L192 155.1M207.1 150L200 153.2M160 146.7L157 144M165.1 150L160 146.7M207.1 150L208 149.5M215.1 144L208 149.5M152 138.2L151.9 138M157 144L152 138.2M215.1 144L216 143.1M219.9 138L216 143.1M151.9 138L149 132M219.9 138L223.1 132M149 132L147.2 126M223.1 132L224 129.4M224.9 126L224 129.4M147.2 126L146.6 120M224.9 126L225.4 120M146.6 120L147.2 114M225.4 120L224.9 114M147.2 114L149 108M224 110.6L223.1 108M224.9 114L224 110.6M149 108L151.9 102M223.1 108L219.9 102M151.9 102L152 101.8M157 96L152 101.8M216 96.9L215.1 96M219.9 102L216 96.9M157 96L160 93.3M165.1 90L160 93.3M208 90.5L207.1 90M215.1 96L208 90.5M165.1 90L168 88.4M176 85.7L168 88.4M184 84.5L176 85.7M192 84.9L184 84.5M200 86.8L192 84.9M207.1 90L200 86.8M176 174.6L172.9 174M184 175.3L176 174.6M192 175.1L184 175.3M199.5 174L192 175.1M160 170.1L155.6 168M168 172.9L160 170.1M172.9 174L168 172.9M199.5 174L200 173.9M208 171.6L200 173.9M216 168.3L208 171.6M216.6 168L216 168.3M152 166.1L146 162M155.6 168L152 166.1M216.6 168L224 163.5M226 162L224 163.5M144 160.4L139.4 156M146 162L144 160.4M226 162L232 156.7M232.7 156L232 156.7M136 152.2L134.4 150M139.4 156L136 152.2M232.7 156L237.6 150M134.4 150L130.7 144M237.6 150L240 146.4M241.4 144L240 146.4M128 138.5L127.8 138M130.7 144L128 138.5M241.4 144L244.1 138M127.8 138L126 132M244.1 138L246 132M126 132L124.9 126M246 132L247.1 126M124.9 126L124.6 120M247.1 126L247.5 120M124.6 120L124.9 114M247.5 120L247.1 114M124.9 114L126 108M247.1 114L246 108M126 108L127.8 102M246 108L244.1 102M127.8 102L128 101.5M130.7 96L128 101.5M244.1 102L241.4 96M130.7 96L134.4 90M240 93.6L237.6 90M241.4 96L240 93.6M134.4 90L136 87.8M139.4 84L136 87.8M237.6 90L232.7 84M139.4 84L144 79.6M146 78L144 79.6M232 83.3L226 78M232.7 84L232 83.3M146 78L152 73.9M155.6 72L152 73.9M224 76.5L216.6 72M226 78L224 76.5M155.6 72L160 69.9M168 67.1L160 69.9M172.9 66L168 67.1M200 66.1L199.5 66M208 68.4L200 66.1M216 71.7L208 68.4M216.6 72L216 71.7M172.9 66L176 65.4M184 64.7L176 65.4M192 64.9L184 64.7M199.5 66L192 64.9M168 192.9L164 192M176 194.1L168 192.9M184 194.7L176 194.1M192 194.5L184 194.7M200 193.6L192 194.5M208 192.1L200 193.6M208.3 192L208 192.1M152 188.1L147.2 186M160 191L152 188.1M164 192L160 191M208.3 192L216 189.6M224 186.4L216 189.6M224.9 186L224 186.4M144 184.4L136.5 180M147.2 186L144 184.4M224.9 186L232 182.2M235.4 180L232 182.2M136 179.7L128.6 174M136.5 180L136 179.7M235.4 180L240 176.7M243.3 174L240 176.7M128 173.5L122.4 168M128.6 174L128 173.5M243.3 174L248 169.7M249.6 168L248 169.7M120 165.3L117.4 162M122.4 168L120 165.3M249.6 168L254.6 162M117.4 162L113.3 156M254.6 162L256 160.1M258.7 156L256 160.1M112 153.8L110 150M113.3 156L112 153.8M258.7 156L262 150M110 150L107.4 144M262 150L264 145.5M264.6 144L264 145.5M107.4 144L105.4 138M264.6 144L266.5 138M105.4 138L104 132M266.5 138L267.9 132M104 131.9L103.2 126M104 132L104 131.9M267.9 132L268.7 126M103.2 126L103 120M268.7 126L269 120M103 120L103.2 114M269 120L268.7 114M103.2 114L104 108.1M104 108L104 108.1M268.7 114L267.9 108M104 108L105.4 102M267.9 108L266.5 102M105.4 102L107.4 96M266.5 102L264.6 96M107.4 96L110 90M264 94.5L262 90M264.6 96L264 94.5M110 90L112 86.2M113.3 84L112 86.2M262 90L258.7 84M113.3 84L117.4 78M256 79.9L254.6 78M258.7 84L256 79.9M117.4 78L120 74.7M122.4 72L120 74.7M254.6 78L249.6 72M122.4 72L128 66.5M128.6 66L128 66.5M248 70.3L243.3 66M249.6 72L248 70.3M128.6 66L136 60.3M136.5 60L136 60.3M240 63.3L235.4 60M243.3 66L240 63.3M136.5 60L144 55.6M147.2 54L144 55.6M232 57.8L224.9 54M235.4 60L232 57.8M147.2 54L152 51.9M160 49L152 51.9M164 48L160 49M216 50.4L208.3 48M224 53.6L216 50.4M224.9 54L224 53.6M164 48L168 47.1M176 45.9L168 47.1M184 45.3L176 45.9M192 45.5L184 45.3M200 46.4L192 45.5M208 47.9L200 46.4M208.3 48L208 47.9M152 210.8L149.5 210M160 212.9L152 210.8M168 214.4L160 212.9M176 215.4L168 214.4M184 215.8L176 215.4M192 215.7L184 215.8M200 215L192 215.7M208 213.7L200 215M216 211.9L208 213.7M222.5 210L216 211.9M136 204.6L134.8 204M144 208L136 204.6M149.5 210L144 208M222.5 210L224 209.5M232 206.4L224 209.5M237.1 204L232 206.4M128 200.3L124.2 198M134.8 204L128 200.3M237.1 204L240 202.6M247.9 198L240 202.6M120 195.2L115.8 192M124.2 198L120 195.2M247.9 198L248 197.9M256 192.2L248 197.9M256.3 192L256 192.2M112 188.9L108.9 186M115.8 192L112 188.9M256.3 192L263.2 186M104 181.1L103 180M108.9 186L104 181.1M263.2 186L264 185.2M269 180L264 185.2M103 180L98.1 174M269 180L272 176.5M273.9 174L272 176.5M96 171.2L93.9 168M98.1 174L96 171.2M273.9 174L278.1 168M93.9 168L90.3 162M278.1 168L280 164.9M281.7 162L280 164.9M88 157.5L87.3 156M90.3 162L88 157.5M281.7 162L284.6 156M87.3 156L84.9 150M284.6 156L287.1 150M84.9 150L83 144M287.1 150L288 147.4M289.1 144L288 147.4M83 144L81.4 138M289.1 144L290.5 138M81.4 138L80.3 132M290.5 138L291.6 132M80 128.9L79.7 126M80.3 132L80 128.9M291.6 132L292.2 126M79.7 126L79.5 120M292.2 126L292.4 120M79.5 120L79.7 114M292.4 120L292.2 114M79.7 114L80 111.1M80.3 108L80 111.1M292.2 114L291.6 108M80.3 108L81.4 102M291.6 108L290.5 102M81.4 102L83 96M290.5 102L289.1 96M83 96L84.9 90M288 92.6L287.1 90M289.1 96L288 92.6M84.9 90L87.3 84M287.1 90L284.6 84M87.3 84L88 82.5M90.3 78L88 82.5M284.6 84L281.7 78M90.3 78L93.9 72M280 75.1L278.1 72M281.7 78L280 75.1M93.9 72L96 68.8M98.1 66L96 68.8M278.1 72L273.9 66M98.1 66L103 60M272 63.5L269 60M273.9 66L272 63.5M103 60L104 58.9M108.9 54L104 58.9M264 54.8L263.2 54M269 60L264 54.8M108.9 54L112 51.1M115.8 48L112 51.1M263.2 54L256.3 48M115.8 48L120 44.8M124.2 42L120 44.8M248 42.1L247.9 42M256 47.8L248 42.1M256.3 48L256 47.8M124.2 42L128 39.7M134.8 36L128 39.7M240 37.4L237.1 36M247.9 42L240 37.4M134.8 36L136 35.4M144 32L136 35.4M149.5 30L144 32M224 30.5L222.5 30M232 33.6L224 30.5M237.1 36L232 33.6M149.5 30L152 29.2M160 27.1L152 29.2M168 25.6L160 27.1M176 24.6L168 25.6M184 24.2L176 24.6M192 24.3L184 24.2M200 25L192 24.3M208 26.3L200 25M216 28.1L208 26.3M222.5 30L216 28.1M152 235.3L147.2 234M160 236.9L152 235.3M168 238.1L160 236.9M176 238.9L168 238.1M184 239.2L176 238.9M192 239.1L184 239.2M200 238.6L192 239.1M208 237.6L200 238.6M216 236.1L208 237.6M224 234.3L216 236.1M224.9 234L224 234.3M136 230.4L129.8 228M144 233.1L136 230.4M147.2 234L144 233.1M224.9 234L232 231.8M240 228.9L232 231.8M242.1 228L240 228.9M120 223.4L117.4 222M128 227.2L120 223.4M129.8 228L128 227.2M242.1 228L248 225.4M254.6 222L248 225.4M112 218.9L107.4 216M117.4 222L112 218.9M254.6 222L256 221.3M264 216.4L256 221.3M264.6 216L264 216.4M104 213.7L99.1 210M107.4 216L104 213.7M264.6 216L272 210.7M272.9 210L272 210.7M96 207.5L92 204M99.1 210L96 207.5M272.9 210L280 204.1M280.1 204L280 204.1M88 200.3L85.8 198M92 204L88 200.3M280.1 204L286.2 198M85.8 198L80.3 192M286.2 198L288 196.1M291.6 192L288 196.1M80 191.6L75.7 186M80.3 192L80 191.6M291.6 192L296 186.5M296.4 186L296 186.5M72 180.8L71.5 180M75.7 186L72 180.8M296.4 186L300.5 180M71.5 180L67.9 174M300.5 180L304 174.3M304.2 174L304 174.3M67.9 174L64.7 168M304.2 174L307.3 168M64 166.5L62 162M64.7 168L64 166.5M307.3 168L310 162M62 162L59.7 156M310 162L312 156.9M312.3 156L312 156.9M59.7 156L57.8 150M312.3 156L314.2 150M57.8 150L56.2 144M314.2 150L315.8 144M56 143.1L55 138M56.2 144L56 143.1M315.8 144L316.9 138M55 138L54.2 132M316.9 138L317.8 132M54.2 132L53.7 126M317.8 132L318.3 126M53.7 126L53.5 120M318.3 126L318.5 120M53.5 120L53.7 114M318.5 120L318.3 114M53.7 114L54.2 108M318.3 114L317.8 108M54.2 108L55 102M317.8 108L316.9 102M55 102L56 96.9M56.2 96L56 96.9M316.9 102L315.8 96M56.2 96L57.8 90M315.8 96L314.2 90M57.8 90L59.7 84M314.2 90L312.3 84M59.7 84L62 78M312 83.1L310 78M312.3 84L312 83.1M62 78L64 73.5M64.7 72L64 73.5M310 78L307.3 72M64.7 72L67.9 66M307.3 72L304.2 66M67.9 66L71.5 60M304 65.7L300.5 60M304.2 66L304 65.7M71.5 60L72 59.2M75.7 54L72 59.2M300.5 60L296.4 54M75.7 54L80 48.4M80.3 48L80 48.4M296 53.5L291.6 48M296.4 54L296 53.5M80.3 48L85.8 42M288 43.9L286.2 42M291.6 48L288 43.9M85.8 42L88 39.7M92 36L88 39.7M286.2 42L280.1 36M92 36L96 32.5M99.1 30L96 32.5M280 35.9L272.9 30M280.1 36L280 35.9M99.1 30L104 26.3M107.4 24L104 26.3M272 29.3L264.6 24M272.9 30L272 29.3M107.4 24L112 21.1M117.4 18L112 21.1M256 18.7L254.6 18M264 23.6L256 18.7M264.6 24L264 23.6M117.4 18L120 16.6M128 12.8L120 16.6M129.8 12L128 12.8M248 14.6L242.1 12M254.6 18L248 14.6M129.8 12L136 9.6M144 6.9L136 9.6M147.2 6L144 6.9M232 8.2L224.9 6M240 11.1L232 8.2M242.1 12L240 11.1M147.2 6L152 4.7M160 3.1L152 4.7M168 1.9L160 3.1M176 1.1L168 1.9M184 0.8L176 1.1M192 0.9L184 0.8M200 1.4L192 0.9M208 2.4L200 1.4M216 3.9L208 2.4M224 5.7L216 3.9M224.9 6L224 5.7M96 238.9L88.4 234M97.8 240L96 238.9M274.2 240L280 236.4M283.5 234L280 236.4M88 233.7L80.3 228M88.4 234L88 233.7M283.5 234L288 230.8M291.6 228L288 230.8M80 227.7L73.2 222M80.3 228L80 227.7M291.6 228L296 224.4M298.7 222L296 224.4M72 220.9L66.9 216M73.2 222L72 220.9M298.7 222L304 217.1M305.1 216L304 217.1M64 213L61.3 210M66.9 216L64 213M305.1 216L310.7 210M61.3 210L56.2 204M310.7 210L312 208.5M315.8 204L312 208.5M56 203.8L51.7 198M56.2 204L56 203.8M315.8 204L320 198.5M48 192.7L47.6 192M51.7 198L48 192.7M47.6 192L44 186M44 186L40.7 180M40 178.6L37.8 174M40.7 180L40 178.6M37.8 174L35.3 168M35.3 168L33.1 162M32 158.6L31.2 156M33.1 162L32 158.6M31.2 156L29.7 150M29.7 150L28.4 144M28.4 144L27.4 138M27.4 138L26.7 132M26.7 132L26.3 126M26.3 126L26.1 120M26.1 120L26.3 114M26.3 114L26.7 108M26.7 108L27.4 102M27.4 102L28.4 96M28.4 96L29.7 90M29.7 90L31.2 84M31.2 84L32 81.4M33.1 78L32 81.4M33.1 78L35.3 72M35.3 72L37.8 66M37.8 66L40 61.4M40.7 60L40 61.4M40.7 60L44 54M44 54L47.6 48M47.6 48L48 47.3M51.7 42L48 47.3M51.7 42L56 36.2M56.2 36L56 36.2M320 41.5L315.8 36M56.2 36L61.3 30M312 31.5L310.7 30M315.8 36L312 31.5M61.3 30L64 27M66.9 24L64 27M310.7 30L305.1 24M66.9 24L72 19.1M73.2 18L72 19.1M304 22.9L298.7 18M305.1 24L304 22.9M73.2 18L80 12.3M80.3 12L80 12.3M296 15.6L291.6 12M298.7 18L296 15.6M80.3 12L88 6.3M88.4 6L88 6.3M288 9.2L283.5 6M291.6 12L288 9.2M88.4 6L96 1.1M97.8 0L96 1.1M280 3.6L274.2 0M283.5 6L280 3.6M48 238L44 234M50.2 240L48 238M40 229.9L38.3 228M44 234L40 229.9M38.3 228L33.1 222M32 220.7L28.4 216M33.1 222L32 220.7M28.4 216L24 210M24 210L20.1 204M24 210L24 210M20.1 204L16.5 198M16 197L13.3 192M16.5 198L16 197M13.3 192L10.4 186M8 180.7L7.7 180M10.4 186L8 180.7M7.7 180L5.4 174M5.4 174L3.3 168M3.3 168L1.5 162M1.5 162L0 156.4M1.5 78L0 83.6M1.5 78L3.3 72M3.3 72L5.4 66M5.4 66L7.7 60M7.7 60L8 59.3M10.4 54L8 59.3M10.4 54L13.3 48M13.3 48L16 43M16.5 42L16 43M16.5 42L20.1 36M20.1 36L24 30M24 30L24 30M24 30L28.4 24M28.4 24L32 19.3M33.1 18L32 19.3M33.1 18L38.3 12M38.3 12L40 10.1M44 6L40 10.1M44 6L48 2M50.2 0L48 2"/><path class="pl-path" d="M53.3 36L66.6 44.4L78.5 52L89.3 58.8L99 64.9L107.7 70.4L115.5 75.4L122.5 79.8L128.9 83.8L134.6 87.5L139.7 90.7L144.4 93.6L148.5 96.3L152.3 98.6L155.6 100.8L158.7 102.7L161.4 104.4L163.9 106L166.1 107.4L168.1 108.7L169.9 109.8L171.5 110.8L172.9 111.7L174.2 112.6L175.4 113.3L176.5 114L177.4 114.6L178.3 115.1L179 115.6L179.7 116L180.4 116.4L180.9 116.8L181.4 117.1L181.9 117.4L182.3 117.7L182.7 117.9L183 118.1L183.3 118.3L183.6 118.5L183.8 118.6L184 118.8L184.2 118.9L184.4 119L184.6 119.1L184.7 119.2L184.8 119.3L185 119.3L185.1 119.4L185.1 119.5L185.2 119.5L185.3 119.6L185.4 119.6L185.4 119.6L185.5 119.7L185.5 119.7L185.6 119.7L185.6 119.8L185.7 119.8L185.7 119.8L185.7 119.8L185.8 119.8"/><g class="pl-guess"><circle cx="53.3" cy="36" r="2.2"/><circle cx="99" cy="64.9" r="2.2"/><circle cx="128.9" cy="83.8" r="2.2"/><circle cx="148.5" cy="96.3" r="2.2"/><circle cx="161.4" cy="104.4" r="2.2"/><circle cx="169.9" cy="109.8" r="2.2"/><circle cx="175.4" cy="113.3" r="2.2"/><circle cx="179" cy="115.6" r="2.2"/><circle cx="181.4" cy="117.1" r="2.2"/><circle cx="183" cy="118.1" r="2.2"/><circle cx="184" cy="118.8" r="2.2"/><circle cx="184.7" cy="119.2" r="2.2"/><circle cx="185.1" cy="119.5" r="2.2"/><circle cx="185.4" cy="119.6" r="2.2"/><circle cx="185.6" cy="119.8" r="2.2"/><circle cx="185.8" cy="119.8" r="2.2"/></g><circle class="pl-start" cx="53.3" cy="36" r="5"/><circle class="pl-end" cx="185.8" cy="119.8" r="4"/><text class="pl-ax" x="8" y="232">w →</text><text class="pl-ax" x="8" y="16">b ↑</text></svg></span>
-              <span class="mt-eq" aria-hidden="true">J(w, b) = (1/2n) Σ (wx + b − y)²</span>
-              <span class="mt-foot"><span class="mt-status mono">From the linear regression notebook</span><span class="mt-note hand" aria-hidden="true">too big a step climbs out</span></span>
-            </a>
-          </li>
-          <li class="mt-card" style="--tilt:-1.5deg;--nudge:5px" data-i="4">
-            <a class="mt-sheet" href="models/perceptron.html">
-              <span class="mt-tape" aria-hidden="true"></span>
-              <span class="mt-no mono">05 / 05</span>
-              <span class="mt-name">Perceptron</span>
-              <span class="mt-q">What happens if I swap the sigmoid for a plain yes or no?</span>
-              <span class="mt-fig"><svg class="plot " viewBox="0 0 320 240" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><path class="pl-grid" d="M20 0V240M40 0V240M60 0V240M80 0V240M100 0V240M120 0V240M140 0V240M160 0V240M180 0V240M200 0V240M220 0V240M240 0V240M260 0V240M280 0V240M300 0V240M0 20H320M0 40H320M0 60H320M0 80H320M0 100H320M0 120H320M0 140H320M0 160H320M0 180H320M0 200H320M0 220H320"/><path class="pl-axis" d="M34 17V206H303"/><text class="pl-ax" x="303" y="220" text-anchor="end">epoch</text><text class="pl-ax" x="38" y="27">accuracy</text><g class="pl-bar"><rect x="31.2" y="121" width="5.7" height="85.1"/><rect x="40.1" y="131.1" width="5.7" height="74.9"/><rect x="49.1" y="145.1" width="5.7" height="60.9"/><rect x="58.1" y="128.6" width="5.7" height="77.4"/><rect x="67" y="128.6" width="5.7" height="77.4"/><rect x="76" y="128.6" width="5.7" height="77.4"/><rect x="85" y="134.9" width="5.7" height="71.1"/><rect x="93.9" y="138.7" width="5.7" height="67.3"/><rect x="102.9" y="131.1" width="5.7" height="74.9"/><rect x="111.9" y="127.3" width="5.7" height="78.7"/><rect x="120.8" y="128.6" width="5.7" height="77.4"/><rect x="129.8" y="127.3" width="5.7" height="78.7"/><rect x="138.8" y="129.8" width="5.7" height="76.2"/><rect x="147.7" y="134.9" width="5.7" height="71.1"/><rect x="156.7" y="134.9" width="5.7" height="71.1"/><rect x="165.7" y="133.6" width="5.7" height="72.4"/><rect x="174.6" y="133.6" width="5.7" height="72.4"/><rect x="183.6" y="127.3" width="5.7" height="78.7"/><rect x="192.6" y="131.1" width="5.7" height="74.9"/><rect x="201.5" y="128.6" width="5.7" height="77.4"/><rect x="210.5" y="128.6" width="5.7" height="77.4"/><rect x="219.5" y="140" width="5.7" height="66"/><rect x="228.4" y="126" width="5.7" height="80"/><rect x="237.4" y="131.1" width="5.7" height="74.9"/><rect x="246.4" y="128.6" width="5.7" height="77.4"/><rect x="255.3" y="132.4" width="5.7" height="73.6"/><rect x="264.3" y="136.2" width="5.7" height="69.8"/><rect x="273.3" y="128.6" width="5.7" height="77.4"/><rect x="282.2" y="133.6" width="5.7" height="72.4"/><rect x="291.2" y="127.3" width="5.7" height="78.7"/></g><path class="pl-mid" d="M34 71.6H303"/><text class="pl-ax" x="303" y="65.6" text-anchor="end">logistic 85.6%</text><path class="pl-line" d="M34 159.8L43 92.6L51.9 85.6L60.9 102.4L69.9 82.8L78.8 82.8L87.8 95.4L96.8 85.6L105.7 92.6L114.7 102.4L123.7 89.8L132.6 101L141.6 112.2L150.6 85.6L159.5 88.4L168.5 92.6L177.5 89.8L186.4 106.6L195.4 95.4L204.4 87L213.3 94L222.3 87L231.3 94L240.2 94L249.2 92.6L258.2 102.4L267.1 85.6L276.1 95.4L285.1 99.6L294 96.8L303 87"/></svg></span>
-              <span class="mt-eq" aria-hidden="true">ŷ = 1 if w·x + b ≥ 0, else 0</span>
-              <span class="mt-foot"><span class="mt-status mono">Written for this site</span><span class="mt-note hand" aria-hidden="true">no notebook yet</span></span>
-            </a>
-          </li>
-          </ol>
-        </div>
-        <div class="mt-nav" aria-label="Move through the models">
-          <button type="button" class="mt-btn" data-mt-prev aria-label="Previous model">←</button>
-          <span class="mt-label mono" aria-hidden="true">Models</span>
-          <span class="mt-count mono" data-mt-count aria-live="polite">01 / 05</span>
-          <button type="button" class="mt-btn" data-mt-next aria-label="Next model">→</button>
-        </div>
-      </div>
-      <!-- catalogue:mltrack:end -->
-    </section>
-
-    <!-- ============ 04 Scratchbook ============ -->
+    <!-- ============ 03 Scratchbook ============ -->
     <section class="section notebook-section" id="notebook" aria-labelledby="nb-title">
       <div class="wrap">
         <header class="sec-head nb-head">
           <div>
-            <p class="eyebrow"><span class="sec-no">04</span> Scratchbook</p>
-            <h2 class="display-title" id="nb-title">Half-finished things on the desk</h2>
+            <p class="eyebrow"><span class="sec-no">03</span> Scratchbook</p>
+            <h2 class="display-title" id="nb-title">The unfinished is <em>interesting, too.</em></h2>
           </div>
-          <p class="sec-tag">Old notebooks, a hackathon pipeline<br>and an assistant I&rsquo;m still building.</p>
+          <div class="nb-head-side">
+            <p class="sec-tag">A few pages from the things I&rsquo;m figuring out.<br>Some work. Some lead to better questions.</p>
+            <div class="nb-view" role="group" aria-label="Scratchbook view" data-nb-views hidden>
+              <button type="button" data-view="book" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5.3 8.2 4.8 4 4.8v13.4c4.2 0 6.5.5 8 1.7 1.5-1.2 3.8-1.7 8-1.7V4.8c-4.2 0-6.5.5-8 1.7Zm0 0v13.4"/></svg>Notebook</button>
+              <button type="button" data-view="reading" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Reading view</button>
+            </div>
+          </div>
         </header>
+        <div class="nb-shell" data-notebook hidden>
+          <nav class="nb-tabs" aria-label="Jump to an experiment" data-nb-tabs></nav>
+          <div class="nb-stage" data-nb-stage tabindex="-1" aria-roledescription="scratchbook" aria-label="Scratchbook of experiments. Use the left and right arrow keys to turn pages.">
+            <div class="nb-book" data-nb-book></div>
+          </div>
+          <div class="nb-controls" data-nb-controls>
+            <p class="nb-indicator mono" data-nb-indicator aria-live="polite">Page 01 of 05</p>
+            <div class="nb-btns">
+              <button type="button" class="nb-sound" data-nb-sound aria-pressed="true" aria-label="Page sounds on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="snd-on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="snd-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+              <button type="button" class="nb-prev" data-nb-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Previous</span></button>
+              <button type="button" class="nb-next" data-nb-next><span>Turn the page</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+        </div>
         <!-- catalogue:notebook:start -->
-        <div class="desk" data-desk>
-          <p class="desk-hint hand" aria-hidden="true">pick one up ↘</p>
-          <div class="desk-pile" data-desk-pile>
-          <article class="dsheet" id="xp-lorenz" data-sheet="0" style="--rot:-2.2deg;--x:2%;--y:0px" aria-labelledby="xp-lorenz-title">
-            <p class="ds-tab"><button type="button" class="ds-grab" data-grab aria-label="Pick up Lorenz attractor"><span class="ds-no">01</span> Chaos</button><span class="ds-tape" aria-hidden="true"></span></p>
-            <div class="ds-body">
-              <div class="ds-words">
-                <p class="xp-kicker"><span class="xp-no">Experiment 01</span> / Dynamical systems</p>
-                <h3 id="xp-lorenz-title">A little chaos</h3>
-                <p class="ds-sub">Lorenz attractor</p>
-                <p class="ds-q">How can a simple system become unpredictable?</p>
-                <p class="ds-desc">Three coupled equations with σ = 10, ρ = 28 and β = 8/3, stepped with forward Euler at dt = 0.01. The notebook also covers phase space and the Van der Pol oscillator.</p>
-                <p class="ds-eq" aria-label="Equation: ẋ = σ(y − x)   ẏ = x(ρ − z) − y   ż = xy − βz">ẋ = σ(y − x)   ẏ = x(ρ − z) − y   ż = xy − βz</p>
-                <p class="ds-tags mono" translate="no">Python / Matplotlib</p>
-                <p class="ds-foot"><span class="status" data-status="Archived">Archived</span> <a class="ds-link" href="https://github.com/jahaanb7/Lorenz-Attractor-Simulation">Source <span aria-hidden="true">↗</span></a></p>
-                <div class="ds-notes">
-                  <div class="ds-scrap">
-                    <p>The trajectory never repeats and never settles, yet it stays on the same two-lobed shape. Bounded but unpredictable was the idea I wanted to see.</p>
-                    <p class="hand">chaotic is not the same as random</p>
-                  </div>
-                  <p class="ds-sticky"><span class="mono">Still asking</span> How quickly do two starting points 10⁻⁵ apart stop agreeing?</p>
-                </div>
+        <div class="reading" id="notebook-reading" data-reading>
+          <nav class="reading-contents" aria-label="Experiments in this notebook">
+            <p class="mono">Contents</p>
+            <ol>
+            <li><a href="#xp-lorenz" data-xp-link="lorenz"><span class="toc-no">1</span><span class="toc-title">Lorenz attractor</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-meta">Dynamical systems</span></a></li>
+            <li><a href="#xp-particle-simulation" data-xp-link="particle-simulation"><span class="toc-no">2</span><span class="toc-title">Particle simulation</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-meta">Numerical integration</span></a></li>
+            <li><a href="#xp-myelovar" data-xp-link="myelovar"><span class="toc-no">3</span><span class="toc-title">Myelovar</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-meta">Computational biology · hackathon</span></a></li>
+            <li><a href="#xp-buffy" data-xp-link="buffy"><span class="toc-no">4</span><span class="toc-title">Buffy</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-meta">Software · desktop assistant</span></a></li>
+            <li><a href="#xp-ml-notebooks" data-xp-link="ml-notebooks"><span class="toc-no">5</span><span class="toc-title">Machine learning notebooks</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-meta">Machine learning</span></a></li>
+            </ol>
+          </nav>
+          <article class="xp" id="xp-lorenz" data-xp="lorenz" data-tab="Chaos" data-layout="plot" aria-labelledby="xp-lorenz-title">
+            <div class="xp-a">
+              <p class="xp-kicker"><span class="xp-no">Experiment 01</span> / Dynamical systems</p>
+              <h3 id="xp-lorenz-title">A little chaos</h3>
+              <p class="xp-sub">Lorenz attractor</p>
+              <p class="xp-q">How can a simple system become unpredictable?</p>
+              <p class="xp-desc">Three coupled equations with σ = 10, ρ = 28 and β = 8/3, stepped with forward Euler at dt = 0.01. The notebook also covers phase space and the Van der Pol oscillator.</p>
+              <p class="xp-eq" aria-label="Equation: ẋ = σ(y − x)   ẏ = x(ρ − z) − y   ż = xy − βz">ẋ = σ(y − x)   ẏ = x(ρ − z) − y   ż = xy − βz</p>
+              <p class="xp-tags" translate="no">Python / Matplotlib</p>
+              <div class="xp-foot">
+                <span class="xp-state"><span class="dot" aria-hidden="true"></span>Archived</span>
+                <a class="xp-open-link" href="https://github.com/jahaanb7/Lorenz-Attractor-Simulation">Open the project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
-              <div class="ds-pinboard" data-prints="2">
-              <figure class="ds-print">
-                <img src="assets/images/lorenz-attractor.webp" width="407" height="396" alt="The Lorenz attractor plotted in three dimensions: two looping lobes traced by a single trajectory." loading="lazy" decoding="async">
-                <figcaption>5,000 steps from (0.01, 0.01, 0.01), plotted with Matplotlib.</figcaption>
-              </figure>
-              <figure class="ds-print ds-small ds-small-1">
+              <p class="xp-folio mono" aria-hidden="true">01 / 05</p>
+            </div>
+            <div class="xp-b" data-figs="3">
+              <figure class="xp-fig">
+              <img src="assets/images/lorenz-attractor.webp" width="407" height="396" alt="The Lorenz attractor plotted in three dimensions: two looping lobes traced by a single trajectory." loading="lazy" decoding="async">
+              <figcaption>5,000 steps from (0.01, 0.01, 0.01), plotted with Matplotlib.</figcaption>
+            </figure>
+              <figure class="xp-fig xp-more">
                 <img src="assets/images/lorenz-xz.webp" width="919" height="840" alt="The Lorenz trajectory projected onto the x–z plane: two loops joined in a butterfly shape." loading="lazy" decoding="async">
                 <figcaption>x against z</figcaption>
               </figure>
-              <figure class="ds-print ds-small ds-small-2">
+              <figure class="xp-fig xp-more">
                 <img src="assets/images/lorenz-split.webp" width="1120" height="520" alt="x over time for two runs that start 0.00001 apart; the two curves match until about t = 14, then separate." loading="lazy" decoding="async">
                 <figcaption>Two starts 10⁻⁵ apart part ways near t = 14</figcaption>
               </figure>
-              </div>
+              <p class="hand xp-note">chaotic is not the same as random</p>
+              <p class="xp-obs">The trajectory never repeats and never settles, yet it stays on the same two-lobed shape. Bounded but unpredictable was the idea I wanted to see.</p>
+              <p class="xp-openq"><span class="mono">Open question</span> How quickly do two starting points 10⁻⁵ apart stop agreeing?</p>
             </div>
-            <p class="ds-folio mono" aria-hidden="true">01 / 05</p>
           </article>
-          <article class="dsheet" id="xp-particle-simulation" data-sheet="1" style="--rot:1.8deg;--x:10%;--y:0px" aria-labelledby="xp-particle-simulation-title">
-            <p class="ds-tab"><button type="button" class="ds-grab" data-grab aria-label="Pick up Particle simulation"><span class="ds-no">02</span> Particles</button><span class="ds-tape" aria-hidden="true"></span></p>
-            <div class="ds-body">
-              <div class="ds-words">
-                <p class="xp-kicker"><span class="xp-no">Experiment 02</span> / Numerical integration</p>
-                <h3 id="xp-particle-simulation-title">Everything pulls on everything</h3>
-                <p class="ds-sub">Particle simulation</p>
-                <p class="ds-q">What happens when particles only feel gravity and each other?</p>
-                <p class="ds-desc">Particles fall toward a point with an inverse-square pull (softened below a distance of 5 so nothing divides by zero), bounce off each other with elastic collisions, and stay inside a sphere. Rendered with OpenGL; released for macOS, Linux and Windows.</p>
-                <p class="ds-tags mono" translate="no">C++ / OpenGL / GLM / CMake</p>
-                <p class="ds-foot"><span class="status" data-status="Working prototype">Working prototype</span> <a class="ds-link" href="https://github.com/jahaanb7/Science-Simulations">Source <span aria-hidden="true">↗</span></a></p>
-                <div class="ds-notes">
-                  <div class="ds-scrap">
-                    <p>Velocity Verlet averages the old and new accelerations, so it needs the force evaluated twice per step. That ordering is the whole difference from the semi-implicit Euler loop in the fluid simulation.</p>
-                    <p class="hand">compare with the fluid sim&#39;s integrator</p>
-                  </div>
-                </div>
+          <article class="xp" id="xp-particle-simulation" data-xp="particle-simulation" data-tab="Particles" data-layout="printout" aria-labelledby="xp-particle-simulation-title">
+            <div class="xp-a">
+              <p class="xp-kicker"><span class="xp-no">Experiment 02</span> / Numerical integration</p>
+              <h3 id="xp-particle-simulation-title">Everything pulls on everything</h3>
+              <p class="xp-sub">Particle simulation</p>
+              <p class="xp-q">What happens when particles only feel gravity and each other?</p>
+              <p class="xp-desc">Particles fall toward a point with an inverse-square pull (softened below a distance of 5 so nothing divides by zero), bounce off each other with elastic collisions, and stay inside a sphere. Rendered with OpenGL; released for macOS, Linux and Windows.</p>
+              <p class="xp-tags" translate="no">C++ / OpenGL / GLM / CMake</p>
+              <div class="xp-foot">
+                <span class="xp-state"><span class="dot" aria-hidden="true"></span>Working prototype</span>
+                <a class="xp-open-link" href="https://github.com/jahaanb7/Science-Simulations">Open the project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
-              <div class="ds-pinboard" data-prints="1">
-              <figure class="ds-print ds-code">
-                <pre tabindex="0" aria-label="C++ source from ParticleSimulation/main.cpp"><code>void VerletIntegration(Particle3D&amp; particle, float deltaTime){
+              <p class="xp-folio mono" aria-hidden="true">02 / 05</p>
+            </div>
+            <div class="xp-b" data-figs="2">
+              <figure class="xp-fig xp-code">
+              <pre tabindex="0" aria-label="C++ source from ParticleSimulation/main.cpp"><code>void VerletIntegration(Particle3D&amp; particle, float deltaTime){
   particle.position += particle.velocity * deltaTime
                      + 0.5f * particle.acceleration * deltaTime * deltaTime;
   glm::vec3 oldAcceleration = particle.acceleration;
@@ -687,9 +624,9 @@
   SetGravity(particle);
   particle.velocity += 0.5f * (oldAcceleration + particle.acceleration) * deltaTime;
 }</code></pre>
-                <figcaption><span class="mono">ParticleSimulation/main.cpp</span></figcaption>
-              </figure>
-              <figure class="ds-print ds-sketch">
+              <figcaption><span class="mono">ParticleSimulation/main.cpp</span></figcaption>
+            </figure>
+              <figure class="xp-sketch">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" class="sketch sketch-verlet" role="img" aria-labelledby="verlet-t verlet-d">
 <title id="verlet-t">Order of operations in one velocity Verlet step</title>
 <desc id="verlet-d">A timeline from t to t plus delta t. Step 1 moves the position with the old velocity and acceleration, step 2 recomputes the acceleration at the new position, step 3 updates the velocity with the average of the old and new accelerations.</desc>
@@ -717,61 +654,54 @@
 </svg>
                 <figcaption>The three steps of one update, in the order the code runs them.</figcaption>
               </figure>
-              </div>
+              <p class="hand xp-note">compare with the fluid sim&#39;s integrator</p>
+              <p class="xp-obs">Velocity Verlet averages the old and new accelerations, so it needs the force evaluated twice per step. That ordering is the whole difference from the semi-implicit Euler loop in the fluid simulation.</p>
             </div>
-            <p class="ds-folio mono" aria-hidden="true">02 / 05</p>
           </article>
-          <article class="dsheet" id="xp-myelovar" data-sheet="2" style="--rot:-1deg;--x:4%;--y:0px" aria-labelledby="xp-myelovar-title">
-            <p class="ds-tab"><button type="button" class="ds-grab" data-grab aria-label="Pick up Myelovar"><span class="ds-no">03</span> Myelovar</button><span class="ds-tape" aria-hidden="true"></span></p>
-            <div class="ds-body">
-              <div class="ds-words">
-                <p class="xp-kicker"><span class="xp-no">Experiment 03</span> / Computational biology · hackathon</p>
-                <h3 id="xp-myelovar-title">Reading the quiet genome</h3>
-                <p class="ds-sub">Myelovar</p>
-                <p class="ds-q">Which non-coding variants could plausibly matter in multiple myeloma, and why?</p>
-                <p class="ds-desc">Seven stages, s0 to s6. Load the variants, drop common ones, keep those inside 18 ENCODE regulatory tracks from MM.1S myeloma cells, score transcription-factor motif disruption in a ±30 bp window, link each element to a target gene, weigh myeloma relevance with DepMap CRISPR data, then rank.</p>
-                <p class="ds-tags mono" translate="no">Python / FastAPI / React / 33 tests</p>
-                <p class="ds-foot"><span class="status" data-status="Working prototype">Working prototype</span> <a class="ds-link" href="https://github.com/jahaanb7/BioMedizone_Hackathon">Source <span aria-hidden="true">↗</span></a></p>
-                <div class="ds-notes">
-                  <div class="ds-scrap">
-                    <p>Most of the work was making each filter explainable. Every surviving variant carries a plain-English evidence chain, so a reader can see which stage kept it and why.</p>
-                    <p class="hand">research use only, not a diagnostic</p>
-                  </div>
-                </div>
+          <article class="xp" id="xp-myelovar" data-xp="myelovar" data-tab="Myelovar" data-layout="pasted" aria-labelledby="xp-myelovar-title">
+            <div class="xp-a">
+              <p class="xp-kicker"><span class="xp-no">Experiment 03</span> / Computational biology · hackathon</p>
+              <h3 id="xp-myelovar-title">Reading the quiet genome</h3>
+              <p class="xp-sub">Myelovar</p>
+              <p class="xp-q">Which non-coding variants could plausibly matter in multiple myeloma, and why?</p>
+              <p class="xp-desc">Seven stages, s0 to s6. Load the variants, drop common ones, keep those inside 18 ENCODE regulatory tracks from MM.1S myeloma cells, score transcription-factor motif disruption in a ±30 bp window, link each element to a target gene, weigh myeloma relevance with DepMap CRISPR data, then rank.</p>
+              <p class="xp-tags" translate="no">Python / FastAPI / React / 33 tests</p>
+              <div class="xp-foot">
+                <span class="xp-state"><span class="dot" aria-hidden="true"></span>Working prototype</span>
+                <a class="xp-open-link" href="https://github.com/jahaanb7/BioMedizone_Hackathon">Open the project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
-              <div class="ds-pinboard" data-prints="1">
-              <figure class="ds-print">
-                <img src="assets/images/myelovar-funnel.webp" width="1170" height="546" alt="Funnel chart from the Myelovar web interface showing how many variants survive each pipeline stage." loading="lazy" decoding="async">
-                <figcaption>Stage-by-stage variant counts from the pipeline&#39;s own funnel view.</figcaption>
-              </figure>
-              <figure class="ds-print ds-small ds-small-1">
+              <p class="xp-folio mono" aria-hidden="true">03 / 05</p>
+            </div>
+            <div class="xp-b" data-figs="2">
+              <figure class="xp-fig">
+              <img src="assets/images/myelovar-funnel.webp" width="1170" height="546" alt="Funnel chart from the Myelovar web interface showing how many variants survive each pipeline stage." loading="lazy" decoding="async">
+              <figcaption>Stage-by-stage variant counts from the pipeline&#39;s own funnel view.</figcaption>
+            </figure>
+              <figure class="xp-fig xp-more">
                 <img src="assets/images/myelovar-ui.webp" width="1280" height="650" alt="The Myelovar review page: a variant funnel from 3,935,734 to 48,113 variants beside the Motif Ledger title, labelled illustrative sample data." loading="lazy" decoding="async">
                 <figcaption>The review page, on sample data</figcaption>
               </figure>
-              </div>
+              <p class="hand xp-note">research use only, not a diagnostic</p>
+              <p class="xp-obs">Most of the work was making each filter explainable. Every surviving variant carries a plain-English evidence chain, so a reader can see which stage kept it and why.</p>
             </div>
-            <p class="ds-folio mono" aria-hidden="true">03 / 05</p>
           </article>
-          <article class="dsheet" id="xp-buffy" data-sheet="3" style="--rot:2.4deg;--x:13%;--y:0px" aria-labelledby="xp-buffy-title">
-            <p class="ds-tab"><button type="button" class="ds-grab" data-grab aria-label="Pick up Buffy"><span class="ds-no">04</span> Buffy</button><span class="ds-tape" aria-hidden="true"></span></p>
-            <div class="ds-body">
-              <div class="ds-words">
-                <p class="xp-kicker"><span class="xp-no">Experiment 04</span> / Software · desktop assistant</p>
-                <h3 id="xp-buffy-title">An assistant I can read</h3>
-                <p class="ds-sub">Buffy</p>
-                <p class="ds-q">What would a personal assistant look like if I could read every line of it?</p>
-                <p class="ds-desc">An Electron and TypeScript assistant that can run a local model through Ollama or Claude through the API. Every tool is tagged with a scope; reads run freely, while file deletions, shell commands and anything external wait for a click. A pause switch denies every call until it is turned off.</p>
-                <p class="ds-tags mono" translate="no">TypeScript / Electron / Vitest</p>
-                <p class="ds-foot"><span class="status" data-status="In progress">In progress</span> <a class="ds-link" href="https://github.com/jahaanb7/J.A.R.V.I.S">Source <span aria-hidden="true">↗</span></a></p>
-                <div class="ds-notes">
-                  <div class="ds-scrap">
-                    <p>Writing the policy as a small class with its own tests made the safety rule something I could check, rather than something I hoped the model would follow.</p>
-                  </div>
-                </div>
+          <article class="xp" id="xp-buffy" data-xp="buffy" data-tab="Buffy" data-layout="flow" aria-labelledby="xp-buffy-title">
+            <div class="xp-a">
+              <p class="xp-kicker"><span class="xp-no">Experiment 04</span> / Software · desktop assistant</p>
+              <h3 id="xp-buffy-title">An assistant I can read</h3>
+              <p class="xp-sub">Buffy</p>
+              <p class="xp-q">What would a personal assistant look like if I could read every line of it?</p>
+              <p class="xp-desc">An Electron and TypeScript assistant that can run a local model through Ollama or Claude through the API. Every tool is tagged with a scope; reads run freely, while file deletions, shell commands and anything external wait for a click. A pause switch denies every call until it is turned off.</p>
+              <p class="xp-tags" translate="no">TypeScript / Electron / Vitest</p>
+              <div class="xp-foot">
+                <span class="xp-state"><span class="dot" aria-hidden="true"></span>In progress</span>
+                <a class="xp-open-link" href="https://github.com/jahaanb7/J.A.R.V.I.S">Open the project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
-              <div class="ds-pinboard" data-prints="2">
-              <figure class="ds-print ds-code">
-                <pre tabindex="0" aria-label="TypeScript source from src/core/permissions.ts"><code>const DEFAULT_RULES: Record&lt;Scope, Decision&gt; = {
+              <p class="xp-folio mono" aria-hidden="true">04 / 05</p>
+            </div>
+            <div class="xp-b" data-figs="3">
+              <figure class="xp-fig xp-code">
+              <pre tabindex="0" aria-label="TypeScript source from src/core/permissions.ts"><code>const DEFAULT_RULES: Record&lt;Scope, Decision&gt; = {
   read: &#39;allow&#39;,
   local_write: &#39;allow&#39;,
   destructive: &#39;ask&#39;,
@@ -785,9 +715,9 @@ setRule(scope: Scope, decision: Decision): void {
   }
   this.rules[scope] = decision;
 }</code></pre>
-                <figcaption><span class="mono">src/core/permissions.ts</span></figcaption>
-              </figure>
-              <figure class="ds-print ds-sketch">
+              <figcaption><span class="mono">src/core/permissions.ts</span></figcaption>
+            </figure>
+              <figure class="xp-sketch">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 260" class="sketch sketch-buffy-scopes" role="img" aria-labelledby="buffyscopes-t buffyscopes-d">
 <title id="buffyscopes-t">Sketch of Buffy's permission rules</title>
 <desc id="buffyscopes-d">Five tool scopes on the left. read and local_write run immediately; destructive, external and system wait for approval. external is circled: the code refuses to set it to allow.</desc>
@@ -810,80 +740,62 @@ setRule(scope: Scope, decision: Decision): void {
 </svg>
                 <figcaption>DEFAULT_RULES from the policy file, drawn as a flow.</figcaption>
               </figure>
-              <figure class="ds-print ds-small ds-small-1">
+              <figure class="xp-fig xp-more">
                 <img src="assets/images/buffy-ui.webp" width="1000" height="425" alt="Buffy’s Today view: a sidebar with Chat, Schedule, Tasks, Widgets, Approvals, Memory and Activity, a briefing card and a quick sticky note." loading="lazy" decoding="async">
                 <figcaption>The Today view</figcaption>
               </figure>
-              </div>
+              <p class="xp-obs">Writing the policy as a small class with its own tests made the safety rule something I could check, rather than something I hoped the model would follow.</p>
             </div>
-            <p class="ds-folio mono" aria-hidden="true">04 / 05</p>
           </article>
-          <article class="dsheet" id="xp-ml-notebooks" data-sheet="4" style="--rot:-1.6deg;--x:7%;--y:0px" aria-labelledby="xp-ml-notebooks-title">
-            <p class="ds-tab"><button type="button" class="ds-grab" data-grab aria-label="Pick up Machine learning notebooks"><span class="ds-no">05</span> Learning</button><span class="ds-tape" aria-hidden="true"></span></p>
-            <div class="ds-body">
-              <div class="ds-words">
-                <p class="xp-kicker"><span class="xp-no">Experiment 05</span> / Machine learning</p>
-                <h3 id="xp-ml-notebooks-title">Watching a model learn</h3>
-                <p class="ds-sub">Machine learning notebooks</p>
-                <p class="ds-q">What is a model actually doing when it learns?</p>
-                <p class="ds-desc">Linear regression by gradient descent and by the normal equation, plus logistic regression, written with NumPy and pandas instead of a machine learning library.</p>
-                <p class="ds-eq" aria-label="Equation: θ = (XᵀX)⁻¹ Xᵀy">θ = (XᵀX)⁻¹ Xᵀy</p>
-                <p class="ds-tags mono" translate="no">Python / NumPy / pandas / Jupyter</p>
-                <p class="ds-foot"><span class="status" data-status="Archived">Archived</span> <a class="ds-link" href="#models">The five models <span aria-hidden="true">→</span></a> <a class="ds-link" href="https://github.com/jahaanb7/Machine-Learning-Models">Source <span aria-hidden="true">↗</span></a></p>
-                <div class="ds-notes">
-                  <div class="ds-scrap">
-                    <p>The normal equation gives the answer in one line of linear algebra, which made it obvious what gradient descent is iterating toward.</p>
-                  </div>
-                </div>
+          <article class="xp" id="xp-ml-notebooks" data-xp="ml-notebooks" data-tab="Learning" data-layout="equation" aria-labelledby="xp-ml-notebooks-title">
+            <div class="xp-a">
+              <p class="xp-kicker"><span class="xp-no">Experiment 05</span> / Machine learning</p>
+              <h3 id="xp-ml-notebooks-title">Watching a model learn</h3>
+              <p class="xp-sub">Machine learning notebooks</p>
+              <p class="xp-q">What is a model actually doing when it learns?</p>
+              <p class="xp-desc">Linear regression by gradient descent and by the normal equation, plus logistic regression, written with NumPy and pandas instead of a machine learning library.</p>
+              <p class="xp-eq" aria-label="Equation: θ = (XᵀX)⁻¹ Xᵀy">θ = (XᵀX)⁻¹ Xᵀy</p>
+              <p class="xp-tags" translate="no">Python / NumPy / pandas / Jupyter</p>
+              <div class="xp-foot">
+                <span class="xp-state"><span class="dot" aria-hidden="true"></span>Archived</span>
+                <a class="xp-open-link" href="https://github.com/jahaanb7/Machine-Learning-Models">Open the project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
-              <div class="ds-pinboard" data-prints="1">
-              <figure class="ds-print">
-                <img src="assets/images/ml-normal-equation.webp" width="1264" height="448" alt="Three scatter plots of house price against square footage, bedrooms and bathrooms, with one predicted house marked separately." loading="lazy" decoding="async">
-                <figcaption>Normal-equation fit on house_prices.csv; the separate point is the prediction for 2,100 sq ft, 2 bedrooms, 2 bathrooms.</figcaption>
-              </figure>
-              <figure class="ds-print ds-small ds-small-1">
+              <p class="xp-folio mono" aria-hidden="true">05 / 05</p>
+            </div>
+            <div class="xp-b" data-figs="2">
+              <figure class="xp-fig">
+              <img src="assets/images/ml-normal-equation.webp" width="1264" height="448" alt="Three scatter plots of house price against square footage, bedrooms and bathrooms, with one predicted house highlighted in orange." loading="lazy" decoding="async">
+              <figcaption>Normal-equation fit on house_prices.csv; the orange point is the prediction for 2,100 sq ft, 2 bedrooms, 2 bathrooms.</figcaption>
+            </figure>
+              <figure class="xp-fig xp-more">
                 <img src="assets/images/ml-linear-fit.webp" width="543" height="448" alt="Scatter plot of scaled house price against square footage: actual prices in one shade, the model’s guesses in another along a rising band." loading="lazy" decoding="async">
                 <figcaption>Guesses against prices, by size</figcaption>
               </figure>
-              </div>
+              <p class="xp-obs">The normal equation gives the answer in one line of linear algebra, which made it obvious what gradient descent is iterating toward.</p>
             </div>
-            <p class="ds-folio mono" aria-hidden="true">05 / 05</p>
           </article>
-          </div>
-          <aside class="desk-side">
-            <nav class="desk-index" aria-label="Sheets on the desk">
-              <p class="mono">On the desk</p>
-              <ol>
-              <li><a href="#xp-lorenz" data-pick-sheet="0"><span class="ds-no">01</span> Lorenz attractor</a></li>
-              <li><a href="#xp-particle-simulation" data-pick-sheet="1"><span class="ds-no">02</span> Particle simulation</a></li>
-              <li><a href="#xp-myelovar" data-pick-sheet="2"><span class="ds-no">03</span> Myelovar</a></li>
-              <li><a href="#xp-buffy" data-pick-sheet="3"><span class="ds-no">04</span> Buffy</a></li>
-              <li><a href="#xp-ml-notebooks" data-pick-sheet="4"><span class="ds-no">05</span> Machine learning notebooks</a></li>
-              </ol>
-            </nav>
-            <section class="desk-open" aria-labelledby="open-q-title">
-              <h3 id="open-q-title" class="mono">Questions I haven&rsquo;t answered</h3>
-              <ol>
+          <aside class="xp-open" aria-labelledby="open-q-title">
+            <h3 id="open-q-title">Open questions</h3>
+            <ol>
               <li>How cleanly can I pull a hydrogen-line peak out of noise with a cheap SDR?</li>
               <li>Can I flag radio interference automatically before it ruins an observation?</li>
               <li>Could ATLAS measure the Milky Way&#39;s rotation from Doppler-shifted hydrogen?</li>
               <li>How do I fuse three IMUs and two barometers into one state estimate for Orion?</li>
               <li>Which machine learning algorithms can I still implement from the maths up?</li>
-              </ol>
-            </section>
+            </ol>
           </aside>
         </div><!-- catalogue:notebook:end -->
       </div>
     </section>
 
-    <!-- ============ 05 Writing ============ -->
+    <!-- ============ 04 Writing ============ -->
     <section class="section" id="writing" aria-labelledby="writing-title">
       <div class="wrap writing-grid">
         <div class="writing-intro">
           <header class="sec-head">
             <div>
-              <p class="eyebrow"><span class="sec-no">05</span> Writing</p>
-              <h2 class="display-title" id="writing-title">I wrote about the equation before I simulated it</h2>
+              <p class="eyebrow"><span class="sec-no">04</span> Writing</p>
+              <h2 class="display-title" id="writing-title">Explaining it <em>to understand it.</em></h2>
             </div>
           </header>
           <p class="series-title">Schrödinger's Equation for Dummies</p>
@@ -908,9 +820,9 @@ setRule(scope: Scope, decision: Decision): void {
 
   <footer class="site-footer">
     <section class="wrap contact" id="contact" aria-labelledby="contact-title">
-      <p class="eyebrow"><span class="sec-no">06</span> Contact</p>
-      <h2 class="display-title" id="contact-title">Write to me about any of this</h2>
-      <p class="contact-lede">Internships, research, robotics, or a question about one of these projects.</p>
+      <p class="eyebrow"><span class="sec-no">05</span> Contact</p>
+      <h2 class="display-title" id="contact-title">Building something? <em>Let’s talk.</em></h2>
+      <p class="contact-lede">Internships, research, robotics, or a question about one of these projects. I read everything.</p>
       <ul class="contact-links">
         <li><a class="contact-link" data-mail data-u="jahaan.bhavsar77" data-d="gmail.com" href="#contact"><span class="mono">Email</span><span class="contact-val" data-mail-text>jahaan.bhavsar77 [at] gmail [dot] com</span></a></li>
         <li><a class="contact-link" href="https://www.linkedin.com/in/jahaan-bhavsar-962042446/" rel="noopener noreferrer"><span class="mono">LinkedIn</span><span class="contact-val">in/jahaan-bhavsar <span aria-hidden="true">↗</span></span></a></li>

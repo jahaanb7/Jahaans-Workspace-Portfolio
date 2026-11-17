@@ -28,12 +28,11 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="nav" id="site-nav" aria-label="Primary">
         <ul>
-          <li><a href="../#investigations" aria-current="page">Investigations</a></li>
-          <li><a href="../#workbench">Workbench</a></li>
-          <li><a href="../#models">Models</a></li>
-          <li><a href="../#notebook">Scratchbook</a></li>
-          <li><a href="../#writing">Writing</a></li>
-          <li><a href="../#contact">Contact</a></li>
+          <li><a href="../#investigations" aria-current="page"><span class="nav-no" aria-hidden="true">01</span>Investigations</a></li>
+          <li><a href="../#workbench"><span class="nav-no" aria-hidden="true">02</span>Workbench</a></li>
+          <li><a href="../#notebook"><span class="nav-no" aria-hidden="true">03</span>Scratchbook</a></li>
+          <li><a href="../#instruments"><span class="nav-no" aria-hidden="true">04</span>Tools</a></li>
+          <li><a href="../#writing"><span class="nav-no" aria-hidden="true">05</span>Writing</a></li>
           <li><a class="nav-cta" href="https://github.com/jahaanb7">GitHub <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
@@ -43,7 +42,7 @@
 
   <main id="main">
     <div class="wrap">
-      <p class="breadcrumb"><a href="../#quantumsim">← Back to the home page</a></p>
+      <p class="breadcrumb"><a href="../#quantumsim">← Back to the scratchbook</a></p>
 
       <header class="cs-hero">
         <p class="label">Case study 02 · Simulation · JavaScript</p>
@@ -123,7 +122,7 @@ ifft(psiR, psiI);</code></pre>
         <header><span class="label">Design decision</span><h2 id="decision">Physics with no DOM</h2></header>
         <div>
           <p>The physics modules never touch the page. They take numbers and return arrays. The views do the drawing.</p>
-          <p>That separation is what makes the next section possible: the solver can be imported straight into Node and checked against a known answer, with no browser involved. It also means the field guide's figures come from the same functions the app runs, so the article cannot drift away from the code.</p>
+          <p>That separation is what makes the next section possible: the solver can be imported straight into Node and checked against a known answer, with no browser involved. It also means the field guide's figures come from the same functions the app runs, so the article cannot quietly drift away from the code.</p>
         </div>
       </section>
 

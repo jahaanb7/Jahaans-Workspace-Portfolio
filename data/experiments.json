@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "about": "Sheets on the scratchbook desk. Title, question, status, tags and links come from data/projects.json (by projectId); this file holds the sheet content. desk.x (percent) and desk.rot (degrees) place the sheet in the pile; link adds an extra link to the sheet foot. sketch names an SVG in assets/sketches/ pinned beside the figure. openQuestion is an optional question on a sticky note. Run `node tools/build-catalogue.mjs` after editing.",
+  "about": "Pages of the experiment scratchbook. Title, question, status, tags and links come from data/projects.json (by projectId); this file holds the page content. Each experiment fills one two-page spread. layout picks the page composition (pasted, printout, flow, plot, equation; see style.css 'Scratchbook layouts'). sketch names an SVG in assets/sketches/ drawn beside the figure. openQuestion is an optional question printed on the page. Run `node tools/build-catalogue.mjs` after editing.",
   "experiments": [
     {
       "projectId": "lorenz",
@@ -23,6 +23,7 @@
         "Python",
         "Matplotlib"
       ],
+      "layout": "plot",
       "openQuestion": "How quickly do two starting points 10⁻⁵ apart stop agreeing?",
       "gallery": [
         {
@@ -39,11 +40,7 @@
           "alt": "x over time for two runs that start 0.00001 apart; the two curves match until about t = 14, then separate.",
           "caption": "Two starts 10⁻⁵ apart part ways near t = 14"
         }
-      ],
-      "desk": {
-        "x": 2,
-        "rot": -2.2
-      }
+      ]
     },
     {
       "projectId": "particle-simulation",
@@ -66,12 +63,9 @@
         "GLM",
         "CMake"
       ],
+      "layout": "printout",
       "sketch": "verlet",
-      "sketchCaption": "The three steps of one update, in the order the code runs them.",
-      "desk": {
-        "x": 10,
-        "rot": 1.8
-      }
+      "sketchCaption": "The three steps of one update, in the order the code runs them."
     },
     {
       "projectId": "myelovar",
@@ -95,6 +89,7 @@
         "React",
         "33 tests"
       ],
+      "layout": "pasted",
       "gallery": [
         {
           "src": "assets/images/myelovar-ui.webp",
@@ -103,11 +98,7 @@
           "alt": "The Myelovar review page: a variant funnel from 3,935,734 to 48,113 variants beside the Motif Ledger title, labelled illustrative sample data.",
           "caption": "The review page, on sample data"
         }
-      ],
-      "desk": {
-        "x": 4,
-        "rot": -1.0
-      }
+      ]
     },
     {
       "projectId": "buffy",
@@ -129,6 +120,7 @@
         "Electron",
         "Vitest"
       ],
+      "layout": "flow",
       "sketch": "buffy-scopes",
       "sketchCaption": "DEFAULT_RULES from the policy file, drawn as a flow.",
       "gallery": [
@@ -139,11 +131,7 @@
           "alt": "Buffy’s Today view: a sidebar with Chat, Schedule, Tasks, Widgets, Approvals, Memory and Activity, a briefing card and a quick sticky note.",
           "caption": "The Today view"
         }
-      ],
-      "desk": {
-        "x": 13,
-        "rot": 2.4
-      }
+      ]
     },
     {
       "projectId": "ml-notebooks",
@@ -155,8 +143,8 @@
         "src": "assets/images/ml-normal-equation.webp",
         "width": 1264,
         "height": 448,
-        "alt": "Three scatter plots of house price against square footage, bedrooms and bathrooms, with one predicted house marked separately.",
-        "caption": "Normal-equation fit on house_prices.csv; the separate point is the prediction for 2,100 sq ft, 2 bedrooms, 2 bathrooms."
+        "alt": "Three scatter plots of house price against square footage, bedrooms and bathrooms, with one predicted house highlighted in orange.",
+        "caption": "Normal-equation fit on house_prices.csv; the orange point is the prediction for 2,100 sq ft, 2 bedrooms, 2 bathrooms."
       },
       "equation": "θ = (XᵀX)⁻¹ Xᵀy",
       "explanation": "Linear regression by gradient descent and by the normal equation, plus logistic regression, written with NumPy and pandas instead of a machine learning library.",
@@ -168,6 +156,7 @@
         "pandas",
         "Jupyter"
       ],
+      "layout": "equation",
       "gallery": [
         {
           "src": "assets/images/ml-linear-fit.webp",
@@ -176,15 +165,7 @@
           "alt": "Scatter plot of scaled house price against square footage: actual prices in one shade, the model’s guesses in another along a rising band.",
           "caption": "Guesses against prices, by size"
         }
-      ],
-      "desk": {
-        "x": 7,
-        "rot": -1.6
-      },
-      "link": {
-        "href": "#models",
-        "label": "The five models"
-      }
+      ]
     }
   ]
 }
