@@ -46,6 +46,13 @@ export function initNotebook(section) {
   const last = model.length - 1;
   const titles = articles.map((a, i) => a.querySelector('.xp-sub')?.textContent.trim() || a.querySelector('h3')?.textContent.trim() || `Entry ${i + 1}`);
   const tabs = articles.map((a, i) => a.dataset.tab || titles[i]);
+  // Neighbouring entries with the same tab name (the Articles pages) share one tab.
+  const tabOf = [];
+  const groups = [];
+  tabs.forEach((name, i) => {
+    if (!groups.length || tabs[i - 1] !== name) groups.push({ name, first: i });
+    tabOf[i] = groups.length - 1;
+  });
   const pad2 = (n) => String(n).padStart(2, '0');
   const pageOfXp = (i) => 2 * i;
 
@@ -144,10 +151,14 @@ export function initNotebook(section) {
     let h = Math.round(pageW * (spread ? 0.8 : 0.72)); // landscape
     for (const p of pages) {
       const prev = [p.hidden, p.style.cssText];
+      const detached = !p.isConnected; // pages off the current spread are out of the document
+      if (detached) slotR.append(p);
       p.hidden = false;
-      p.style.cssText = `position:absolute;visibility:hidden;width:${pageW}px;height:auto;transform:none;`;
+      // inset:auto, or the page keeps the book's height and its bottom padding is not counted
+      p.style.cssText = `position:absolute;inset:auto;visibility:hidden;width:${pageW}px;height:auto;transform:none;`;
       h = Math.max(h, Math.ceil(p.firstChild.scrollHeight));
       [p.hidden, p.style.cssText] = prev;
+      if (detached) p.remove();
     }
     bookEl.style.setProperty('--page-h', `${h}px`);
   }
@@ -189,9 +200,9 @@ export function initNotebook(section) {
   function buildTabs() {
     tabsNav.textContent = '';
     tabButtons.length = 0;
-    articles.forEach((a, i) => {
-      const name = tabs[i], page = pageOfXp(i), n = i + 1;
-      const b = el('button', null, `<span class="mono">${pad2(n)}</span>${name}`);
+    groups.forEach(({ name, first }, g) => {
+      const page = pageOfXp(first);
+      const b = el('button', null, `<span class="mono">${pad2(g + 1)}</span>${name}`);
       b.type = 'button';
       b.dataset.page = String(page);
       b.addEventListener('click', () => go(page, { focus: true }));
@@ -211,8 +222,8 @@ export function initNotebook(section) {
     nextBtn.disabled = v[v.length - 1] >= last;
     const xi = xpOf(v[0]);
     indicator.innerHTML = `Page ${pad2(xi + 1)} of ${pad2(articles.length)} <span>— ${titles[xi]}</span>`;
-    tabButtons.forEach((b, i) => {
-      if (i === xi) b.setAttribute('aria-current', 'true');
+    tabButtons.forEach((b, g) => {
+      if (g === tabOf[xi]) b.setAttribute('aria-current', 'true');
       else b.removeAttribute('aria-current');
     });
     if (busy) return;

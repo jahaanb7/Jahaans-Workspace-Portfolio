@@ -14,22 +14,35 @@ const BAYER = (() => {
   return out;
 })();
 
-export const Z_MID = 408;          // mm, middle of the assembled rocket (−34 … 850)
-export const LENGTH = 884;         // mm, assembled length, measured from the meshes
-const GAP = 115;                   // mm between parts when fully exploded
+const GAP = 115;                   // mm between parts when exploded, for meshes without explode data
 
-export function prepareMesh(json) {
+// Parts come from assets/mesh/orion-concept.json (tools/make_orion_concept.py): integer tenths of a mm,
+// z up, each part at its assembly position. explode.axial (mm) moves a part along the rocket's axis when
+// exploded; explode.radial (mm) pushes an off-axis part (a servo) away from the axis as well.
+// opts.spin: parts turn a little as they separate (the opening); off-axis parts never spin.
+export function prepareMesh(json, opts = {}) {
   const n = json.parts.length;
   return json.parts.map((p, i) => {
     const v = new Float32Array(p.v.length);
     for (let k = 0; k < v.length; k++) v[k] = p.v[k] / 10;
+    const c = p.center || [0, 0];
+    const rl = Math.hypot(c[0], c[1]);
+    const radial = p.explode?.radial || 0;
     return {
-      id: p.id, name: p.name, lengthMm: p.lengthMm, diameterMm: p.diameterMm,
-      zMid: (p.z[0] + p.z[1]) / 2, v, f: Uint32Array.from(p.f),
-      offset: (i - (n - 1) / 2) * GAP, // explode direction along the axis
-      spin: (i % 2 ? 1 : -1) * 0.5,      // parts turn a little as they separate
+      id: p.id, name: p.name, planned: !!p.planned, lengthMm: p.lengthMm, diameterMm: p.diameterMm,
+      z: p.z, zMid: (p.z[0] + p.z[1]) / 2, cx: c[0], cy: c[1], v, f: Uint32Array.from(p.f),
+      offset: p.explode ? p.explode.axial : (i - (n - 1) / 2) * GAP,
+      rx: rl ? (c[0] / rl) * radial : 0, ry: rl ? (c[1] / rl) * radial : 0,
+      spin: opts.spin === false || rl > 5 ? 0 : (i % 2 ? 1 : -1) * 0.5,
     };
   });
+}
+
+/** The rocket's extent along its axis at an explode amount (0 assembled, 1 apart): { min, max, mid, span } in mm. */
+export function extent(parts, e) {
+  let lo = Infinity, hi = -Infinity;
+  for (const p of parts) { lo = Math.min(lo, p.z[0] + p.offset * e); hi = Math.max(hi, p.z[1] + p.offset * e); }
+  return { min: lo, max: hi, mid: (lo + hi) / 2, span: hi - lo };
 }
 
 function hexToRgb(hex) {
@@ -89,17 +102,19 @@ export function createOrion(parts, width, height) {
     const wantFill = s.mode === 'pixels';
     const anchors = [];
     let drawn = 0, tris = 0;
+    const zMid = s.zMid ?? extent(parts, e).mid;
 
     for (let pi = 0; pi < parts.length; pi++) {
       const p = parts[pi];
       const nv = p.v.length / 3;
-      const dz = p.offset * e;
+      const dz = p.offset * e, ox = p.rx * e, oy = p.ry * e;
       const spin = p.spin * e;
       const cs = Math.cos(s.yaw + spin), ss = Math.sin(s.yaw + spin);
       // model → camera: spin about the rocket axis (z), lift by the explode offset, centre,
       // tilt in the picture plane, then pitch toward the viewer. Camera looks along +y.
       const xf = (x, y, z, out, k) => {
-        let X = x * cs - y * ss, Y = x * ss + y * cs, Z = z + dz - Z_MID;
+        const xo = x + ox, yo = y + oy;
+        let X = xo * cs - yo * ss, Y = xo * ss + yo * cs, Z = z + dz - zMid;
         // pitch about screen x: Y is depth, Z is up
         const Y2 = Y * cp - Z * sp, Z2 = Y * sp + Z * cp;
         // tilt in the picture plane (about depth)
@@ -112,13 +127,15 @@ export function createOrion(parts, width, height) {
       };
       for (let k = 0; k < nv; k++) xf(p.v[k * 3], p.v[k * 3 + 1], p.v[k * 3 + 2], null, k);
 
-      // label anchor: the part's middle on the axis, and the axis direction on screen
+      // label anchor: the part's middle (on the axis for round parts), its size on screen and its depth
       {
-        const zc = p.zMid + dz - Z_MID;
-        const Y2 = -zc * sp, Z2 = zc * cp;
-        const X3 = -Z2 * st, Z3 = Z2 * ct;
+        const ax = p.cx + ox, ay = p.cy + oy;
+        const X = ax * cs - ay * ss, Y = ax * ss + ay * cs, zc = p.zMid + dz - zMid;
+        const Y2 = Y * cp - zc * sp, Z2 = Y * sp + zc * cp;
+        const X3 = X * ct - Z2 * st, Z3 = X * st + Z2 * ct;
         const persp = camD / (camD + Y2);
-        anchors.push({ x: s.centerX + X3 * ppm * persp, y: s.centerY - Z3 * ppm * persp, r: (p.diameterMm / 2) * ppm });
+        const off = Math.hypot(p.cx, p.cy) > 5;
+        anchors.push({ x: s.centerX + X3 * ppm * persp, y: s.centerY - Z3 * ppm * persp, r: (off ? 8 : p.diameterMm / 2) * ppm, depth: Y2 });
       }
 
       const F = p.f;
@@ -182,6 +199,7 @@ export function createOrion(parts, width, height) {
           const r = x + 1 < W ? i + 1 : i, d = y + 1 < H ? i + W : i;
           const edge = pid[r] !== pp || pid[d] !== pp || Math.abs(depth[r] - depth[i]) > 22 || Math.abs(depth[d] - depth[i]) > 22;
           let cov = s.dark ? shade[i] : 1 - shade[i];
+          if (s.inkFloor) cov = s.inkFloor + (1 - s.inkFloor) * cov;   // light faces still get a few dots
           if (hov >= 0) cov = pp === hov ? Math.min(1, cov * 1.25 + 0.12) : cov * 0.45;
           const on = edge || cov > BAYER[(y & 7) * 8 + (x & 7)];
           const c = on ? ink : body;

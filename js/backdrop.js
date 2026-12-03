@@ -1,6 +1,6 @@
 // backdrop.js: contour lines of a vibrating plate, drifting behind the page.
 //
-// The field is the same Chladni approximation as the Patterns tab:
+// The field is the classic Chladni approximation for a free square plate:
 //   u(x, y) = cos(nπx) cos(mπy) − cos(mπx) cos(nπy)
 // Two modes are blended and the blend slowly moves on to the next pair, so the nodal lines
 // (u = 0, drawn a little brighter) bend from one pattern into another. A few more levels

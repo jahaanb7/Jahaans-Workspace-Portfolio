@@ -17,14 +17,12 @@ Downloaded once, resized and converted to WebP. `Galileo_moon_phases.jpg` (Commo
 | File | How it is made |
 | --- | --- |
 | `assets/sketches/suzanne-sketch.svg` | `tools/make-sketches.mjs`: silhouette and crease edges of `assets/mesh/hero-mesh.json`, drawn with Rough.js |
-| `assets/sketches/projection.svg`, `orbital-radial.svg`, `verlet.svg`, `buffy-scopes.svg`, `arrow-*.svg`, `frame-*.svg` | `tools/make-sketches.mjs` (fixed seeds, so output is stable) |
-| `assets/sketches/chladni-modes.svg` | `tools/make_chladni_modes.py`: computed nodal lines, not observations |
-| `assets/drawings/chladni-enclosure.svg` | `tools/make_chladni_sheet.py` from `ChladniPlate/production/enclosure_V2.stl` and `enclosure_cap.stl` |
-| `assets/images/chladni-schematic.webp` | KiCad 10 CLI export of `ChladniPlate_Schematic.kicad_sch`, cropped |
-| `assets/drawings/orion-study.svg` | `tools/make_line_studies.py` from `Orion/CAD/Orion_Master_V0.1.stl`: elevation, oblique and plan projections, hidden lines removed |
-| `assets/drawings/chladni-study.svg` | `tools/make_line_studies.py` from the two ChladniPlate enclosure STLs: oblique and plan projections |
-| `assets/images/chladni-cad.webp` | `tools/make_line_studies.py --cad`: flat-shaded z-buffer render of the same STLs, with projected edges |
-| Sand simulation (Workbench, Patterns tab) | `js/workbench.js`: particles on the computed displacement of an ideal square plate, not a recording |
+| `assets/sketches/projection.svg`, `verlet.svg`, `arrow-*.svg`, `frame-*.svg` | `tools/make-sketches.mjs` (fixed seeds, so output is stable) |
+| `assets/sketches/article-slits.svg`, `article-psi.svg`, `article-cats.svg` | `tools/make-sketches.mjs`: hand-drawn illustrations for the Articles pages (fixed seeds) |
+| `assets/mesh/orion-concept.json` | `tools/make_orion_concept.py`: Jahaan's Orion CAD STLs (nose cone revolved from its measured profile; others simplified) plus planned parts modelled as simple solids and flagged `planned` |
+| `assets/images/hero-orion.png`, `orion-exploded-wide.webp`, `orion-exploded-tall.webp` | `tools/render-orion-frame.mjs` (js/orion-core.js) from that mesh |
+| `assets/images/orion-concept.webp`, `orion-concept-sketch.webp`, `og-orion.jpg` | `tools/render-orion-sketch.py` with the sketch-to-3d engine in `js/sketch/` |
+| `assets/images/orion-sch-*.webp` | `tools/make_orion_schematics.py`: Jahaan's KiCad sheets from the Orion repository, exported to SVG, recoloured and cropped (title block removed) |
 
 ## Code and fonts
 
@@ -32,6 +30,8 @@ Downloaded once, resized and converted to WebP. `Galileo_moon_phases.jpg` (Commo
 | --- | --- | --- |
 | Rough.js 4.6.6 (Preet Shihn) | MIT | `tools/vendor/` (build time only) |
 | Rough Notation 0.5.1 (Preet Shihn) | MIT | `assets/vendor/` |
+| three.js r180 (min builds and five addons: RoomEnvironment, Pass, LineMaterial, LineSegments2, LineSegmentsGeometry) | MIT, `assets/vendor/three-r180/LICENSE.txt` | `assets/vendor/three-r180/` |
+| sketch-to-3d engine (marker v1 look: `sketch.js`, `stage.js`, `player.js`) | MIT (sketch-to-3d contributors), `js/sketch/LICENSE.txt`; `stage.js` without file loaders, `player.js` with an off-screen pause and keyboard turning | `js/sketch/` |
 | GSAP 3.12.5 and ScrollTrigger | GreenSock standard licence | `assets/vendor/` |
 | Lenis 1.1.20 | MIT (darkroom.engineering), `assets/vendor/lenis-LICENSE.txt` | `assets/vendor/` |
 | BlurText and Magnet effects | Adapted from react-bits (MIT, David Haz), rebuilt in vanilla JS on GSAP | `js/motion.js` |

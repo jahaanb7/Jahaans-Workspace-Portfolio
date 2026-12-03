@@ -3,22 +3,50 @@
     {
       "id": "schrodinger-part-1",
       "title": "Schrödinger's Equation for Dummies, Part I: Historical Overview",
-      "summary": "From Newton and Huygens arguing about light, through the double slit, the ultraviolet catastrophe, Planck, Einstein, Bohr and de Broglie, to the question Schrödinger set out to answer.",
+      "headline": "Historical Overview",
+      "series": "Schrödinger's Equation for Dummies, Part I",
+      "summary": "Before I could explain the equation I had to explain why anyone needed it, so Part I is the backstory. Light kept behaving like a wave and then like a particle, and people argued about it for a very long time. I go from Newton and Huygens through the double slit and the ultraviolet catastrophe, then Planck, Einstein, Bohr and de Broglie, up to the question Schrödinger set out to answer.",
       "publishedAt": "2026-08-17",
       "readingMinutes": 9,
       "url": "https://medium.com/@jeyubhavsar/schr%C3%B6dingers-equation-for-dummies-part-i-historical-overview-92250056f33b",
       "venue": "Medium",
-      "related": "quantumsim"
+      "codeUrl": "https://github.com/jahaanb7/QuantumSim",
+      "tags": ["Physics", "History of science"],
+      "sketch": "article-slits",
+      "sketchCaption": "Two slits, one screen, and who came when.",
+      "note": "light, pick a side"
     },
     {
       "id": "schrodinger-part-2",
       "title": "Schrödinger's Equation for Dummies, Part II: Decoding the Equation",
-      "summary": "Builds the equation from a plain sine wave: amplitude, phase and wavelength, why complex numbers are needed to describe rotation, and how the energy operator falls out of the wave function.",
+      "headline": "Decoding the Equation",
+      "series": "Schrödinger's Equation for Dummies, Part II",
+      "summary": "Part II takes the equation apart. I start from a plain sine wave and its amplitude, phase and wavelength, then show why describing something that rotates needs complex numbers. From there the energy operator drops out of the wave function, which still feels a bit like a magic trick to me.",
       "publishedAt": "2026-08-28",
       "readingMinutes": 8,
       "url": "https://medium.com/@jeyubhavsar/schr%C3%B6dingers-equation-for-dummies-part-ii-decoding-the-equation-0e9dad3f9f3b",
       "venue": "Medium",
-      "related": "quantumsim"
+      "codeUrl": "https://github.com/jahaanb7/QuantumSim",
+      "tags": ["Physics", "Complex numbers"],
+      "sketch": "article-psi",
+      "sketchCaption": "A sine wave wiggles. ψ goes round.",
+      "note": "the i is doing the spinning"
+    },
+    {
+      "id": "agent-cats",
+      "title": "I Turned My AI Agents Into Cats So They'd Stop Waiting on Me",
+      "headline": "I Turned My AI Agents Into Cats So They'd Stop Waiting on Me",
+      "series": "Agent Cats",
+      "summary": "I came back to a Claude Code terminal that had been sitting on “Do you want to proceed?” for 47 minutes, and the notification never said what it wanted. So I made Agent Cats. Each Claude Code or Codex session is a pixel cat in a little room under the macOS menu bar. Click a cat and it says what it wants in plain English, like “I want to run the test suite”, with Allow, Deny and In terminal right under it. You can answer its questions too, and there's a dashboard of tasks and changed files. The cats can wear crowns, bows or sunglasses, because why not. It runs on the hooks Claude Code already has, everything stays on your Mac, and it needs macOS 14 or later on Apple Silicon.",
+      "publishedAt": "2026-11-22",
+      "readingMinutes": 2,
+      "url": "https://medium.com/@jeyubhavsar/i-turned-my-ai-agents-into-cats-so-theyd-stop-waiting-on-me-4f2dc1778c92",
+      "venue": "Medium",
+      "codeUrl": "https://github.com/jahaanb7/agent-cats",
+      "tags": ["Claude Code", "Codex", "macOS"],
+      "sketch": "article-cats",
+      "sketchCaption": "A cat with a question, and the room it lives in.",
+      "note": "47 minutes. never again."
     }
   ]
 }

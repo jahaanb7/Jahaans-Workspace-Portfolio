@@ -116,7 +116,7 @@ export async function initMotion() {
     });
 
     /* a few entries (body text stays put) */
-    gsap.utils.toArray('.clip, .small-fig').forEach((n) => {
+    gsap.utils.toArray('.small-fig').forEach((n) => {
       gsap.from(n, { opacity: 0, y: 24, duration: MOTION.reveal, scrollTrigger: { trigger: n, start: 'top 90%', once: true } });
     });
 

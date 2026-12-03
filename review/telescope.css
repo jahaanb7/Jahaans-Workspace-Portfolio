@@ -1,0 +1,98 @@
+/* ---------- ATLAS telescope (js/telescope.js) ----------
+   Append after the fluid section rules (or at the end of style.css). Uses the palette tokens; the
+   sketch sheet and prints are paper in both themes, like the scratchbook (.nb-shell). */
+.inv-telescope {
+  --tel-paper: #F0F0F0; --tel-ink: #1B3A57; --tel-ink-2: #4A6E8D; --tel-rule: rgba(27, 58, 87, 0.14);
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+.tel-head { align-items: end; }
+
+/* figure + spec sheet */
+.tel-bench { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.2rem, 3vw, 2.8rem); align-items: start; }
+.tel-plate { margin: 0; min-width: 0; background: var(--tel-paper); color: var(--tel-ink); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; box-shadow: var(--shadow-lift); }
+.tel-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.95rem; border-bottom: 1px solid var(--tel-rule); font-size: 0.66rem; letter-spacing: 0.1em; color: var(--tel-ink-2); }
+.tel-frame { position: relative; aspect-ratio: 5 / 4; background: var(--tel-paper); }
+.tel-still, .tel-frame .tel-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tel-still { object-fit: cover; transition: opacity var(--dur-reveal) var(--ease-out); }
+.tel-frame .tel-canvas { touch-action: pan-y; }
+.tel-plate.is-live .tel-still { opacity: 0; }
+.tel-frame.is-drawn .tel-canvas { cursor: grab; }
+.tel-frame.is-grabbing .tel-canvas { cursor: grabbing; }
+.tel-cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: 0; padding: 0.6rem 0.95rem 0.7rem; border-top: 1px solid var(--tel-rule); font-size: 0.64rem; letter-spacing: 0.08em; color: var(--tel-ink-2); }
+.tel-replay {
+  font: 600 0.78rem/1 var(--f-head); letter-spacing: 0; text-transform: none; color: var(--tel-ink); background: none;
+  border: 1px solid var(--tel-ink-2); border-radius: 999px; padding: 0.5rem 0.95rem; min-height: 40px; cursor: pointer; touch-action: manipulation;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.tel-replay:hover { background: var(--tel-ink); color: var(--tel-paper); }
+.tel-replay:focus-visible { outline: 2px solid var(--tel-ink); outline-offset: 2px; }
+
+.tel-side { min-width: 0; display: grid; gap: clamp(1.4rem, 3vw, 2.2rem); }
+.tel-specs { margin: 0; border-top: 1px solid var(--rule); }
+.tel-specs > div { display: grid; grid-template-columns: minmax(7.5rem, 2fr) minmax(0, 3fr); gap: 0.2rem 1rem; padding: 0.62rem 0; border-bottom: 1px dashed var(--rule); }
+.tel-specs dt { font-family: var(--f-mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); padding-top: 0.15rem; }
+.tel-specs dd { margin: 0; font-family: var(--f-mono); font-size: 0.82rem; line-height: 1.45; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tel-specs dd span { color: var(--ink-2); }
+.tel-specs > div:last-child dd { color: var(--accent-ink); }
+
+.tel-status .slip { margin: 0 0 0.8rem; }
+.tel-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.tel-checks li { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); align-items: baseline; gap: 0.7rem; font-size: 0.98rem; line-height: 1.4; color: var(--ink-2); }
+.tel-checks .mono { justify-self: start; font-size: 0.6rem; letter-spacing: 0.08em; padding: 0.12rem 0.4rem; border: 1px solid var(--rule); border-radius: 3px; color: var(--ink-3); }
+.tel-checks .is-done { color: var(--ink); }
+.tel-checks .is-done .mono { border-color: currentColor; color: var(--accent-ink); }
+
+/* section labels inside the article */
+.tel-h { margin: 0 0 clamp(1rem, 2.5vw, 1.6rem); font-size: 0.7rem; letter-spacing: 0.14em; color: var(--accent-ink); font-weight: 400; }
+.tel-n { font-family: var(--f-mono); font-size: 0.66rem; letter-spacing: 0.08em; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+
+/* how it listens: the sketch on a paper scrap, three notes beside it */
+.tel-listen { margin-top: clamp(3rem, 7vw, 5.5rem); }
+.tel-listen-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.2rem, 3vw, 2.8rem); align-items: center; }
+.tel-sketch { margin: 0; min-width: 0; padding: clamp(0.8rem, 2vw, 1.4rem); background: var(--tel-paper); border-radius: 2px; box-shadow: var(--shadow); transform: rotate(-0.6deg); }
+.tel-sketch .sketch { color: var(--tel-ink); }
+.tel-sketch .sketch :is(.sk-blue, .sk-red) { color: var(--tel-ink-2); }
+.tel-sketch .sketch :is(.sk-label, .sk-blue-t, .sk-red-t) { fill: var(--tel-ink); }
+.tel-sketch .sketch :is(.sk-red-t) { fill: var(--tel-ink-2); }
+.tel-sketch .sketch .sk-num { fill: var(--tel-ink-2); }
+.tel-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.tel-steps li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.4rem; align-items: baseline; }
+.tel-steps p { margin: 0; max-width: 40ch; color: var(--ink-2); }
+
+/* rib by rib: four sketch prints */
+.tel-build { margin-top: clamp(3rem, 7vw, 5.5rem); }
+.tel-stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.9rem, 2.4vw, 2rem); align-items: start; }
+.tel-stage {
+  min-width: 0; padding: 8px 8px 12px; background: var(--tel-paper); color: var(--tel-ink);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12), 0 18px 34px -20px rgba(0, 0, 0, 0.6);
+  transform: rotate(var(--r, 0deg)); transition: transform var(--dur-base) var(--ease-out);
+}
+.tel-stage:nth-child(even) { margin-top: 1.4rem; }
+@media (hover: hover) and (pointer: fine) { .tel-stage:hover { transform: rotate(0deg) translateY(-4px); } }
+.tel-stage img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.tel-stage p { margin: 0.6rem 0.2rem 0; font-size: 0.92rem; line-height: 1.35; color: var(--tel-ink); }
+.tel-stage .tel-n { display: block; margin-bottom: 0.2rem; color: var(--tel-ink-2); }
+.tel-note { margin: clamp(1.4rem, 3vw, 2rem) 0 0; font-size: 0.66rem; letter-spacing: 0.1em; color: var(--ink-3); }
+
+.tel-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; margin-top: clamp(2rem, 4vw, 3rem); padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+.tel-foot .actions { margin-top: 0; }
+.tel-hand { margin: 0; font-size: 1.6rem; transform: rotate(-1.2deg); }
+
+@media (max-width: 900px) {
+  .tel-bench, .tel-listen-body { grid-template-columns: minmax(0, 1fr); }
+  .tel-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tel-stage:nth-child(even) { margin-top: 0; }
+  .tel-stage:nth-child(2n) { margin-top: 1rem; }
+}
+@media (max-width: 760px) {
+  .tel-sketch, .tel-stage { transform: rotate(calc(var(--r, -0.6deg) * 0.5)); }
+  .tel-sketch { margin-inline: -4px; }
+  .tel-stage p { font-size: 0.86rem; }
+  .tel-fig { display: none; }
+}
+@media (max-width: 480px) {
+  .tel-specs > div { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tel-still, .tel-stage { transition: none; }
+}

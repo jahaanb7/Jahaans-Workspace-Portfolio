@@ -219,6 +219,10 @@ motion shows the finished drawing.
     chord, vertex). Labels hide below 760px.
   - The fluid plate (`assets/fluid/`, built from the Fluid-Simulation repo's `web/`) loads near the
     viewport, runs only while on screen, and shows a settled still with reduced motion.
+  - Orion's concept sketch (`js/orion-sketch.js`) draws on once (about 6 s) when 40% visible, then
+    holds the render; it loads only at 760 px and up without reduced motion. The exploded view
+    (`js/orion-explode.js`) moves only with scroll, the slider or a drag. Both sit on light paper
+    sheets in either theme; planned parts always carry a dashed "planned" tag.
 
 ## Do's and Don'ts
 

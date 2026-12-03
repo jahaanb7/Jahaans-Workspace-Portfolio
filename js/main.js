@@ -4,6 +4,7 @@ import './hero.js';
 import { initPipeline, initSequence, initReveals } from './pipeline.js';
 import { initCollage } from './collage.js';
 import { initWorkbench } from './workbench.js';
+import { initSketchDraw } from './sketch-draw.js';
 import { initBackdrop } from './backdrop.js';
 import { initHeroTitle } from './hero-title.js';
 
@@ -45,22 +46,36 @@ if (fluid) whenNear(fluid, () => {
 safe('concept reveals', () => initReveals(document));
 const seq = document.querySelector('[data-sequence]');
 if (seq) safe('sequence', () => initSequence(seq));
-// Rasterix prints and QuantumSim polaroids settle onto the page as they arrive (Motion springs).
+// Rasterix prints settle onto the page as they arrive (Motion springs).
 safe('collage', () => initCollage([
   { root: document.querySelector('.ras-prints'), items: '.ras-print' },
-  { root: document.querySelector('[data-qs-board]'), items: '.qs-item' },
 ].filter((g) => g.root)));
 
-// QuantumSim orbital: sampled and drawn live once the print is close to the viewport.
-const orbital = document.querySelector('[data-orbital-sim]');
-if (orbital) whenNear(orbital, () => {
-  import('./orbital.js').then((m) => m.initOrbital(orbital)).catch((err) => console.warn('orbital unavailable', err));
-});
+// Orion: the concept sketch (three.js, wide screens without reduced motion), the exploded view
+// (orion-core's dithered print, no WebGL) and the schematic sheets. Each loads near the viewport.
+const orion = document.getElementById('orion');
+if (orion) {
+  const sk = orion.querySelector('[data-orion-sketch]');
+  const wideMotion = matchMedia('(min-width: 760px) and (prefers-reduced-motion: no-preference)');
+  if (sk && wideMotion.matches && window.HTMLCanvasElement) whenNear(sk, () => {
+    import('./orion-sketch.js').then((m) => m.initOrionSketch(sk))
+      .catch((err) => { sk.classList.add('is-static'); console.warn('orion sketch unavailable', err); });
+  }, '500px 0px');
+  const ox = orion.querySelector('[data-orion-explode]');
+  if (ox && wideMotion.matches) whenNear(ox, () => {
+    import('./orion-explode.js').then((m) => m.initOrionExplode(ox)).catch((err) => console.warn('orion exploded view unavailable', err));
+  }, '600px 0px');
+  const sch = orion.querySelector('[data-sch]');
+  if (sch) import('./orion-sheets.js').then((m) => m.initOrionSheets(sch)).catch((err) => console.warn('orion sheets unavailable', err));
+}
 
-// Workbench: line studies draw themselves in, notes get a red underline, the sand plate runs
-// only while its tab is open and on screen.
+// Workbench helpers: line studies draw themselves in and notes get a red underline.
+// Nothing on the page uses them right now.
 const bench = document.getElementById('workbench');
 if (bench) safe('workbench', () => initWorkbench(bench, { whenNear, loadRoughNotation }));
+
+// Article sketches in the scratchbook draw themselves on when they are seen.
+safe('sketch draw', () => initSketchDraw(document));
 
 // The scratchbook loads when the section is about to be seen.
 const nb = document.getElementById('notebook');

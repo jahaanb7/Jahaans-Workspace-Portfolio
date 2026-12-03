@@ -1,5 +1,6 @@
-// hero.js: the opening. Orion's real CAD parts, rendered live by a JavaScript port of the Rasterix
-// pipeline (js/orion-core.js) as a dithered print.
+// hero.js: the opening. The Orion concept model (assets/mesh/orion-concept.json: Jahaan's CAD parts plus the
+// planned TVC hardware), rendered live by a JavaScript port of the Rasterix pipeline (js/orion-core.js) as a
+// dithered print.
 //
 // - Intro: a scan line prints the shaded model (once; any input skips it).
 // - Desktop: the opening is pinned while you scroll and the exploded rocket assembles.
@@ -7,7 +8,7 @@
 // - Controls: explode/assemble and pause. Everything stops off screen.
 // - Reduced motion: no intro, no idle spin, no scroll assembly; still fully interactive.
 
-import { prepareMesh, createOrion, LENGTH } from './orion-core.js';
+import { prepareMesh, createOrion, extent } from './orion-core.js';
 import { HERO_POSE } from './hero-pose.js';
 
 const root = document.querySelector('[data-hero]');
@@ -28,7 +29,7 @@ async function start(root) {
   const cue = root.querySelector('[data-hero-cue]');
 
   const json = await (await fetch(root.dataset.mesh)).json();
-  const parts = prepareMesh(json);
+  const parts = prepareMesh(json, { spin: true });
 
   const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
   const mqPin = matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
@@ -70,7 +71,7 @@ async function start(root) {
   }
   function layout() {
     const wide = W * px >= 900;
-    const span = 0.91 * (LENGTH + 575 * S.explode) + 90; // mm, vertical extent at this tilt
+    const span = 0.91 * extent(parts, S.explode).span + 90; // mm, vertical extent at this tilt
     if (wide) return { cx: W * 0.72, cy: H * 0.5, ppm: (H * 0.9) / span };
     return { cx: W * 0.38, cy: band.top + band.height / 2, ppm: (band.height * 0.95) / span };
   }
@@ -83,7 +84,7 @@ async function start(root) {
       const el = document.createElement('span');
       el.className = 'hero-label';
       el.dataset.part = i;
-      el.innerHTML = `<i class="hl-line"></i><span class="hl-no">${String(parts.length - i).padStart(2, '0')}</span> ${p.name} <span class="hl-mm">${p.lengthMm}&nbsp;mm</span>`;
+      el.innerHTML = `<i class="hl-line"></i><span class="hl-no">${String(parts.length - i).padStart(2, '0')}</span> ${p.name} ${p.planned ? '<span class="hl-plan">planned</span>' : `<span class="hl-mm">${p.lengthMm}&nbsp;mm</span>`}`;
       el.addEventListener('pointerenter', () => { S.hover = i; dirty = true; });
       el.addEventListener('pointerleave', () => { S.hover = -1; dirty = true; });
       labelsEl.append(el);

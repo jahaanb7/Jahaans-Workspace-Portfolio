@@ -43,39 +43,6 @@
       ]
     },
     {
-      "id": "quantumsim",
-      "title": "QuantumSim",
-      "question": "How can you make quantum probability something you can explore?",
-      "summary": "A browser lab for hydrogen-like orbitals, a particle in a 2D box, and wave-packet tunneling. The clouds are Monte Carlo samples of |ψ|², and tunneling runs a split-step Fourier solver of the time-dependent Schrödinger equation.",
-      "category": "Simulation",
-      "tags": [
-        "JavaScript",
-        "Three.js",
-        "Quantum mechanics",
-        "Numerical methods"
-      ],
-      "status": "Working prototype",
-      "featured": true,
-      "sortOrder": 2,
-      "repoUrl": "https://github.com/jahaanb7/QuantumSim",
-      "demoUrl": "",
-      "caseStudyUrl": "projects/quantumsim.html",
-      "image": "assets/images/quantumsim-orbital.webp",
-      "imageWidth": 1600,
-      "imageHeight": 1000,
-      "imageAlt": "QuantumSim showing a 3d z-squared orbital as a blue and white point cloud with its control panel.",
-      "updatedAt": "2026-11-04",
-      "milestone": "Version 2.5 with a field guide that derives every equation from the code.",
-      "nextStep": "Host a public build and add a 3D isosurface view.",
-      "evidence": [
-        "Tunneling sanity check reproduced in Node: norm 1.0000, transmission 0.0404 vs 0.0324 analytic",
-        "10 figures generated from the physics modules"
-      ],
-      "credits": [
-        "Three.js r180 (MIT)"
-      ]
-    },
-    {
       "id": "fluid-simulation",
       "title": "Fluid simulation",
       "question": "How can a few thousand particles act like a fluid?",
@@ -127,10 +94,10 @@
       "repoUrl": "https://github.com/jahaanb7/Orion",
       "demoUrl": "",
       "caseStudyUrl": "",
-      "image": "assets/images/orion-cad.webp",
-      "imageWidth": 1400,
-      "imageHeight": 1177,
-      "imageAlt": "CAD model of the Orion rocket: elliptical nose cone, support rods and body tubes shown apart.",
+      "image": "assets/images/orion-concept.webp",
+      "imageWidth": 1600,
+      "imageHeight": 900,
+      "imageAlt": "Concept render of Orion lying on its side, with the airframe cut away to show the planned gimbal, servos and avionics bay.",
       "updatedAt": "2026-10-06",
       "milestone": "Schematic sheets for power, navigation sensors and flight compute; first airframe CAD (journal, Sept 14 to 20, 2026).",
       "nextStep": "Finish the schematic, start PCB layout, and model the rocket in OpenRocket.",
@@ -154,7 +121,7 @@
       "status": "Planned",
       "featured": false,
       "sortOrder": 11,
-      "repoUrl": "https://github.com/jahaanb7/RadioTelescope_ALTAS",
+      "repoUrl": "",
       "demoUrl": "",
       "caseStudyUrl": "",
       "image": "",
@@ -164,70 +131,6 @@
       "nextStep": "Choose the feed, LNA and SDR, and document the receive chain.",
       "evidence": [],
       "credits": []
-    },
-    {
-      "id": "chladni-plate",
-      "title": "Chladni plate",
-      "question": "What does a standing wave on a metal plate look like?",
-      "summary": "A Chladni plate driven by a subwoofer and a TPA3116 amplifier, with a 3D-printed enclosure. The design, wiring and costed bill of materials are documented; it has not been built yet.",
-      "category": "Hardware",
-      "tags": [
-        "Acoustics",
-        "KiCad",
-        "CAD"
-      ],
-      "status": "In progress",
-      "featured": false,
-      "sortOrder": 12,
-      "repoUrl": "https://github.com/jahaanb7/ChladniPlate",
-      "demoUrl": "",
-      "caseStudyUrl": "",
-      "image": "assets/images/chladni-wiring.webp",
-      "imageWidth": 1400,
-      "imageHeight": 986,
-      "imageAlt": "Electrical schematic for the Chladni plate: audio input, TPA3116 amplifier board and subwoofer driver.",
-      "updatedAt": "2026-10-02",
-      "milestone": "Enclosure CAD, schematic and a CA$83 bill of materials.",
-      "nextStep": "Print the enclosure, assemble, and photograph the first patterns.",
-      "evidence": [
-        "STEP and STL enclosure",
-        "Schematic PDF",
-        "Costed BOM"
-      ],
-      "credits": []
-    },
-    {
-      "id": "myelovar",
-      "title": "Myelovar",
-      "question": "Which non-coding variants could plausibly matter in multiple myeloma, and why?",
-      "summary": "A research pipeline built for a hackathon. It filters variants to regulatory regions in myeloma cells, scores transcription factor motif disruption, links each element to a target gene, and writes a plain-English evidence chain. Research use only, not a diagnostic.",
-      "category": "Computational biology",
-      "tags": [
-        "Python",
-        "FastAPI",
-        "React",
-        "Genomics"
-      ],
-      "status": "Working prototype",
-      "featured": false,
-      "sortOrder": 20,
-      "repoUrl": "https://github.com/jahaanb7/BioMedizone_Hackathon",
-      "demoUrl": "",
-      "caseStudyUrl": "",
-      "image": "assets/images/myelovar-funnel.webp",
-      "imageWidth": 1170,
-      "imageHeight": 546,
-      "imageAlt": "Bar chart of how many variants survive each step of the Myelovar filtering funnel.",
-      "updatedAt": "2026-10-04",
-      "milestone": "Seven-stage pipeline with REST API, web UI and tests.",
-      "nextStep": "",
-      "evidence": [
-        "Pipeline stages s0 to s6 in source",
-        "Validation figures in repository (not independently verified)"
-      ],
-      "credits": [
-        "ENCODE, JASPAR, DepMap, GWAS Catalog public data"
-      ]
     },
     {
       "id": "particle-simulation",
@@ -256,36 +159,6 @@
         "CI build passing"
       ],
       "credits": []
-    },
-    {
-      "id": "buffy",
-      "title": "Buffy",
-      "question": "What would a personal assistant look like if I could read every line of it?",
-      "summary": "A desktop assistant in Electron and TypeScript. It runs a local model through Ollama or Claude through the API, and any file write or shell command waits for my approval. It grew out of an earlier Python voice prototype.",
-      "category": "Software",
-      "tags": [
-        "TypeScript",
-        "Electron",
-        "LLM tools"
-      ],
-      "status": "In progress",
-      "featured": false,
-      "sortOrder": 22,
-      "repoUrl": "https://github.com/jahaanb7/J.A.R.V.I.S",
-      "demoUrl": "",
-      "caseStudyUrl": "",
-      "image": "",
-      "imageAlt": "",
-      "updatedAt": "2026-10-22",
-      "milestone": "Tool calling, approvals, calendar, memory and a phone companion page.",
-      "nextStep": "",
-      "evidence": [
-        "Unit tests with Vitest"
-      ],
-      "credits": [
-        "Ollama",
-        "Anthropic API"
-      ]
     },
     {
       "id": "lorenz",

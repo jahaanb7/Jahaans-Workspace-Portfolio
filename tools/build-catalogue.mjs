@@ -8,8 +8,12 @@
 //   <!-- catalogue:status:<projectId>:start --> ... :end -->   status / milestone / next step
 //   <!-- catalogue:svg:<file>:start --> ... :end -->           inline copy of assets/drawings/<file>.svg
 //   <!-- catalogue:sketch:<file>:start --> ... :end -->        inline copy of assets/sketches/<file>.svg
-//   <!-- catalogue:notebook:start --> ... :end -->             experiment notebook (reading view markup)
-//   <!-- catalogue:writing:start --> ... :end -->              writing contents spread
+//   <!-- catalogue:notebook:start --> ... :end -->             experiment notebook (reading view markup);
+//                                                             the Articles pages come from data/notes.json
+//   <!-- catalogue:orion-parts:start --> ... :end -->          Orion exploded view: numbered parts and blurbs
+//                                                             (data/orion.json, markers from data/orion-explode-anchors.json)
+//   <!-- catalogue:orion-sheets:start --> ... :end -->         Orion schematic sheets: tabs, images, callouts
+//                                                             (data/orion.json, positions from data/orion-sch-refs.json)
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -21,6 +25,10 @@ const { projects, statuses, nextQuestions = [] } = await readJson('data/projects
 const { notes = [] } = await readJson('data/notes.json');
 const { experiments = [] } = await readJson('data/experiments.json');
 const skills = await readJson('data/skills.json');
+const orion = await readJson('data/orion.json');
+const orionAnchors = await readJson('data/orion-explode-anchors.json');
+const orionAnchorsTall = await readJson('data/orion-explode-anchors-tall.json');
+const orionRefs = (await readJson('data/orion-sch-refs.json')).sheets;
 
 const esc = (s = '') => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -39,9 +47,15 @@ for (const p of projects) {
   if (!statuses.includes(p.status)) throw new Error(`${p.id}: unknown status "${p.status}"`);
   if (p.image && !p.imageAlt) throw new Error(`${p.id}: image needs imageAlt`);
 }
+const isArticles = (x) => x.type === 'articles';
 for (const x of experiments) {
+  if (isArticles(x)) continue;
   if (!byId.has(x.projectId)) throw new Error(`experiments: unknown projectId "${x.projectId}"`);
   if (x.figure?.type === 'image' && !x.figure.alt) throw new Error(`experiments: ${x.projectId} figure needs alt`);
+}
+for (const n of notes) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(n.publishedAt || '')) throw new Error(`notes: ${n.id} needs publishedAt as YYYY-MM-DD`);
+  if (!safeUrl(n.url)) throw new Error(`notes: ${n.id} needs an https url`);
 }
 for (const g of skills.groups) for (const t of g.tools) for (const id of t.projects) {
   if (!byId.has(id)) throw new Error(`skills: "${t.name}" lists unknown project "${id}"`);
@@ -51,6 +65,9 @@ const statusTag = (s) => `<span class="status" data-status="${esc(s)}">${esc(s)}
 
 // Where each project lives on the home page (featured, workbench sheet, or notebook page).
 const anchorFor = (id) => (experiments.some((x) => x.projectId === id) ? `#xp-${id}` : `#${id}`);
+const sortedNotes = [...notes].sort((a, b) => (a.publishedAt < b.publishedAt ? -1 : 1));
+const sketchSvg = (name) => readFileSync(path.join(root, 'assets/sketches', `${name}.svg`), 'utf8').trim();
+const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
 
 function statusSlip(id) {
   const p = byId.get(id);
@@ -59,7 +76,7 @@ function statusSlip(id) {
   return `<p class="slip">${statusTag(p.status)}${date ? ` <span class="slip-date">updated <time datetime="${esc(p.updatedAt)}">${date}</time></span>` : ''}</p>`;
 }
 
-function figureHtml(f, n) {
+function figureHtml(f) {
   if (f.type === 'code') {
     return `<figure class="xp-fig xp-code">
               <pre tabindex="0" aria-label="${esc(f.lang)} source from ${esc(f.file)}"><code>${esc(f.code)}</code></pre>
@@ -72,22 +89,15 @@ function figureHtml(f, n) {
             </figure>`;
 }
 
-function notebookHtml() {
-  const contents = experiments.map((x, i) => {
-    const p = byId.get(x.projectId);
-    return `<li><a href="#xp-${esc(p.id)}" data-xp-link="${esc(p.id)}"><span class="toc-no">${i + 1}</span><span class="toc-title">${esc(p.title)}</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-meta">${esc(x.kicker)}</span></a></li>`;
-  }).join('\n            ');
-  const articles = experiments.map((x, i) => {
-    const p = byId.get(x.projectId);
-    const n = i + 1;
-    const sketch = x.sketch ? `
+function experimentHtml(x, xpNo, page, total) {
+  const p = byId.get(x.projectId);
+  const sketch = x.sketch ? `
               <figure class="xp-sketch">
-                ${readFileSync(path.join(root, 'assets/sketches', `${x.sketch}.svg`), 'utf8').trim()}
+                ${sketchSvg(x.sketch)}
                 <figcaption>${esc(x.sketchCaption || '')}</figcaption>
               </figure>` : '';
-    const nn = String(n).padStart(2, '0');
-    const total = String(experiments.length).padStart(2, '0');
-    return `
+  const nn = String(xpNo).padStart(2, '0');
+  return `
           <article class="xp" id="xp-${esc(p.id)}" data-xp="${esc(p.id)}" data-tab="${esc(x.tab || p.title)}" data-layout="${esc(x.layout || 'plain')}" aria-labelledby="xp-${esc(p.id)}-title">
             <div class="xp-a">
               <p class="xp-kicker"><span class="xp-no">Experiment ${nn}</span> / ${esc(x.kicker)}</p>
@@ -99,12 +109,12 @@ function notebookHtml() {
               <p class="xp-tags" translate="no">${x.tools.map(esc).join(' / ')}</p>
               <div class="xp-foot">
                 <span class="xp-state"><span class="dot" aria-hidden="true"></span>${esc(p.status)}</span>
-                ${p.repoUrl ? `<a class="xp-open-link" href="${safeUrl(p.repoUrl)}">Open the project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>` : ''}
+                ${p.repoUrl ? `<a class="xp-open-link" href="${safeUrl(p.repoUrl)}">Open the project ${ARROW}</a>` : ''}
               </div>
-              <p class="xp-folio mono" aria-hidden="true">${nn} / ${total}</p>
+              <p class="xp-folio mono" aria-hidden="true">${String(page).padStart(2, '0')} / ${total}</p>
             </div>
             <div class="xp-b" data-figs="${1 + (x.sketch ? 1 : 0) + (x.gallery || []).length}">
-              ${figureHtml(x.figure, n)}${sketch}${(x.gallery || []).map((g) => `
+              ${figureHtml(x.figure)}${sketch}${(x.gallery || []).map((g) => `
               <figure class="xp-fig xp-more">
                 <img src="${safeUrl(g.src)}" width="${g.width}" height="${g.height}" alt="${esc(g.alt)}" loading="lazy" decoding="async">
                 <figcaption>${esc(g.caption)}</figcaption>
@@ -114,14 +124,60 @@ function notebookHtml() {
               <p class="xp-openq"><span class="mono">Open question</span> ${esc(x.openQuestion)}</p>` : ''}
             </div>
           </article>`;
+}
+
+// One spread per article in data/notes.json, oldest first.
+function articleHtml(slot, n, artNo, page, total) {
+  const id = esc(n.id);
+  return `
+          <article class="xp xp-article" id="xp-${id}" data-xp="${id}" data-tab="${esc(slot.tab || 'Articles')}" data-layout="${esc(slot.layout || 'article')}" aria-labelledby="xp-${id}-title">
+            <div class="xp-a">
+              <p class="xp-kicker"><span class="xp-no">Article ${String(artNo).padStart(2, '0')}</span> / ${esc(slot.kicker || n.venue)}</p>
+              <h3 id="xp-${id}-title">${esc(n.headline || n.title)}</h3>
+              <p class="xp-sub">${esc(n.series || '')}</p>
+              <p class="xp-meta mono"><time datetime="${esc(n.publishedAt)}">${fmtDate(n.publishedAt)}</time> · ${esc(String(n.readingMinutes))} min read</p>
+              <p class="xp-summary">${esc(n.summary)}</p>${(n.tags || []).length ? `
+              <p class="xp-tags" translate="no">${n.tags.map(esc).join(' / ')}</p>` : ''}
+              <div class="xp-foot">
+                <a class="xp-open-link" href="${safeUrl(n.url)}">Read on ${esc(n.venue || 'Medium')}<span class="visually-hidden">: ${esc(n.title)}</span> ${ARROW}</a>${n.codeUrl ? `
+                <a class="xp-code-link" href="${safeUrl(n.codeUrl)}">see the code</a>` : ''}
+              </div>
+              <p class="xp-folio mono" aria-hidden="true">${String(page).padStart(2, '0')} / ${total}</p>
+            </div>
+            <div class="xp-b" data-figs="1">
+              <figure class="xp-sketch">
+                ${sketchSvg(n.sketch)}
+                <figcaption>${esc(n.sketchCaption || '')}</figcaption>
+              </figure>${n.note ? `
+              <p class="hand xp-note">${esc(n.note)}</p>` : ''}
+            </div>
+          </article>`;
+}
+
+function notebookHtml() {
+  const spreads = experiments.reduce((k, x) => k + (isArticles(x) ? sortedNotes.length : 1), 0);
+  const total = String(spreads).padStart(2, '0');
+  let page = 0, xpNo = 0;
+  const contents = [];
+  const articles = experiments.map((x) => {
+    const tocNo = contents.length + 1;
+    if (isArticles(x)) {
+      if (!sortedNotes.length) return '';
+      const first = esc(sortedNotes[0].id);
+      contents.push(`<li><a href="#xp-${first}" data-xp-link="${first}"><span class="toc-no">${tocNo}</span><span class="toc-title">${esc(x.tab || 'Articles')}</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-meta">${esc(x.kicker || '')}</span></a></li>`);
+      return sortedNotes.map((n, k) => articleHtml(x, n, k + 1, ++page, total)).join('');
+    }
+    const p = byId.get(x.projectId);
+    contents.push(`<li><a href="#xp-${esc(p.id)}" data-xp-link="${esc(p.id)}"><span class="toc-no">${tocNo}</span><span class="toc-title">${esc(p.title)}</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-meta">${esc(x.kicker)}</span></a></li>`);
+    return experimentHtml(x, ++xpNo, ++page, total);
   }).join('');
   const qs = nextQuestions.map((q) => `<li>${esc(q)}</li>`).join('\n              ');
   return `
         <div class="reading" id="notebook-reading" data-reading>
-          <nav class="reading-contents" aria-label="Experiments in this notebook">
+          <nav class="reading-contents" aria-label="Pages in this notebook">
             <p class="mono">Contents</p>
             <ol>
-            ${contents}
+            ${contents.join('\n            ')}
             </ol>
           </nav>${articles}
           <aside class="xp-open" aria-labelledby="open-q-title">
@@ -188,26 +244,79 @@ function skillsHtml() {
         </figure></details>`;
 }
 
-function writingHtml() {
-  const sorted = [...notes].sort((a, b) => (a.publishedAt < b.publishedAt ? -1 : 1));
-  const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
-  const items = sorted.map((n, i) => {
-    const short = n.title.split(/:\s*/).slice(1).join(': ') || n.title;
-    const related = n.related && byId.get(n.related);
-    return `
-            <li class="clip clip-${i + 1}">
-              <p class="clip-part mono">Part ${roman[i] || i + 1} · ${esc(String(n.readingMinutes))} min read</p>
-              <h4 class="clip-title"><a href="${safeUrl(n.url)}">${esc(short)}<span class="visually-hidden"> (${esc(n.title)}, on Medium)</span></a></h4>
-              <p class="clip-pub"><time datetime="${esc(n.publishedAt)}">${fmtDate(n.publishedAt)}</time> · ${esc(n.venue)}${related ? ` · companion to <a href="${anchorFor(related.id)}">${esc(related.title)}</a>` : ''}</p>
-            </li>`;
-  }).join('');
+// ---------- Orion ----------
+for (const p of orion.parts) {
+  if (typeof p.planned !== 'boolean') throw new Error(`orion: part ${p.id} needs planned: true or false`);
+  if (!p.planned && !p.source) throw new Error(`orion: part ${p.id} is in the CAD, so it needs a source`);
+  if (!orionAnchors.parts[p.id]) throw new Error(`orion: no anchor for ${p.id}; rerun tools/render-orion-frame.mjs (see DEVELOPING.md)`);
+}
+const nn = (i) => String(i + 1).padStart(2, '0');
+const partTag = (p) => (p.planned ? '<span class="ox-tag is-planned">planned</span>' : '<span class="ox-tag">in CAD</span>');
+
+// The static exploded stills (wide for tablets and up, tall for phones), each with the part numbers on top.
+// Hidden once the live view runs. Positions come from tools/render-orion-frame.mjs (ANCHORS=…).
+function orionStillsHtml() {
+  const alt = `Orion taken apart along its axis, printed as a dithered drawing: ${orion.parts.map((p, i) => `${i + 1} ${p.name}${p.planned ? ' (planned)' : ''}`).join(', ')}.`;
+  return [['wide', orionAnchors], ['tall', orionAnchorsTall]].map(([k, A]) => `
+              <div class="ox-still ox-still-${k}">
+                <img src="assets/images/orion-exploded-${k}.webp" width="${A.width * 2}" height="${A.height * 2}" loading="lazy" decoding="async" alt="${k === 'wide' ? esc(alt) : ''}"${k === 'wide' ? '' : ' aria-hidden="true"'}>
+                ${orion.parts.map((p, i) => {
+    const [x, y] = A.parts[p.id];
+    return `<span class="ox-mark${i % 2 ? ' is-low' : ''}" style="--x:${x}%;--y:${y}%" aria-hidden="true">${nn(i)}</span>`;
+  }).join('')}
+              </div>`).join('');
+}
+
+// The numbered list is the content: with JavaScript it becomes the labels of the live view.
+function orionPartsHtml() {
+  const items = orion.parts.map((p, i) => `
+              <li class="ox-part" data-part="${esc(p.id)}"${p.planned ? ' data-planned' : ''}>
+                <span class="ox-label"><span class="ox-no">${nn(i)}</span><span class="ox-name">${esc(p.name)}</span>${partTag(p)}</span>
+                <p class="ox-blurb">${esc(p.blurb)}</p>
+              </li>`).join('');
   return `
-          <ol class="clippings">${items}
+          <ol class="ox-parts" data-ox-parts aria-label="Parts, from the nose down">${items}
           </ol>`;
 }
 
+function orionSheetsHtml() {
+  const tabs = orion.sheets.map((sh, i) => `<button type="button" role="tab" id="sch-tab-${esc(sh.id)}" aria-controls="sch-${esc(sh.id)}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}><span class="mono">${nn(i)}</span>${esc(sh.tab)}</button>`).join('');
+  const panels = orion.sheets.map((sh, i) => {
+    const r = orionRefs[sh.id];
+    if (!r) throw new Error(`orion: no rendered sheet "${sh.id}"; run tools/make_orion_schematics.py`);
+    const spots = sh.callouts.map((c, k) => {
+      const at = r.refs[c.ref];
+      if (!at) throw new Error(`orion: ${sh.id} has no ${c.ref} on the sheet`);
+      return `<a class="sch-spot" href="#sch-${esc(sh.id)}-c${k + 1}" style="--x:${at[0]}%;--y:${at[1]}%" data-spot="${k + 1}"><span aria-hidden="true">${k + 1}</span><span class="visually-hidden">Callout ${k + 1}: ${esc(c.ref)}, ${esc(c.label)}</span></a>`;
+    }).join('');
+    const list = sh.callouts.map((c, k) => `
+                  <li id="sch-${esc(sh.id)}-c${k + 1}" data-spot="${k + 1}"><span class="sch-n" aria-hidden="true">${k + 1}</span><p><b><span translate="no">${esc(c.ref)}</span> · ${esc(c.label)}</b> ${esc(c.text)}</p></li>`).join('');
+    return `
+          <section class="sch-panel" id="sch-${esc(sh.id)}" role="tabpanel" aria-labelledby="sch-tab-${esc(sh.id)}" data-sheet="${esc(sh.id)}">
+            <figure class="sch-fig">
+              <p class="sch-bar mono"><span>Sheet ${i + 1} of ${orion.sheets.length}</span><span translate="no">${esc(sh.file)}</span></p>
+              <div class="sch-img">
+                <a class="sch-zoom" href="assets/images/orion-sch-${esc(sh.id)}-full.webp" data-full-w="${r.fullWidth}" data-full-h="${r.fullHeight}"><img src="assets/images/orion-sch-${esc(sh.id)}.webp" width="${r.width}" height="${r.height}" loading="lazy" decoding="async" alt="${esc(sh.alt)}"><span class="visually-hidden"> (open full size)</span></a>
+                ${spots}
+              </div>
+              <figcaption class="sch-cap mono">Click the sheet for full size · numbers match the notes</figcaption>
+            </figure>
+            <div class="sch-text">
+              <h4 class="sch-title">${esc(sh.title)}</h4>
+              <p class="sch-over">${esc(sh.overview)}</p>
+              <ol class="sch-callouts">${list}
+              </ol>
+            </div>
+          </section>`;
+  }).join('');
+  return `
+        <div class="sch" data-sch>
+          <div class="sch-tabs" role="tablist" aria-label="Schematic sheets" data-tabs>${tabs}</div>${panels}
+        </div>`;
+}
+
 // data/skills.json is still validated above; the Tools section moved to the GitHub profile.
-const fixed = { notebook: notebookHtml(), writing: writingHtml() };
+const fixed = { notebook: notebookHtml(), 'orion-stills': orionStillsHtml(), 'orion-parts': orionPartsHtml(), 'orion-sheets': orionSheetsHtml() };
 
 const file = path.join(root, 'index.html');
 let html = await readFile(file, 'utf8');
@@ -238,5 +347,5 @@ if (process.argv.includes('--check')) {
   console.log('index.html is up to date.');
 } else {
   await writeFile(file, html);
-  console.log(`index.html: ${slips} status slips, ${svgNames.length} drawings, ${sketchNames.length} sketches, ${experiments.length} notebook entries, ${skills.groups.length} skill groups, ${notes.length} articles.`);
+  console.log(`index.html: ${slips} status slips, ${svgNames.length} drawings, ${sketchNames.length} sketches, ${experiments.filter((x) => !isArticles(x)).length} experiments, ${notes.length} articles, ${skills.groups.length} skill groups.`);
 }

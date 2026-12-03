@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Harness for tools/render-orion-sketch.py: renders stills of the Orion sketch with the page's own code. -->
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three-r180/three.module.min.js","three/addons/":"../../assets/vendor/three-r180/addons/"}}</script>
+<style>html,body{margin:0;background:#F0F0F0}</style>
+</head><body>
+<canvas id="c"></canvas>
+<script type="module">
+  import { createStage } from '../../js/sketch/stage.js';
+  import { buildOrion } from '../../js/orion-model.js';
+  import { registerPalette, MODEL, STAGE } from '../../js/orion-sketch.js';
+  const q = new URLSearchParams(location.search);
+  const W = Number(q.get('w') || 1600), H = Number(q.get('h') || 900);
+  await registerPalette();
+  const data = await (await fetch('../../assets/mesh/orion-concept.json')).json();
+  const st = await createStage({ canvas: document.getElementById('c'), object: (T) => buildOrion(T, data, MODEL), width: W, height: H, opts: STAGE });
+  window.STILL = (name) => { st.still(name); return document.getElementById('c').toDataURL('image/png'); };
+  window.READY = true;
+</script>
+</body></html>

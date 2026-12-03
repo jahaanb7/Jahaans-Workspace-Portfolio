@@ -1,0 +1,280 @@
+{
+  "_about": "Orion section: the concept model's parts (top of the rocket first) and the five schematic sheets. tools/make_orion_concept.py reads parts (names, planned, explode) to build assets/mesh/orion-concept.json; tools/build-catalogue.mjs writes the part list and the sheet cards into index.html. 'planned: true' means the part is not in the Orion CAD yet and is modelled here as a concept.",
+  "parts": [
+    {
+      "id": "nose",
+      "name": "Nose cone",
+      "planned": false,
+      "source": "Orion/CAD/Nose Cone.stl",
+      "explode": {
+        "axial": 245
+      },
+      "blurb": "The pointy bit, straight from my CAD. Its main job is to part the air politely."
+    },
+    {
+      "id": "avionics",
+      "name": "Avionics bay",
+      "planned": true,
+      "explode": {
+        "axial": 220
+      },
+      "blurb": "A sled for the flight computer from the schematics below: STM32H743, three IMUs, two barometers. The board is drawn, the sled is my guess at how it will sit."
+    },
+    {
+      "id": "payload",
+      "name": "Payload bay",
+      "planned": false,
+      "source": "Orion/CAD/Airframe/Payload.stl",
+      "explode": {
+        "axial": 100
+      },
+      "blurb": "A real CAD tube that slides over the avionics bay. The nose cone's shoulder sits in its top."
+    },
+    {
+      "id": "ring",
+      "name": "Support ring",
+      "planned": false,
+      "source": "Orion/CAD/Airframe/Support Structure.stl",
+      "explode": {
+        "axial": 0
+      },
+      "blurb": "A 7 mm ring from the CAD that keeps the payload bay round. In this concept the avionics sled bolts onto it."
+    },
+    {
+      "id": "body",
+      "name": "Body tube",
+      "planned": false,
+      "source": "Orion/CAD/Airframe/Body Tube.stl",
+      "explode": {
+        "axial": 0
+      },
+      "blurb": "480 mm of tube from the CAD, and the backbone everything else hangs off."
+    },
+    {
+      "id": "servo-x",
+      "name": "Servo, X axis",
+      "planned": true,
+      "explode": {
+        "axial": -125,
+        "radial": 46
+      },
+      "blurb": "A micro servo that tilts the inner gimbal ring. It plugs into the SERVO_X_AXIS header on the power sheet."
+    },
+    {
+      "id": "servo-y",
+      "name": "Servo, Y axis",
+      "planned": true,
+      "explode": {
+        "axial": -125,
+        "radial": 46
+      },
+      "blurb": "Its twin, on the outer ring, wired to SERVO_Y_AXIS. With both, the motor can tilt in any direction."
+    },
+    {
+      "id": "gimbal",
+      "name": "Gimbal mount",
+      "planned": true,
+      "explode": {
+        "axial": -150
+      },
+      "blurb": "Two nested rings on pins at right angles. This is the thrust vector control, and the part I have to get right."
+    },
+    {
+      "id": "base",
+      "name": "Base mount",
+      "planned": false,
+      "source": "Orion/CAD/Airframe/BaseMount.stl",
+      "explode": {
+        "axial": -175
+      },
+      "blurb": "In my CAD it holds the motor still. For TVC it becomes the plate the gimbal stands on."
+    },
+    {
+      "id": "engine-mount",
+      "name": "Engine mount",
+      "planned": true,
+      "explode": {
+        "axial": -285
+      },
+      "blurb": "A sleeve that clamps the motor inside the inner ring, with a lip to take the thrust. Drawn here, not designed yet."
+    },
+    {
+      "id": "motor",
+      "name": "Motor",
+      "planned": false,
+      "source": "Orion/CAD/RocketMotor.stl",
+      "explode": {
+        "axial": -385
+      },
+      "blurb": "A 29 mm motor, modelled in the CAD. It does all of the lifting; everything above it is along for the ride."
+    }
+  ],
+  "fins": "None. The gimbal does the steering; fins would add passive stability the controller has to fight. Small fins stay an option if testing says so.",
+  "sheets": [
+    {
+      "id": "compute",
+      "tab": "Flight computer",
+      "file": "Flight Compute Module.kicad_sch",
+      "title": "Flight Compute Module",
+      "alt": "KiCad schematic of the flight compute module: the STM32H743 in the middle with its decoupling capacitors, the crystal at top left, the micro SD slot at bottom left, and the USB connector, status LEDs and W25Q128 flash chip on the right.",
+      "overview": "An STM32H743 (a Cortex-M7 at 480 MHz) sits in the middle as the brain, with a crystal for its clock and about fifteen 100 nF capacitors hugging its power pins. Flight data goes two ways: a 16 MB W25Q128 flash chip logs during the flight, and a micro SD card keeps everything for later. A micro-USB port is how I'll program it and pull the logs off, with 22 Ω resistors on the data lines, a ferrite bead and a Schottky diode on the way in. A BOOT0 pull-down and a reset network make sure it starts in my code, and four LEDs show its status.",
+      "callouts": [
+        {
+          "ref": "U10",
+          "label": "STM32H743",
+          "text": "The microcontroller. Every sensor and both servos end up here."
+        },
+        {
+          "ref": "Y1",
+          "label": "Crystal",
+          "text": "With two 10 pF load caps, it gives the MCU its clock."
+        },
+        {
+          "ref": "U1",
+          "label": "W25Q128 flash",
+          "text": "16 MB of SPI flash for logging during the flight."
+        },
+        {
+          "ref": "J1",
+          "label": "Micro SD",
+          "text": "Bulk storage for the logs once the rocket is back down."
+        },
+        {
+          "ref": "J2",
+          "label": "USB micro-B",
+          "text": "Programming, telemetry and 5 V in, through 22 Ω resistors and a ferrite bead."
+        }
+      ]
+    },
+    {
+      "id": "navigation",
+      "tab": "Navigation",
+      "file": "Navigation Sensors.kicad_sch",
+      "title": "Navigation Sensors",
+      "alt": "KiCad schematic of the navigation sensors: three IMUs on the left, two barometers and a magnetometer in the middle, and a 1.8 V regulator and level translator on the right.",
+      "overview": "Three IMUs, because one is a guess. An ICM-42688-P and an ICM-42670-P (both 6-axis) and an ICM-20948 (9-axis, with its own magnetometer) all measure the same motion. A BMM150 magnetometer adds heading, and two barometers, a BMP388 and a BMP280, measure altitude. Some of these parts want 1.8 V, so a MIC5317 regulator makes a 1.8 V rail and a TXS0104E level translator turns their signals into the 3.3 V the MCU speaks. The plan is to fuse all of it into one estimate of where the rocket is pointing and how high it is. Writing that filter is a job for future me.",
+      "callouts": [
+        {
+          "ref": "U11",
+          "label": "ICM-42688-P",
+          "text": "6-axis IMU: a gyro and an accelerometer in one chip."
+        },
+        {
+          "ref": "MT1",
+          "label": "ICM-42670-P",
+          "text": "A second 6-axis IMU, to check the first."
+        },
+        {
+          "ref": "U7",
+          "label": "ICM-20948",
+          "text": "9-axis IMU with a magnetometer built in."
+        },
+        {
+          "ref": "U8",
+          "label": "BMP388",
+          "text": "Barometer for altitude. A BMP280 (U15) backs it up."
+        },
+        {
+          "ref": "U14",
+          "label": "TXS0104E",
+          "text": "Level translator between the 1.8 V sensors and the 3.3 V MCU."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "tab": "Power",
+      "file": "PowerSystem.kicad_sch",
+      "title": "Power System",
+      "alt": "KiCad schematic of the newer power system: servo headers at top left, the TPS563203 servo buck at top right, two 3.3 V LDOs at left, and the battery input, protection and TPS62933 5 V buck at bottom right.",
+      "overview": "Power arrives at the BATT_INPUT connector and passes an SMAJ28A TVS diode, which clamps voltage spikes, and an AO3401A P-channel MOSFET, which stops a battery plugged in backwards from doing damage. A 0.01 Ω shunt sits in the path for current sensing. Then it splits: a TPS62933 buck makes about 5 V for the electronics, and a TPS563203 buck feeds the servos on their own rail, because servos are electrically noisy. The servos plug into SERVO_X_AXIS and SERVO_Y_AXIS. Two LDOs, a MIC5219 and a TLV75733, turn the 5 V into clean 3.3 V for the logic and sensors.",
+      "callouts": [
+        {
+          "ref": "J10",
+          "label": "Battery input",
+          "text": "Where the battery plugs in, behind a TVS diode and a reverse-polarity MOSFET (Q1)."
+        },
+        {
+          "ref": "U2",
+          "label": "TPS62933",
+          "text": "Buck converter, battery down to about 5 V for the electronics."
+        },
+        {
+          "ref": "U5",
+          "label": "TPS563203",
+          "text": "A second buck that powers only the servos."
+        },
+        {
+          "ref": "J14",
+          "label": "SERVO_X_AXIS",
+          "text": "Header for the servo that tilts the gimbal's inner ring. SERVO_Y_AXIS (J15) sits just below it."
+        },
+        {
+          "ref": "U3",
+          "label": "MIC5219 LDO",
+          "text": "5 V to a quiet 3.3 V. A TLV75733 below it makes a second 3.3 V rail."
+        }
+      ]
+    },
+    {
+      "id": "peripherals",
+      "tab": "Peripherals",
+      "file": "FCC_Peripherals.kicad_sch",
+      "title": "FCC Peripherals",
+      "alt": "KiCad schematic of the flight computer peripherals: two 3-pin headers at the top and four screw terminals with indicator LEDs below.",
+      "overview": "Four two-pin screw terminals (J3 to J6) are switched outputs, each with an indicator LED beside it (D8 to D11), probably for ejection charges one day. Two 3-pin headers (J7 and J8) carry signal, power and ground for PWM devices like servos. It's the sheet for things that plug into the flight computer and haven't been chosen yet.",
+      "callouts": [
+        {
+          "ref": "J7",
+          "label": "3-pin header",
+          "text": "Signal, power and ground for a PWM device. J8 is its twin."
+        },
+        {
+          "ref": "J3",
+          "label": "Screw terminals",
+          "text": "Four switched outputs, J3 to J6."
+        },
+        {
+          "ref": "D8",
+          "label": "Indicator LEDs",
+          "text": "One per output (D8 to D11), so I can see which channel is on."
+        }
+      ]
+    },
+    {
+      "id": "root",
+      "tab": "Earlier power",
+      "file": "FlightController.kicad_sch",
+      "title": "FlightController (root sheet)",
+      "alt": "KiCad schematic of the root sheet's earlier power design: an INA219 current monitor at top left, two TPS62933 buck converters with protection on the right, two 3.3 V LDOs at left and four power LEDs at the bottom.",
+      "overview": "The top sheet, which links the other sheets and holds my first go at power. It has two TPS62933 bucks (one set for about 9 V, one for about 5 V), each behind its own TVS diode and reverse-polarity MOSFET, the same two 3.3 V LDOs, and four LEDs that show which rails are up. It also has an INA219 that measures battery current and voltage through 0.01 Ω shunts and reports them over I²C. The PowerSystem sheet is the newer take on the same job, with a dedicated servo buck and the servo headers, so the two overlap. Both are still in the repo, so you get the before and the after.",
+      "callouts": [
+        {
+          "ref": "U5",
+          "label": "INA219",
+          "text": "Battery current and voltage, read over I²C."
+        },
+        {
+          "ref": "U6",
+          "label": "TPS62933",
+          "text": "The first buck, set for about 9 V."
+        },
+        {
+          "ref": "U2",
+          "label": "TPS62933",
+          "text": "The second buck, about 5 V. The newer sheet keeps this one."
+        },
+        {
+          "ref": "Q2",
+          "label": "AO3401A",
+          "text": "Reverse-polarity protection; Q1 does the same for the other buck."
+        },
+        {
+          "ref": "U3",
+          "label": "MIC5219 LDO",
+          "text": "One of the two 3.3 V regulators that carried over to the newer sheet."
+        }
+      ]
+    }
+  ]
+}

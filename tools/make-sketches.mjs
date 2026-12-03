@@ -9,9 +9,15 @@
 // Nothing here is invented data:
 //   suzanne-sketch   edges of the real hero mesh (assets/mesh/hero-mesh.json)
 //   projection       a real perspective divide: three points at depth z land at (x/z, y/z)
-//   orbital-radial   hydrogen radial probability P(r) = r²|R(r)|² for 1s, 2s and 2p, in Bohr radii
 //   verlet           the order of operations in the particle simulation's VerletIntegration()
 //   arrows, frames   plain marks with no data
+//
+// The article sketches (article-*) are illustrations for the Articles pages, not data:
+//   article-slits    a double slit, with the interference pattern drawn from cos² × sinc², and a
+//                    timeline of who came when (the years are the usual textbook dates)
+//   article-psi      a sine wave becoming ψ: an arrow turning in the complex plane
+//   article-cats     Agent Cats: a cat asking to run the tests, and its room under the menu bar
+// They carry the class "sketch-draw", so js/sketch-draw.js can draw them on when seen.
 //
 // Rough.js 4.6.6 (MIT, Preet Shihn) is vendored in tools/vendor/ and only runs here, in Node.
 
@@ -40,9 +46,9 @@ function sketch(seed, defaults = {}) {
   return { g, out, add };
 }
 
-function svg(name, w, h, title, desc, body) {
+function svg(name, w, h, title, desc, body, extra = '') {
   const id = name.replace(/[^a-z0-9]/g, '');
-  const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" class="sketch sketch-${name}" role="img" aria-labelledby="${id}-t ${id}-d">\n<title id="${id}-t">${title}</title>\n<desc id="${id}-d">${desc}</desc>\n${body.join('\n')}\n</svg>\n`;
+  const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" class="sketch sketch-${name}${extra ? ` ${extra}` : ''}" role="img" aria-labelledby="${id}-t ${id}-d">\n<title id="${id}-t">${title}</title>\n<desc id="${id}-d">${desc}</desc>\n${body.join('\n')}\n</svg>\n`;
   writeFileSync(path.join(OUT, `${name}.svg`), s);
   console.log(`${name}.svg`.padEnd(24), (s.length / 1024).toFixed(1), 'KB');
 }
@@ -147,43 +153,6 @@ const label = (x, y, t, cls = 'sk-label', anchor = 'start') => `<text class="${c
     'An eye at the origin, a near plane at z = 1 and a triangle at z = 2.5. Dashed rays from the eye pass through the plane; the blue triangle on the plane is the original divided by its depth.', out);
 }
 
-/* 3. Hydrogen radial probability ---------------------------------------------------- */
-{
-  const { g, out, add } = sketch(31, { roughness: 0.7 });
-  const W = 500, H = 270, X0 = 50, Y0 = 220, XS = 30, YS = 330; // r 0..14 a0, P up to ~0.55
-  const fns = {
-    '1s': (r) => 4 * r * r * Math.exp(-2 * r),
-    '2s': (r) => (r * r * (2 - r) ** 2 * Math.exp(-r)) / 8,
-    '2p': (r) => (r ** 4 * Math.exp(-r)) / 24,
-  };
-  add(g.line(X0, Y0, X0 + 14.4 * XS, Y0, { strokeWidth: 1 }));
-  add(g.line(X0, Y0, X0, Y0 - 0.62 * YS, { strokeWidth: 1 }));
-  for (const r of [0, 2, 4, 6, 8, 10, 12, 14]) {
-    add(g.line(X0 + r * XS, Y0, X0 + r * XS, Y0 + 6, { strokeWidth: 0.8, roughness: 0.3 }), 'sk sk-light');
-    out.push(label(X0 + r * XS, Y0 + 22, String(r), 'sk-num', 'middle'));
-  }
-  const cls = { '1s': 'sk', '2s': 'sk sk-blue', '2p': 'sk sk-red' };
-  const at = { '1s': 1.2, '2s': 6.4, '2p': 3.2 };
-  for (const [k, f] of Object.entries(fns)) {
-    const pts = [];
-    for (let r = 0; r <= 14.001; r += 0.2) pts.push([X0 + r * XS, Y0 - f(r) * YS]);
-    add(g.curve(pts, { strokeWidth: 1.6, roughness: 0.5 }), cls[k]);
-    const r = at[k];
-    out.push(label(X0 + r * XS + (k === '2p' ? -34 : 10), Y0 - f(r) * YS - 8, k, `sk-label ${k === '2s' ? 'sk-blue-t' : k === '2p' ? 'sk-red-t' : ''}`));
-  }
-  for (const p of [0.2, 0.4, 0.6]) {
-    add(g.line(X0 - 6, Y0 - p * YS, X0, Y0 - p * YS, { strokeWidth: 0.8, roughness: 0.3 }), 'sk sk-light');
-    out.push(label(X0 - 9, Y0 - p * YS + 4, String(p), 'sk-num', 'end'));
-  }
-  // axis titles: what each direction means, in words
-  out.push(`<text class="sk-num" x="0" y="0" text-anchor="middle" transform="translate(12 ${Y0 - 0.31 * YS}) rotate(-90)">P(r): chance per unit radius</text>`);
-  out.push(label(X0 + 7 * XS, Y0 + 44, 'r: distance from the nucleus, in Bohr radii (a₀)', 'sk-num', 'middle'));
-  out.push(label(X0 + 14.4 * XS, Y0 - 10, 'r / a₀', 'sk-label', 'end'));
-  out.push(label(X0 + 200, Y0 - 0.62 * YS + 20, 'P(r) = r²|R(r)|²'));
-  svg('orbital-radial', W, H, 'Radial probability of the hydrogen 1s, 2s and 2p states',
-    'Hand-drawn plot of P(r) = r squared times the radial wavefunction squared, against r in Bohr radii from 0 to 14. 1s peaks at r = 1, 2p at r = 4, and 2s has a node at r = 2 and its main peak near r = 5.2.', out);
-}
-
 /* 4. Velocity Verlet order of operations ------------------------------------------- */
 {
   const { g, out, add } = sketch(47);
@@ -235,24 +204,154 @@ const label = (x, y, t, cls = 'sk-label', anchor = 'start') => `<text class="${c
   }
 }
 
-/* 6. Buffy permission flow (from src/core/permissions.ts DEFAULT_RULES) -------------- */
+
+/* 6. Article sketches (illustrations, see the header) ------------------------------- */
+const arrowHead = (g, add, [x, y], ang, size = 10, cls = 'sk') => {
+  const a1 = ang + Math.PI * 0.82, a2 = ang - Math.PI * 0.82;
+  add(g.linearPath([[x + size * Math.cos(a1), y + size * Math.sin(a1)], [x, y], [x + size * Math.cos(a2), y + size * Math.sin(a2)]], { strokeWidth: 1.2, roughness: 0.6 }), cls);
+};
+
+/* 6a. Part I: a double slit and a timeline */
 {
-  const { g, out, add } = sketch(97, { roughness: 1.1 });
-  const scopes = [['read', 'allow'], ['local_write', 'allow'], ['destructive', 'ask'], ['external', 'ask'], ['system', 'ask']];
-  const allow = [400, 40], ask = [400, 160];
-  add(g.rectangle(allow[0], allow[1] - 22, 120, 44, { strokeWidth: 1.3 }), 'sk sk-blue');
-  add(g.rectangle(ask[0], ask[1] - 22, 120, 44, { strokeWidth: 1.3 }), 'sk sk-red');
-  out.push(label(allow[0] + 60, allow[1] + 7, 'runs', 'sk-label sk-blue-t', 'middle'));
-  out.push(label(ask[0] + 60, ask[1] + 7, 'asks first', 'sk-label sk-red-t', 'middle'));
-  scopes.forEach(([s, d], i) => {
-    const y = 26 + i * 44;
-    out.push(label(30, y + 5, s, 'sk-num'));
-    const to = d === 'allow' ? allow : ask;
-    add(g.curve([[128, y], [250, (y + to[1]) / 2 + (i % 2 ? 6 : -6)], [to[0] - 6, to[1]]], { strokeWidth: 0.9, roughness: 0.6 }), d === 'allow' ? 'sk sk-blue' : 'sk sk-red');
+  const { g, out, add } = sketch(131, { roughness: 1 });
+  // source and the waves leaving it
+  add(g.circle(34, 110, 14, { fill: 'currentColor', fillStyle: 'solid' }));
+  for (const rr of [28, 50, 72]) add(g.arc(34, 110, rr * 2, rr * 2, -0.55, 0.55, false, { strokeWidth: 0.9, roughness: 0.6 }), 'sk sk-light');
+  // barrier with two slits
+  for (const [y0, y1] of [[30, 92], [102, 118], [128, 190]]) add(g.line(130, y0, 130, y1, { strokeWidth: 2.2, roughness: 0.5 }));
+  // circular waves from each slit
+  for (const sy of [97, 123]) for (const rr of [20, 40, 60, 80, 100, 120]) {
+    add(g.arc(130, sy, rr * 2, rr * 2, -0.72, 0.72, false, { strokeWidth: 0.8, roughness: 0.5 }), 'sk sk-blue');
+  }
+  // screen and the pattern on it: I(d) = cos²(πd/24) · sinc²(πd/72)
+  add(g.line(330, 26, 330, 194, { strokeWidth: 1.6 }));
+  const pts = [];
+  for (let y = 30; y <= 190; y += 1.5) {
+    const d = y - 110, u = (Math.PI * d) / 72;
+    const env = Math.abs(u) < 1e-6 ? 1 : (Math.sin(u) / u) ** 2;
+    pts.push([338 + 74 * Math.cos((Math.PI * d) / 24) ** 2 * env, y]);
+  }
+  add(g.curve(pts, { strokeWidth: 1.3, roughness: 0.3 }), 'sk sk-red');
+  out.push(label(34, 146, 'light', 'sk-num', 'middle'));
+  out.push(label(130, 20, 'two slits', 'sk-num', 'middle'));
+  out.push(label(330, 18, 'screen', 'sk-num', 'middle'));
+  out.push(label(372, 210, 'bright and dark bands', 'sk-num', 'middle'));
+  out.push(label(440, 82, 'wave?'));
+  out.push(label(440, 112, 'particle?'));
+  out.push(label(440, 142, 'yes.', 'sk-label sk-red-t'));
+  // timeline
+  const Y = 270;
+  add(g.line(20, Y, 586, Y, { strokeWidth: 1.1 }));
+  add(g.line(100, Y - 9, 108, Y + 9, { strokeWidth: 1 }), 'sk');
+  add(g.line(108, Y - 9, 116, Y + 9, { strokeWidth: 1 }), 'sk');
+  arrowHead(g, add, [588, Y], 0, 10);
+  const marks = [[56, ['Newton', 'Huygens'], '1690s'], [168, ['Planck'], '1900'], [262, ['Einstein'], '1905'], [352, ['Bohr'], '1913'], [440, ['de Broglie'], '1924'], [536, ['Schrödinger'], '1926']];
+  marks.forEach(([x, names, year], i) => {
+    const last = i === marks.length - 1;
+    add(g.line(x, Y - 7, x, Y + 7, { strokeWidth: 1.4, roughness: 0.4 }), last ? 'sk sk-red' : 'sk');
+    const lift = i % 2 === 0 && i > 0 ? 24 : 0; // alternate rows so neighbours never touch
+    names.forEach((nm, k) => out.push(label(x, Y - 14 - lift - (names.length - 1 - k) * 22, nm, last ? 'sk-label sk-red-t' : 'sk-label', 'middle')));
+    out.push(label(x, Y + 26, year, 'sk-num', 'middle'));
   });
-  // the locked rule
-  add(g.ellipse(70, 26 + 3 * 44, 120, 30, { strokeWidth: 1, roughness: 1.4 }), 'sk sk-red');
-  out.push(label(30, 26 + 5 * 44 + 4, 'external can never be set to allow', 'sk-label sk-red-t'));
-  svg('buffy-scopes', 540, 260, 'Sketch of Buffy\'s permission rules',
-    'Five tool scopes on the left. read and local_write run immediately; destructive, external and system wait for approval. external is circled: the code refuses to set it to allow.', out);
+  svg('article-slits', 600, 310, 'Sketch of the double slit and a timeline',
+    'Light from a source passes through two slits and spreads out as two sets of circular waves. On the screen they make bright and dark bands, drawn as a pattern with a tall middle peak. Beside it: wave? particle? yes. Below, a timeline: Newton and Huygens in the 1690s, Planck 1900, Einstein 1905, Bohr 1913, de Broglie 1924 and Schrödinger 1926.', out, 'sketch-draw');
+}
+
+/* 6b. Part II: a sine wave becomes ψ, an arrow turning in the complex plane */
+{
+  const { g, out, add } = sketch(149, { roughness: 0.9 });
+  const Y = 150, X0 = 26, L = 116; // wavelength in px
+  add(g.line(X0, Y, 262, Y, { strokeWidth: 0.9 }), 'sk sk-light');
+  const wave = [];
+  for (let x = X0; x <= 258; x += 3) wave.push([x, Y - 58 * Math.sin((2 * Math.PI * (x - X0)) / L)]);
+  add(g.curve(wave, { strokeWidth: 1.7, roughness: 0.4 }));
+  // amplitude and wavelength marks
+  const xp = X0 + L / 4;
+  add(g.line(xp, Y - 4, xp, Y - 56, { strokeWidth: 0.8, roughness: 0.3 }), 'sk sk-light');
+  arrowHead(g, add, [xp, Y - 56], -Math.PI / 2, 7, 'sk sk-light');
+  out.push(label(xp + 5, Y - 30, 'A'));
+  add(g.line(X0, Y + 82, X0 + L, Y + 82, { strokeWidth: 0.8, roughness: 0.3 }), 'sk sk-light');
+  for (const x of [X0, X0 + L]) add(g.line(x, Y + 74, x, Y + 90, { strokeWidth: 0.8, roughness: 0.3 }), 'sk sk-light');
+  out.push(label(X0 + L / 2, Y + 108, 'λ', 'sk-label', 'middle'));
+  out.push(label(X0, 50, 'sin(kx): up, down, up'));
+  // "let it turn"
+  add(g.curve([[276, 130], [300, 112], [326, 112], [348, 128]], { strokeWidth: 1.4, roughness: 1 }));
+  arrowHead(g, add, [348, 128], 0.6, 10);
+  out.push(label(312, 96, 'let it turn', 'sk-label', 'middle'));
+  // complex plane
+  const C = [470, 160], R = 74, th = (40 * Math.PI) / 180;
+  add(g.line(372, C[1], 572, C[1], { strokeWidth: 1 }));
+  add(g.line(C[0], 262, C[0], 58, { strokeWidth: 1 }));
+  out.push(label(574, C[1] + 22, 'Re', 'sk-num', 'end'));
+  out.push(label(C[0] - 8, 68, 'Im', 'sk-num', 'end'));
+  add(g.circle(C[0], C[1], 2 * R, { strokeWidth: 0.8, roughness: 0.6 }), 'sk sk-light');
+  const tip = [C[0] + R * Math.cos(th), C[1] - R * Math.sin(th)];
+  add(g.line(C[0], C[1], tip[0], tip[1], { strokeWidth: 2 }), 'sk sk-blue');
+  arrowHead(g, add, tip, -th, 12, 'sk sk-blue');
+  out.push(label(tip[0] + 8, tip[1] - 8, 'ψ', 'sk-label sk-blue-t'));
+  // projections of the tip: cos θ on Re, sin θ on Im
+  add(g.line(tip[0], tip[1], C[0], tip[1], { strokeWidth: 0.8, strokeLineDash: [4, 4], roughness: 0.3 }), 'sk sk-light sk-dash');
+  add(g.line(tip[0], tip[1], tip[0], C[1], { strokeWidth: 0.8, strokeLineDash: [4, 4], roughness: 0.3 }), 'sk sk-light sk-dash');
+  // angle and direction of turn
+  add(g.arc(C[0], C[1], 46, 46, -th, 0, false, { strokeWidth: 0.9, roughness: 0.4 }));
+  out.push(label(C[0] + 28, C[1] - 6, 'θ', 'sk-num'));
+  const rr = R + 18;
+  add(g.arc(C[0], C[1], 2 * rr, 2 * rr, -1.5, -0.95, false, { strokeWidth: 1.2, roughness: 0.6 }), 'sk sk-red');
+  arrowHead(g, add, [C[0] + rr * Math.cos(-1.5), C[1] + rr * Math.sin(-1.5)], -1.5 - Math.PI / 2, 9, 'sk sk-red');
+  out.push(`<text class="sk-label" x="292" y="298">ψ = A e<tspan dy="-9" font-size="16">iθ</tspan><tspan dy="9"> = A(cos θ + i sin θ)</tspan></text>`);
+  svg('article-psi', 600, 310, 'Sketch of a sine wave turning into psi',
+    'On the left, a sine wave with its amplitude A and wavelength lambda marked: sin(kx), up, down, up. An arrow labelled let it turn leads to the complex plane on the right, where psi is an arrow of length A at angle theta, turning anticlockwise around the origin. Dashed lines drop from its tip to the real and imaginary axes. Underneath: psi equals A e to the i theta, equals A times cos theta plus i sin theta.', out, 'sketch-draw');
+}
+
+/* 6c. Agent Cats: a cat with a question, and its room under the menu bar */
+{
+  const { g, out, add } = sketch(167, { roughness: 1.1 });
+  // the cat
+  add(g.ellipse(104, 252, 116, 84, { strokeWidth: 1.5 }));
+  add(g.circle(100, 180, 78, { strokeWidth: 1.5 }));
+  add(g.linearPath([[70, 160], [76, 124], [96, 144]], { strokeWidth: 1.5 }));
+  add(g.linearPath([[106, 143], [128, 124], [132, 162]], { strokeWidth: 1.5 }));
+  for (const x of [86, 114]) add(g.circle(x, 176, 7, { fill: 'currentColor', fillStyle: 'solid', roughness: 0.4 }));
+  add(g.linearPath([[96, 190], [100, 194], [104, 190]], { strokeWidth: 1.1, roughness: 0.4 }));
+  for (const [y0, y1] of [[188, 182], [194, 196]]) {
+    add(g.line(78, y0, 48, y1, { strokeWidth: 0.8, roughness: 0.5 }), 'sk sk-light');
+    add(g.line(122, y0, 152, y1, { strokeWidth: 0.8, roughness: 0.5 }), 'sk sk-light');
+  }
+  add(g.curve([[158, 268], [190, 252], [196, 218], [182, 198]], { strokeWidth: 1.5 }));
+  // the arm holding the bubble up
+  add(g.curve([[138, 226], [158, 196], [176, 160]], { strokeWidth: 1.5 }));
+  add(g.circle(178, 156, 14, { strokeWidth: 1.3 }));
+  // speech bubble with the three choices
+  add(g.rectangle(168, 28, 268, 112, { strokeWidth: 1.4 }));
+  add(g.linearPath([[196, 140], [184, 152], [222, 140]], { strokeWidth: 1.3 }));
+  out.push(label(302, 62, 'I want to run', 'sk-label', 'middle'));
+  out.push(label(302, 86, 'the test suite', 'sk-label', 'middle'));
+  add(g.rectangle(182, 102, 70, 28, { strokeWidth: 1.2 }), 'sk sk-blue');
+  out.push(label(217, 122, 'Allow', 'sk-label sk-blue-t', 'middle'));
+  add(g.rectangle(262, 102, 62, 28, { strokeWidth: 1.2 }), 'sk sk-red');
+  out.push(label(293, 122, 'Deny', 'sk-label sk-red-t', 'middle'));
+  add(g.rectangle(334, 102, 90, 28, { strokeWidth: 0.9 }), 'sk sk-light');
+  out.push(label(379, 120, 'In terminal', 'sk-num', 'middle'));
+  // the room under the menu bar
+  add(g.rectangle(458, 30, 136, 20, { strokeWidth: 1.1 }));
+  for (const x of [470, 482, 494]) add(g.line(x, 40, x + 6, 40, { strokeWidth: 1, roughness: 0.3 }), 'sk sk-light');
+  add(g.circle(566, 41, 10, { strokeWidth: 1, roughness: 0.4 }));
+  add(g.linearPath([[562, 37], [563, 32], [566, 36], [569, 32], [570, 37]], { strokeWidth: 0.8, roughness: 0.3 }));
+  out.push(label(594, 22, 'menu bar', 'sk-num', 'end'));
+  add(g.rectangle(470, 60, 124, 112, { strokeWidth: 1.2 }));
+  add(g.line(476, 150, 588, 150, { strokeWidth: 0.9, roughness: 0.5 }), 'sk sk-light');
+  const kitten = (x, extra) => {
+    add(g.ellipse(x, 140, 22, 18, { strokeWidth: 1, roughness: 0.6 }));
+    add(g.circle(x, 124, 16, { strokeWidth: 1, roughness: 0.6 }));
+    add(g.linearPath([[x - 7, 120], [x - 6, 113], [x - 2, 117]], { strokeWidth: 0.9, roughness: 0.3 }));
+    add(g.linearPath([[x + 2, 117], [x + 6, 113], [x + 7, 120]], { strokeWidth: 0.9, roughness: 0.3 }));
+    extra?.(x);
+  };
+  kitten(498, (x) => add(g.linearPath([[x - 7, 113], [x - 7, 105], [x - 3, 109], [x, 103], [x + 3, 109], [x + 7, 105], [x + 7, 113]], { strokeWidth: 0.9, roughness: 0.3 }), 'sk sk-blue'));
+  kitten(532, (x) => { add(g.rectangle(x - 6, 80, 22, 18, { strokeWidth: 0.9, roughness: 0.5 }), 'sk sk-red'); out.push(label(x + 5, 95, '!', 'sk-label sk-red-t', 'middle')); });
+  kitten(566, (x) => add(g.linearPath([[x - 8, 123], [x - 2, 123], [x + 2, 124], [x + 8, 123]], { strokeWidth: 1.6, roughness: 0.3 })));
+  out.push(label(532, 198, 'one cat per session', 'sk-label', 'middle'));
+  add(g.curve([[532, 178], [528, 168], [532, 158]], { strokeWidth: 0.8 }), 'sk sk-light');
+  svg('article-cats', 610, 300, 'Sketch of Agent Cats',
+    'A cat holds up a speech bubble that says: I want to run the test suite, with three buttons under it: Allow, Deny and In terminal. On the right, a small panel hangs under the macOS menu bar from a cat icon. Inside it three small cats sit on a floor, one wearing a crown, one with an exclamation mark above it and one in sunglasses. The label says one cat per session.', out, 'sketch-draw');
 }

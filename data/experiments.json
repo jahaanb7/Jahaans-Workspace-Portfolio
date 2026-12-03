@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "about": "Pages of the experiment scratchbook. Title, question, status, tags and links come from data/projects.json (by projectId); this file holds the page content. Each experiment fills one two-page spread. layout picks the page composition (pasted, printout, flow, plot, equation; see style.css 'Scratchbook layouts'). sketch names an SVG in assets/sketches/ drawn beside the figure. openQuestion is an optional question printed on the page. Run `node tools/build-catalogue.mjs` after editing.",
+  "about": "Pages of the experiment scratchbook. Title, question, status, tags and links come from data/projects.json (by projectId); this file holds the page content. Each experiment fills one two-page spread. layout picks the page composition (pasted, printout, flow, plot, equation; see style.css 'Scratchbook layouts'). sketch names an SVG in assets/sketches/ drawn beside the figure. openQuestion is an optional question printed on the page. An entry with \"type\": \"articles\" marks where the Articles pages go: one spread per article in data/notes.json. Run `node tools/build-catalogue.mjs` after editing.",
   "experiments": [
     {
       "projectId": "lorenz",
@@ -68,70 +68,10 @@
       "sketchCaption": "The three steps of one update, in the order the code runs them."
     },
     {
-      "projectId": "myelovar",
-      "tab": "Myelovar",
-      "headline": "Reading the quiet genome",
-      "kicker": "Computational biology · hackathon",
-      "figure": {
-        "type": "image",
-        "src": "assets/images/myelovar-funnel.webp",
-        "width": 1170,
-        "height": 546,
-        "alt": "Funnel chart from the Myelovar web interface showing how many variants survive each pipeline stage.",
-        "caption": "Stage-by-stage variant counts from the pipeline's own funnel view."
-      },
-      "explanation": "Seven stages, s0 to s6. Load the variants, drop common ones, keep those inside 18 ENCODE regulatory tracks from MM.1S myeloma cells, score transcription-factor motif disruption in a ±30 bp window, link each element to a target gene, weigh myeloma relevance with DepMap CRISPR data, then rank.",
-      "observation": "Most of the work was making each filter explainable. Every surviving variant carries a plain-English evidence chain, so a reader can see which stage kept it and why.",
-      "note": "research use only, not a diagnostic",
-      "tools": [
-        "Python",
-        "FastAPI",
-        "React",
-        "33 tests"
-      ],
-      "layout": "pasted",
-      "gallery": [
-        {
-          "src": "assets/images/myelovar-ui.webp",
-          "width": 1280,
-          "height": 650,
-          "alt": "The Myelovar review page: a variant funnel from 3,935,734 to 48,113 variants beside the Motif Ledger title, labelled illustrative sample data.",
-          "caption": "The review page, on sample data"
-        }
-      ]
-    },
-    {
-      "projectId": "buffy",
-      "tab": "Buffy",
-      "headline": "An assistant I can read",
-      "kicker": "Software · desktop assistant",
-      "figure": {
-        "type": "code",
-        "file": "src/core/permissions.ts",
-        "lang": "TypeScript",
-        "code": "const DEFAULT_RULES: Record<Scope, Decision> = {\n  read: 'allow',\n  local_write: 'allow',\n  destructive: 'ask',\n  external: 'ask',\n  system: 'ask',\n};\n\nsetRule(scope: Scope, decision: Decision): void {\n  if (scope === 'external' && decision === 'allow') {\n    throw new Error('External actions always require approval ...');\n  }\n  this.rules[scope] = decision;\n}",
-        "caption": "The permission policy. Anything that leaves the machine can never be set to run without approval."
-      },
-      "explanation": "An Electron and TypeScript assistant that can run a local model through Ollama or Claude through the API. Every tool is tagged with a scope; reads run freely, while file deletions, shell commands and anything external wait for a click. A pause switch denies every call until it is turned off.",
-      "observation": "Writing the policy as a small class with its own tests made the safety rule something I could check, rather than something I hoped the model would follow.",
-      "note": "",
-      "tools": [
-        "TypeScript",
-        "Electron",
-        "Vitest"
-      ],
-      "layout": "flow",
-      "sketch": "buffy-scopes",
-      "sketchCaption": "DEFAULT_RULES from the policy file, drawn as a flow.",
-      "gallery": [
-        {
-          "src": "assets/images/buffy-ui.webp",
-          "width": 1000,
-          "height": 425,
-          "alt": "Buffy’s Today view: a sidebar with Chat, Schedule, Tasks, Widgets, Approvals, Memory and Activity, a briefing card and a quick sticky note.",
-          "caption": "The Today view"
-        }
-      ]
+      "type": "articles",
+      "tab": "Articles",
+      "kicker": "Writing on Medium",
+      "layout": "article"
     },
     {
       "projectId": "ml-notebooks",
