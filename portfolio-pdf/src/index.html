@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jahaan Bhavsar · Engineering Portfolio</title>
+<meta name="author" content="Jahaan Bhavsar">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PAGE 1: header + Rasterix -->
+<section class="page">
+  <header class="mast">
+    <h1>Jahaan Bhavsar</h1>
+    <p class="role">Student engineer building graphics and physics software, rocket avionics and a radio telescope</p>
+    <p class="contact"><a href="https://jahaanbhavsar.vercel.app">jahaanbhavsar.vercel.app</a><span class="sep">|</span><a href="https://github.com/jahaanb7">github.com/jahaanb7</a><span class="sep">|</span><a href="https://www.linkedin.com/in/jahaan-bhavsar-962042446/">linkedin.com/in/jahaan-bhavsar-962042446</a></p>
+  </header>
+
+  <article class="proj" id="rasterix">
+    <h2 class="bar"><span>Rasterix – Software Rasterizer</span><span class="meta">Released v1.3.0 · Java</span></h2>
+    <div class="cols">
+      <div class="media">
+        <figure><img class="shot" src="img/rasterix-wireframe.png" alt="Rasterix wireframe render of the monkey mesh"><figcaption><b>Fig. 1.1</b> monkey.obj in wireframe mode. Screenshot.</figcaption></figure>
+        <div class="pair">
+          <figure><img class="shot" src="img/rasterix-textured.png" alt="Rasterix texture mode"><figcaption><b>Fig. 1.2</b> Texture mode.</figcaption></figure>
+          <figure><img class="shot" src="img/rasterix-rabbit.png" alt="Rasterix shaded rabbit"><figcaption><b>Fig. 1.3</b> rabbit.obj, shaded.</figcaption></figure>
+        </div>
+      </div>
+      <div class="text">
+        <h3>What?</h3>
+        <ul>
+          <li>A <b>3D software rasterizer in Java</b> that turns OBJ meshes into pixels without a graphics library. Java's BufferedImage only puts the finished frame on screen.</li>
+          <li>I wrote it to learn <b>each stage of the graphics pipeline</b> by building it myself.</li>
+          <li><b>Released as v1.3.0</b> for macOS, Windows and Linux, with wireframe, shaded and texture modes.</li>
+        </ul>
+        <h3>How?</h3>
+        <ul>
+          <li><b>Camera and projection:</b> vertices move into camera space, through a perspective matrix and a perspective divide, then into screen space.</li>
+          <li><b>Face normals:</b> the cross product of two triangle edges gives the normal, which sets the flat shading against one directional light.</li>
+          <li><b>Fill:</b> every pixel in a triangle's bounding box is tested with edge functions, and the resulting barycentric weights also interpolate its depth.</li>
+          <li><b>Depth buffer:</b> a pixel is drawn only if it is nearer than what is already there, so overlapping meshes sort themselves per pixel.</li>
+          <li><b>Controls:</b> WASD to move, mouse drag to rotate the model or the camera, scroll to zoom.</li>
+        </ul>
+        <p class="limits"><b>Known limits:</b> a triangle that crosses the near or far plane is skipped whole instead of clipped, and lighting is per face, not per pixel.</p>
+      </div>
+    </div>
+    <div class="codebox">
+      <div class="src"><b>src/main/engine/Matrix.java</b>, lines 139–149, and <b>src/main/engine/rasterizer.java</b>, lines 314–317</div>
+      <!--code:Matrix.java:139-149-->
+      <!--code:rasterizer.java:314-317-->
+      <p class="explain">f = 1/tan(fov/2) scales x and y so the 90° field of view fills the screen, and x is also divided by the aspect ratio so the image isn't stretched; −f flips y for screen rows. The third column maps depth between the near (1) and far (1000) planes. Vectors are multiplied as rows, so w comes out proportional to z, and dividing x, y and z by w makes distant points shrink toward the centre.</p>
+    </div>
+    <p class="repo">Source: <a href="https://github.com/jahaanb7/Rasterix-Software-Rasterizer-">github.com/jahaanb7/Rasterix-Software-Rasterizer-</a></p>
+  </article>
+</section>
+
+<!-- PAGE 2: SPH fluid -->
+<section class="page">
+  <article class="proj" id="fluid">
+    <h2 class="bar"><span>SPH Fluid Simulation</span><span class="meta">Working prototype · C++ · WebAssembly</span></h2>
+    <div class="strip3">
+      <figure><img class="shot" src="img/fluid-020.jpg" alt="Fluid simulation, start"><figcaption><b>Fig. 2.1</b> Start: a block of particles.</figcaption></figure>
+      <figure><img class="shot" src="img/fluid-160.jpg" alt="Fluid simulation, collapse"><figcaption><b>Fig. 2.2</b> The block collapses.</figcaption></figure>
+      <figure><img class="shot" src="img/fluid-420.jpg" alt="Fluid simulation, settled"><figcaption><b>Fig. 2.3</b> Settled: 3,375 particles. Screenshots, with the live control panel at top left.</figcaption></figure>
+    </div>
+    <div class="cols even">
+      <div class="text">
+        <h3>What?</h3>
+        <ul>
+          <li>A <b>particle-based fluid</b> (smoothed particle hydrodynamics) in C++ with OpenGL, GLFW and an ImGui control panel, with 2D and 3D modes.</li>
+          <li>The same simulation also <b>compiles to WebAssembly</b>. In the browser, JavaScript calls the step function each frame and WebGL2 draws the particles; that version runs on my website.</li>
+          <li>The repository credits Sebastian Lague's fluid videos as its inspiration.</li>
+        </ul>
+      </div>
+      <div class="text">
+        <h3>How?</h3>
+        <ul>
+          <li><b>Density:</b> each particle sums its neighbours through the Poly6 kernel.</li>
+          <li><b>Pressure:</b> stiffness × (density − target density), clamped at zero, so a sparse region never pulls particles together.</li>
+          <li><b>Forces:</b> the Spiky kernel gradient pushes particles out of crowded regions; the viscosity Laplacian evens out neighbouring velocities.</li>
+          <li><b>Neighbour search:</b> a hashed spatial grid whose cells are one smoothing radius wide, so a particle only checks the cells around it.</li>
+          <li><b>Speed:</b> the density, pressure and force loops run in parallel with OpenMP.</li>
+          <li><b>Tuning:</b> defaults are h = 0.2, target density 250 and stiffness 0.7. All three are live sliders, along with viscosity, gravity and time scale.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="codebox">
+      <div class="src"><b>src/library/Fluid.h</b>, lines 144–162</div>
+      <!--code:Fluid.h:144-162-->
+      <p class="explain">Each particle starts with its own contribution (the kernel at r&nbsp;=&nbsp;0), then adds Poly6 for each cached neighbour inside h. Comparing squared distances first skips the square root for particles that are too far away.</p>
+    </div>
+    <p class="repo">Source: <a href="https://github.com/jahaanb7/Fluid-Simulation">github.com/jahaanb7/Fluid-Simulation</a></p>
+  </article>
+</section>
+
+<!-- PAGE 3: Orion -->
+<section class="page">
+  <article class="proj" id="orion">
+    <h2 class="bar"><span>Orion – Thrust-Vector-Controlled Rocket</span><span class="meta">Design stage · not built or flown</span></h2>
+    <figure class="xp">
+      <img class="xp-img" src="img/orion-exploded.png" alt="Exploded CAD render of the Orion airframe">
+      <div class="lbl up" style="left:37.05%"><b>Body tube</b>Ø75 × 480 mm</div>
+      <div class="lbl up" style="left:70.36%"><b>Payload section</b>Ø75 × 170 mm</div>
+      <div class="lbl up right" style="left:92.44%"><b>Nose cone</b>215 mm</div>
+      <div class="lbl dn" style="left:5.43%"><b>Motor</b>Ø29 × 114 mm</div>
+      <div class="lbl dn lo" style="left:13.28%"><b>Base mount</b>Ø69 × 17 mm</div>
+      <div class="lbl dn" style="left:41.25%"><b>Lower ring</b>at 290 mm</div>
+      <div class="lbl dn lo" style="left:50.52%"><b>4 × Ø5 mm tubes</b>640 mm</div>
+      <div class="lbl dn" style="left:68.36%"><b>Upper ring</b>at 550 mm</div>
+      <figcaption class="xp-cap"><b>Fig. 3.1</b> Orion_Master_V0.1, exploded. CAD render of the repository's STL files.</figcaption>
+    </figure>
+    <div class="cols even">
+      <div class="text">
+        <h3>What?</h3>
+        <ul>
+          <li>A <b>model rocket that steers by tilting its motor</b>. Two servos gimbal an <b>Estes F15</b> motor, and a flight computer runs the control loop.</li>
+          <li><b>About 1&nbsp;kg at liftoff</b>, with an <b>estimated apogee of about 50&nbsp;m</b> (my 1D simulation; not flown).</li>
+          <li>I'm designing the <b>airframe in Fusion 360</b> and the <b>flight computer in KiCad</b>. It is about 0.9&nbsp;m long and 75&nbsp;mm across.</li>
+        </ul>
+        <h3>How?</h3>
+        <ul>
+          <li><b>Load path:</b> four 5&nbsp;mm tubes run 640&nbsp;mm from the base mount to the payload section and carry the thrust. Two printed rings keep them spaced, so the printed shell only has to hold its shape.</li>
+          <li><b>Simulation:</b> an approximate F15 thrust curve (about 49.8&nbsp;N·s total impulse, 3.45&nbsp;s burn, 60&nbsp;g propellant), a 75&nbsp;mm body and drag coefficients from 0.5 to 0.75 give an apogee of about 50&nbsp;m at about 5&nbsp;s and a peak speed of about 18&nbsp;m/s. Average thrust-to-weight is about 1.5:1, peaking at 2.6:1.</li>
+          <li><b>Control:</b> a PID loop on the flight computer will steer the thrust to hold the rocket vertical.</li>
+        </ul>
+      </div>
+      <div class="text">
+        <h3>Flight computer</h3>
+        <ul>
+          <li><b>Processor:</b> STM32H743 (Cortex-M7, 480&nbsp;MHz).</li>
+          <li><b>Sensors:</b> three IMUs, two barometers and a magnetometer, each IMU and barometer on its own SPI bus.</li>
+          <li><b>Logging:</b> 16&nbsp;MB SPI flash plus a microSD slot; USB Micro-B for programming and data.</li>
+          <li><b>Power:</b> a 2S LiPo through a P-channel FET for reverse-polarity protection and a TVS diode for spikes. One buck converter makes 5&nbsp;V, a second feeds the two servo headers, and LDOs make the 3.3&nbsp;V and 1.8&nbsp;V rails.</li>
+        </ul>
+        <figure class="hero"><img src="img/orion-hero.png" alt="CAD render of the assembled Orion rocket"><figcaption><b>Fig. 3.2</b> The assembled airframe. CAD render.</figcaption></figure>
+      </div>
+    </div>
+    <div class="codebox bom">
+      <div class="src"><b>Schematic/PowerSystem.kicad_sch</b>, 5&nbsp;V buck converter (component values from the schematic)</div>
+      <table>
+        <tr><td>U2</td><td>TPS62933</td><td>synchronous buck, battery to the 5&nbsp;V output J9</td></tr>
+        <tr><td>L1</td><td>6.8&nbsp;µH</td><td>output inductor</td></tr>
+        <tr><td>C6, C7</td><td>22&nbsp;µF</td><td>output capacitors</td></tr>
+        <tr><td>R2 / R3</td><td>53k6 / 10k2</td><td>feedback divider: 0.8&nbsp;V × (1 + 53.6 / 10.2) = 5.00&nbsp;V</td></tr>
+      </table>
+      <p class="explain">Orion has no firmware yet, so this box shows schematic values instead of code. The feedback divider sets the output: with the TPS62933's 0.8&nbsp;V reference, R2 and R3 give 5.00&nbsp;V.</p>
+    </div>
+    <p class="limits"><b>Status:</b> the airframe exists in CAD and the flight computer as five KiCad schematic sheets (next page). The peripherals sheet is placed but not yet wired, and there is no PCB layout or firmware yet.</p>
+    <p class="repo">Source: <a href="https://github.com/jahaanb7/Orion">github.com/jahaanb7/Orion</a></p>
+  </article>
+</section>
+
+<!-- PAGE 4: Orion schematics -->
+<section class="page">
+  <article class="proj sheets">
+    <h2 class="bar"><span>Orion (continued) – Flight Computer Schematics</span><span class="meta">KiCad 10 · 5 sheets</span></h2>
+    <div class="sgrid">
+      <figure><div class="plate"><img src="img/sch-root.svg" alt="FlightController root sheet"></div><figcaption><b>Fig. 3.3 FlightController (root).</b> The earlier power design: two TPS62933 bucks, an INA219 measuring battery current across a 0.01&nbsp;Ω shunt, 3.3&nbsp;V LDOs and power LEDs. Links the three sub-sheets.</figcaption></figure>
+      <figure><div class="plate"><img src="img/sch-power.svg" alt="PowerSystem sheet"></div><figcaption><b>Fig. 3.4 PowerSystem.</b> The newer power design: TVS and P-FET on the battery input, a TPS62933 buck to 5&nbsp;V, a TPS563203 buck for the servos, servo headers J14 and J15, and 3.3&nbsp;V LDOs.</figcaption></figure>
+    </div>
+    <figure class="fcm"><div class="plate"><img src="img/sch-fcm.svg" alt="Flight Compute Module sheet"></div><figcaption><b>Fig. 3.5 Flight Compute Module.</b> The STM32H743 with its crystal and decoupling, a 16&nbsp;MB W25Q128 flash for flight logs, a microSD slot, USB Micro-B, and the reset and BOOT0 network.</figcaption></figure>
+    <div class="sgrid">
+      <figure><div class="plate"><img src="img/sch-nav.svg" alt="Navigation Sensors sheet"></div><figcaption><b>Fig. 3.6 Navigation Sensors.</b> ICM-42688-P, ICM-42670-P and ICM-20948 IMUs, a BMM150 magnetometer, BMP388 and BMP280 barometers, a 1.8&nbsp;V LDO and a TXS0104E level shifter to the 3.3&nbsp;V processor.</figcaption></figure>
+      <figure><div class="plate"><img src="img/sch-periph.svg" alt="FCC Peripherals sheet"></div><figcaption><b>Fig. 3.7 FCC Peripherals.</b> Two 3-pin servo connectors (J7, J8), and four screw terminals (J3–J6) with LEDs D8–D11 that are placed but not yet wired. Cropped to the drawn area.</figcaption></figure>
+    </div>
+  </article>
+</section>
+
+<!-- PAGE 5: ATLAS + Articles -->
+<section class="page">
+  <article class="proj" id="atlas">
+    <h2 class="bar"><span>ATLAS – Hydrogen-Line Radio Telescope</span><span class="meta">Design phase</span></h2>
+    <div class="cols">
+      <div class="media">
+        <figure><img class="render" src="img/atlas-dish.png" alt="CAD render of the ATLAS ribs and base mount"><figcaption><b>Fig. 4.1</b> The 18 ribs seated in the base mount, rendered from cad/RadioTelescope_Master.step. CAD render.</figcaption></figure>
+        <figure class="mount"><img class="render" src="img/atlas-mount.png" alt="CAD render of the ATLAS base mount"><figcaption><b>Fig. 4.2</b> The base mount on its own, with its 18 radial slots. CAD render.</figcaption></figure>
+      </div>
+      <div class="text">
+        <h3>What?</h3>
+        <ul>
+          <li>A <b>1&nbsp;m-class radio telescope</b> for the hydrogen line, the 1420&nbsp;MHz (21&nbsp;cm) signal from neutral hydrogen.</li>
+          <li>The reflector is a <b>parabolic dish with a 40&nbsp;cm focal length</b>, built from laser-cut wood ribs and 3D-printed parts.</li>
+        </ul>
+        <h3>How?</h3>
+        <ul>
+          <li><b>18 radial wooden ribs</b>, 3&nbsp;mm thick, define the dish shape. In the STEP model the assembly is about 1.02&nbsp;m across.</li>
+          <li><b>A printed base mount</b> holds the ribs in 18 radial slots, each 3.52&nbsp;mm wide.</li>
+          <li><b>Sized from real parts:</b> the slot dimensions come from ribs that were already cut, which leaves 0.52&nbsp;mm of total clearance per rib.</li>
+          <li><b>Designed for FDM printing.</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="codebox bom">
+      <div class="src"><b>Base mount</b> (from the repository README; overall size measured in the STEP model)</div>
+      <table>
+        <tr><td>Slots</td><td>18 radial</td><td>one per rib</td></tr>
+        <tr><td>Slot width</td><td>3.52&nbsp;mm</td><td>for 3&nbsp;mm wood ribs, 0.52&nbsp;mm total clearance</td></tr>
+        <tr><td>Rib dimensions</td><td>measured</td><td>taken from the physically cut parts</td></tr>
+        <tr><td>Process</td><td>FDM print</td><td>modelled, awaiting its first print</td></tr>
+        <tr><td>Size</td><td>Ø276 × 53&nbsp;mm</td><td>bounding box of the base mount in the STEP model</td></tr>
+      </table>
+      <p class="explain">This repository has CAD and a drawing but no code, so this box lists the base mount's specification in place of a code excerpt.</p>
+    </div>
+    <p class="limits"><b>Status:</b> design phase. The rib base mount is modelled and awaiting its first print.</p>
+    <p class="repo">Source: <a href="https://github.com/jahaanb7/RadioTelescope-ATLAS">github.com/jahaanb7/RadioTelescope-ATLAS</a></p>
+  </article>
+
+  <article class="proj" id="articles">
+    <h2 class="bar"><span>Articles</span><span class="meta">Medium</span></h2>
+    <ul class="arts">
+      <li><a href="https://medium.com/@jeyubhavsar/schr%C3%B6dingers-equation-for-dummies-part-i-historical-overview-92250056f33b">Schrödinger's Equation for Dummies, Part I: Historical Overview</a> <span class="date">17 Aug 2026</span></li>
+      <li><a href="https://medium.com/@jeyubhavsar/schr%C3%B6dingers-equation-for-dummies-part-ii-decoding-the-equation-0e9dad3f9f3b">Schrödinger's Equation for Dummies, Part II: Decoding the Equation</a> <span class="date">28 Aug 2026</span></li>
+      <li><a href="https://medium.com/@jeyubhavsar/i-turned-my-ai-agents-into-cats-so-theyd-stop-waiting-on-me-4f2dc1778c92">I Turned My AI Agents Into Cats So They'd Stop Waiting on Me</a> <span class="date">22 Nov 2026</span></li>
+    </ul>
+  </article>
+</section>
+
+</body>
+</html>

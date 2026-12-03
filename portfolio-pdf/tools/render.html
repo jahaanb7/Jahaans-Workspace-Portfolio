@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"http://r.local/three/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'http://r.local/three/addons/environments/RoomEnvironment.js';
+
+function parseSTL(buf){
+  const dv=new DataView(buf); const n=dv.getUint32(80,true);
+  const pos=new Float32Array(n*9); let o=84;
+  for(let i=0;i<n;i++){ o+=12; for(let k=0;k<9;k++){pos[i*9+k]=dv.getFloat32(o,true);o+=4;} o+=2; }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  return g;
+}
+
+window.renderScene = async (cfg)=>{
+  const W=cfg.width,H=cfg.height;
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+  renderer.setPixelRatio(1); renderer.setSize(W,H);
+  renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=cfg.exposure??1.0;
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  document.body.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  scene.environmentIntensity=cfg.envIntensity??0.9;
+  if(cfg.background) scene.background=new THREE.Color(cfg.background);
+
+  // root group: rocket axis is Z in the STL; rotate so axis -> X
+  const outer=new THREE.Group(); scene.add(outer); outer.rotation.set(...(cfg.outerRotation||[0,0,0]));
+  if(cfg.outerPos) outer.position.set(...cfg.outerPos);
+  const root=new THREE.Group(); outer.add(root);
+  root.rotation.set(...(cfg.rootRotation||[0,0,0]));
+  const anchors={};
+  for(const p of cfg.parts){
+    const buf=await (await fetch('http://r.local/parts/'+p.file)).arrayBuffer();
+    let g=parseSTL(buf); g=g.toNonIndexed(); g.computeVertexNormals();
+    if(p.smooth){ /* keep flat normals for crisp CAD look */ }
+    const mat=new THREE.MeshStandardMaterial({color:p.color,roughness:p.roughness??0.55,metalness:p.metalness??0.0,
+      transparent:(p.opacity??1)<1,opacity:p.opacity??1,side:THREE.DoubleSide,
+      polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+    const mesh=new THREE.Mesh(g,mat); mesh.castShadow=true; mesh.receiveShadow=true;
+    const grp=new THREE.Group(); grp.add(mesh);
+    if(p.edges){
+      const eg=new THREE.EdgesGeometry(g,p.edgeAngle??30);
+      const lm=new THREE.LineBasicMaterial({color:p.edgeColor||'#1b2433',transparent:true,opacity:p.edgeOpacity??0.55});
+      grp.add(new THREE.LineSegments(eg,lm));
+    }
+    grp.position.set(...(p.offset||[0,0,0]));
+    root.add(grp);
+    if(p.anchor){ anchors[p.name]=p.anchor.map(a=>{ const v=new THREE.Vector3(...a).add(grp.position); return v; }); }
+  }
+  // lights
+  const key=new THREE.DirectionalLight(0xffffff,cfg.keyIntensity??2.2);
+  key.position.set(...(cfg.keyPos||[300,900,600])); key.castShadow=true;
+  key.shadow.mapSize.set(4096,4096); const sc=key.shadow.camera; const r=cfg.shadowExtent||1200;
+  sc.left=-r;sc.right=r;sc.top=r;sc.bottom=-r;sc.near=1;sc.far=5000; key.shadow.radius=cfg.shadowRadius??8; key.shadow.bias=-0.0004;
+  scene.add(key);
+  const fill=new THREE.DirectionalLight(0xfff4e8,0.6); fill.position.set(-600,300,-200); scene.add(fill);
+  // ground (shadow catcher)
+  if(cfg.ground!==false){
+    const gm=new THREE.ShadowMaterial({opacity:cfg.shadowOpacity??0.16});
+    const ground=new THREE.Mesh(new THREE.PlaneGeometry(20000,20000),gm);
+    ground.rotation.x=-Math.PI/2; ground.position.y=cfg.groundY??-60; ground.receiveShadow=true; scene.add(ground);
+  }
+  let cam;
+  if(cfg.ortho){
+    const h=cfg.ortho/2, w=h*W/H; cam=new THREE.OrthographicCamera(-w,w,h,-h,1,10000);
+  } else cam=new THREE.PerspectiveCamera(cfg.fov||30,W/H,1,20000);
+  cam.position.set(...cfg.camPos); cam.lookAt(new THREE.Vector3(...cfg.target)); cam.updateMatrixWorld();
+  renderer.render(scene,cam);
+  scene.updateMatrixWorld(true);
+  const out={};
+  for(const [k,arr] of Object.entries(anchors)){
+    out[k]=arr.map(v=>{ const w=v.clone().applyMatrix4(root.matrixWorld).project(cam); return [ (w.x+1)/2*W, (1-w.y)/2*H ]; });
+  }
+  window.__anchors=out;
+  return out;
+};
+window.__ready=true;
+</script>
+</body></html>

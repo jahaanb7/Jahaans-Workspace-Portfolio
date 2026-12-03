@@ -1,0 +1,42 @@
+import json, math
+R='/private/tmp/claude-501/-Users-juhi-Claude-Claude/dd2305aa-5bae-4e1f-8d8c-3e6ad818746d/scratchpad/pdf-work/render/'
+NAVY='#24344d'; SHELL='#dcd5c7'; MOT='#a5552f'; PRINT='#d9d3c7'; ROD='#59606b'
+hero={'out':R+'orion-hero.png','width':4800,'height':3200,'fov':18,
+ 'rootRotation':[0,math.pi/2,0],'outerRotation':[0,0,math.radians(32)],'outerPos':[-380,-160,0],
+ 'camPos':[120,900,2900],'target':[0,0,0],'ground':False,'shadowOpacity':0.13,'keyPos':[200,1400,700],'shadowExtent':1400,
+ 'parts':[
+  {'name':'nose','file':'nose.stl','color':NAVY,'roughness':0.45,'edges':True,'edgeAngle':40,'edgeOpacity':0.25,'edgeColor':'#0d1420'},
+  {'name':'payload','file':'payload.stl','color':SHELL,'edges':True,'edgeAngle':40,'edgeOpacity':0.55},
+  {'name':'tube','file':'tube.stl','color':SHELL,'edges':True,'edgeAngle':40,'edgeOpacity':0.55},
+  {'name':'motor','file':'motor.stl','color':MOT,'edges':True,'edgeAngle':40,'edgeOpacity':0.4},
+  {'name':'basemount','file':'basemount.stl','color':PRINT},
+ ]}
+D=105
+ex={'out':R+'orion-exploded.png','width':4200,'height':1500,'fov':13,
+ 'rootRotation':[0,math.pi/2,0],
+ 'camPos':[420,1100,2300],'target':[420,-10,0],'ground':False,'shadowOpacity':0.10,'keyPos':[300,1500,900],'shadowExtent':1500,
+ 'parts':[
+  {'name':'nose','file':'nose.stl','color':NAVY,'offset':[0,D,220],'edges':True,'edgeAngle':40,'edgeOpacity':0.25,'anchor':[[0,37.5,760]]},
+  {'name':'payload','file':'payload.stl','color':SHELL,'offset':[0,D,120],'edges':True,'edgeAngle':40,'edgeOpacity':0.6,'anchor':[[0,37.5,565]]},
+  {'name':'tube','file':'tube.stl','color':SHELL,'offset':[0,D,0],'edges':True,'edgeAngle':40,'edgeOpacity':0.6,'anchor':[[0,37.5,240]]},
+  {'name':'ring_upper','file':'ring_upper.stl','color':PRINT,'offset':[0,-D,120],'edges':True,'edgeAngle':35,'edgeOpacity':0.5,'anchor':[[0,-35,550]]},
+  {'name':'rods','file':'rods.stl','color':ROD,'offset':[0,-D,0],'edges':False,'anchor':[[0,-33.5,420]]},
+  {'name':'ring_lower','file':'ring_lower.stl','color':PRINT,'offset':[0,-D,0],'edges':True,'edgeAngle':35,'edgeOpacity':0.5,'anchor':[[0,-35,290]]},
+  {'name':'basemount','file':'basemount.stl','color':PRINT,'offset':[0,-D,-110],'edges':True,'edgeAngle':35,'edgeOpacity':0.5,'anchor':[[0,-34.7,8]]},
+  {'name':'motor','file':'motor.stl','color':MOT,'offset':[0,-D,-230],'edges':True,'edgeAngle':40,'edgeOpacity':0.6,'anchor':[[0,-14.5,20]]},
+ ]}
+json.dump([hero,ex],open(R+'orion_cfg.json','w'))
+xray={'out':R+'orion-xray.png','width':4400,'height':1800,'fov':14,
+ 'rootRotation':[0,math.pi/2,0],'outerRotation':[0,math.radians(-18),math.radians(6)],
+ 'camPos':[420,700,2600],'target':[420,40,0],'ground':False,'keyPos':[300,1500,900],
+ 'parts':[
+  {'name':'nose','file':'nose.stl','color':NAVY,'edges':True,'edgeAngle':40,'edgeOpacity':0.25},
+  {'name':'payload','file':'payload.stl','color':'#c9d3e0','opacity':0.16,'edges':True,'edgeAngle':40,'edgeOpacity':0.5},
+  {'name':'tube','file':'tube.stl','color':'#c9d3e0','opacity':0.16,'edges':True,'edgeAngle':40,'edgeOpacity':0.5},
+  {'name':'ring_upper','file':'ring_upper.stl','color':PRINT,'edges':True,'edgeAngle':35,'edgeOpacity':0.5},
+  {'name':'rods','file':'rods.stl','color':ROD},
+  {'name':'ring_lower','file':'ring_lower.stl','color':PRINT,'edges':True,'edgeAngle':35,'edgeOpacity':0.5},
+  {'name':'basemount','file':'basemount.stl','color':PRINT,'edges':True,'edgeAngle':35,'edgeOpacity':0.5},
+  {'name':'motor','file':'motor.stl','color':MOT,'edges':True,'edgeAngle':40,'edgeOpacity':0.4},
+ ]}
+json.dump([xray],open(R+'xray_cfg.json','w'))
