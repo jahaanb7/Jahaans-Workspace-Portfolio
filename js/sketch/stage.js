@@ -1,5 +1,6 @@
 // Copied from the sketch-to-3d skill (engine/stage.js, MIT, see LICENSE.txt) for Jahaan's portfolio.
-// Trimmed: the model-file loaders are gone (Orion is built in code by js/orion-model.js), nothing else changed.
+// Trimmed: the model-file loaders are gone (Orion is built in code by js/orion-model.js). Added: frame() and still()
+// take tilt, zoom and lift for the exploded view (js/orion-figure.js), and the floor is returned. The look is unchanged.
 //
 // The stage: loads any object, frames it, and plays the marker v1 draw-on. Video and web use the same code.
 //   const st = await createStage({canvas, object, width, height, opts});
@@ -162,9 +163,12 @@ export async function createStage({canvas, object, width, height, pixelRatio = 1
     dist = (R / Math.sin(Math.min(hfov, vfov) / 2)) * cfg.fit;
   };
   fitCamera();
-  const pose = (az, el) => {
-    camera.position.set(Math.sin(az * D2R) * Math.cos(el * D2R), Math.sin(el * D2R), Math.cos(az * D2R) * Math.cos(el * D2R)).multiplyScalar(dist).add(target);
-    camera.lookAt(target);
+  // zoom: camera distance factor, lift: aim point raised by this much (units of the object's size)
+  const aimAt = new THREE.Vector3();
+  const pose = (az, el, zoom = 1, lift = 0) => {
+    aimAt.copy(target).setY(target.y + lift);
+    camera.position.set(Math.sin(az * D2R) * Math.cos(el * D2R), Math.sin(el * D2R), Math.cos(az * D2R) * Math.cos(el * D2R)).multiplyScalar(dist * zoom).add(aimAt);
+    camera.lookAt(aimAt);
     camera.updateMatrixWorld();
   };
   pose(cfg.az, cfg.el);
@@ -258,8 +262,9 @@ export async function createStage({canvas, object, width, height, pixelRatio = 1
     };
   };
   // spin: extra turn in degrees (the web player's drag-to-turn)
-  const frame = (t, {turn = true, spin = 0} = {}) => {
-    pose(cfg.az + (turn ? cfg.turn * t : 0) + spin, cfg.el);
+  // tilt: extra elevation in degrees; zoom, lift: see pose (the portfolio's exploded view)
+  const frame = (t, {turn = true, spin = 0, tilt = 0, zoom = 1, lift = 0} = {}) => {
+    pose(cfg.az + (turn ? cfg.turn * t : 0) + spin, cfg.el + tilt, zoom, lift);
     const s = stagesAt(t);
     const x = Math.round(s.wipe * W);
     if (x > 0) real();
@@ -273,8 +278,8 @@ export async function createStage({canvas, object, width, height, pixelRatio = 1
       renderer.setScissorTest(false);
     }
   };
-  const still = (st) => {
-    pose(cfg.az, cfg.el);
+  const still = (st, {spin = 0, tilt = 0, zoom = 1, lift = 0} = {}) => {
+    pose(cfg.az + spin, cfg.el + tilt, zoom, lift);
     if (st === 'colour' && noCol) return false;
     if (st === 'real') return real();
     sketchTo({construct: 1, lines: st === 'construct' ? 0 : 1, ink: st === 'sketch' || st === 'colour' ? 1 : 0, colour: st === 'colour' ? 1 : 0, hide: [floor]});
@@ -331,5 +336,5 @@ export async function createStage({canvas, object, width, height, pixelRatio = 1
     const [x0, y0, x1, y1] = box(on);
     return {x0, y0, x1, y1, core: Number.isFinite(core[0]) ? core : [x0, y0, x1, y1], W, H};
   };
-  return {frame, still, resize, bounds, stagesAt, duration, renderer, scene, camera, holder, info: sketch.info, pose, ground: pal.ground};
+  return {frame, still, resize, bounds, stagesAt, duration, renderer, scene, camera, holder, floor, info: sketch.info, pose, ground: pal.ground};
 }

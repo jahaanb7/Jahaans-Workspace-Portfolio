@@ -18,7 +18,7 @@
       "explode": {
         "axial": 220
       },
-      "blurb": "A sled for the flight computer from the schematics below: STM32H743, three IMUs, two barometers. The board is drawn, the sled is my guess at how it will sit."
+      "blurb": "A sled for the flight computer in the schematics: STM32H743, three IMUs, two barometers. The board is drawn, the sled is my guess at how it will sit."
     },
     {
       "id": "payload",
@@ -122,7 +122,7 @@
         {
           "ref": "U10",
           "label": "STM32H743",
-          "text": "The microcontroller. Every sensor and both servos end up here."
+          "text": "The microcontroller: a Cortex-M7 at 480 MHz."
         },
         {
           "ref": "Y1",

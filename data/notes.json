@@ -10,8 +10,10 @@
       "readingMinutes": 9,
       "url": "https://medium.com/@jeyubhavsar/schr%C3%B6dingers-equation-for-dummies-part-i-historical-overview-92250056f33b",
       "venue": "Medium",
-      "codeUrl": "https://github.com/jahaanb7/QuantumSim",
-      "tags": ["Physics", "History of science"],
+      "tags": [
+        "Physics",
+        "History of science"
+      ],
       "sketch": "article-slits",
       "sketchCaption": "Two slits, one screen, and who came when.",
       "note": "light, pick a side"
@@ -26,8 +28,10 @@
       "readingMinutes": 8,
       "url": "https://medium.com/@jeyubhavsar/schr%C3%B6dingers-equation-for-dummies-part-ii-decoding-the-equation-0e9dad3f9f3b",
       "venue": "Medium",
-      "codeUrl": "https://github.com/jahaanb7/QuantumSim",
-      "tags": ["Physics", "Complex numbers"],
+      "tags": [
+        "Physics",
+        "Complex numbers"
+      ],
       "sketch": "article-psi",
       "sketchCaption": "A sine wave wiggles. ψ goes round.",
       "note": "the i is doing the spinning"
@@ -43,7 +47,11 @@
       "url": "https://medium.com/@jeyubhavsar/i-turned-my-ai-agents-into-cats-so-theyd-stop-waiting-on-me-4f2dc1778c92",
       "venue": "Medium",
       "codeUrl": "https://github.com/jahaanb7/agent-cats",
-      "tags": ["Claude Code", "Codex", "macOS"],
+      "tags": [
+        "Claude Code",
+        "Codex",
+        "macOS"
+      ],
       "sketch": "article-cats",
       "sketchCaption": "A cat with a question, and the room it lives in.",
       "note": "47 minutes. never again."

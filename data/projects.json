@@ -112,24 +112,27 @@
       "id": "atlas",
       "title": "ATLAS radio telescope",
       "question": "Can a one-metre dish I build detect the 21 cm hydrogen line?",
-      "summary": "A planned hydrogen-line radio telescope. Neutral hydrogen emits at 1420.4 MHz; picking that up from the Milky Way is a classic first radio astronomy project. No hardware or data yet.",
+      "summary": "A one-metre prime-focus dish for the 21 cm hydrogen line (1420.405 MHz): 18 plywood ribs under a conductive mesh, PETG printed joints, a bearing fork for elevation and a timber base you turn for azimuth. Design stage, Rev C.2. The ribs are cut and the rib base mount is waiting for its first print. Nothing has been built or observed yet.",
       "category": "Hardware",
       "tags": [
         "Radio astronomy",
-        "Signal processing"
+        "CAD",
+        "3D printing"
       ],
-      "status": "Planned",
+      "status": "In progress",
       "featured": false,
       "sortOrder": 11,
-      "repoUrl": "",
+      "repoUrl": "https://github.com/jahaanb7/RadioTelescope-ATLAS",
       "demoUrl": "",
       "caseStudyUrl": "",
-      "image": "",
-      "imageAlt": "",
-      "updatedAt": "2026-11-03",
-      "milestone": "Repository created.",
-      "nextStep": "Choose the feed, LNA and SDR, and document the receive chain.",
-      "evidence": [],
+      "image": "assets/images/atlas-render.webp",
+      "imageAlt": "Concept render of ATLAS: a one-metre dish of 18 ribs under a mesh skin, a feed can held at the focus by three legs, on a bearing fork above a timber base. Not a photo.",
+      "updatedAt": "2026-11-24",
+      "milestone": "Ribs cut; rib base mount (18 slots, 3.52 mm for 3 mm ribs) modelled (public STEP).",
+      "nextStep": "Print the base mount and check the rib fit, then choose the feed, LNA and SDR.",
+      "evidence": [
+        "Master CAD (cad/RadioTelescope_Master.step) in the public repo: 18 ribs in a slotted base mount (checked 2026-12-03)"
+      ],
       "credits": []
     },
     {

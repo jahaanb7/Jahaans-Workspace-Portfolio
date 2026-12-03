@@ -2,8 +2,8 @@
 
     python3 tools/make_orion_concept.py <Orion repo>
 
-Writes assets/mesh/orion-concept.json, read by the opening (js/hero.js), the sketch
-(js/orion-sketch.js) and the exploded view (js/orion-explode.js).
+Writes assets/mesh/orion-concept.json, read by the opening (js/hero.js) and the Orion
+figure (js/orion-figure.js, via js/orion-model.js).
 
 - Parts that exist in the Orion CAD (nose cone, payload bay, support ring, body tube, base mount,
   motor) are the real STLs, simplified by vertex clustering and kept at their CAD positions.

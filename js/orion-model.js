@@ -1,5 +1,5 @@
 // orion-model.js: the Orion concept model as a three.js object, from assets/mesh/orion-concept.json.
-// Used by the live sketch (js/orion-sketch.js) and by tools/render-orion-sketch.py for the stills.
+// Used by the live figure (js/orion-figure.js) and by tools/render-orion-sketch.py for the stills.
 // No imports: THREE is passed in, so the same file works with any copy of three.js.
 //
 // buildOrion(THREE, data, { cutaway, lean }) returns a Group, y up, centred on the rocket.
@@ -7,6 +7,7 @@
 //            `angle` (radians, in the rocket's own x-y plane) within ±half, inside each z window (mm),
 //            so the gimbal, servos and avionics show through. Only CAD tubes are cut.
 //   lean:    tilt in radians about the view axis, so the long thin rocket fills a wide frame.
+// setExplode(group, e) slides the parts apart along the axis by the offsets in the mesh file.
 
 // colours: the site palette (style.css), one tone per material so the sketch can shade by part
 const TONES = {
@@ -30,6 +31,14 @@ function smooth(g) {
     n[i] = a[0] / l; n[i + 1] = a[1] / l; n[i + 2] = a[2] / l;
   }
   g.attributes.normal.needsUpdate = true;
+}
+
+// move every part apart by e (0 assembled, 1 fully apart), in the rocket's own frame
+export function setExplode(root, e) {
+  root.traverse((m) => {
+    if (!m.isMesh || m.userData.axial === undefined) return;
+    m.position.set(m.userData.rx * e, m.userData.ry * e, m.userData.axial * e);
+  });
 }
 
 export function buildOrion(THREE, data, o = {}) {
@@ -62,7 +71,11 @@ export function buildOrion(THREE, data, o = {}) {
     mat.name = p.id;
     const mesh = new THREE.Mesh(g, mat);
     mesh.name = p.id;
-    mesh.userData = { id: p.id, name: p.name, planned };
+    // explode: mm along the rocket's axis, and out from the axis toward the part's own centre (the servos)
+    const [cx, cy] = p.center ?? [0, 0], cl = Math.hypot(cx, cy) || 1;
+    const ex = p.explode ?? { axial: 0, radial: 0 };
+    g.computeBoundingSphere();
+    mesh.userData = { id: p.id, name: p.name, planned, axial: ex.axial, rx: (cx / cl) * ex.radial, ry: (cy / cl) * ex.radial, mid: g.boundingSphere.center.clone(), rad: g.boundingSphere.radius };
     rocket.add(mesh);
   }
   // z up (CAD) to y up (three.js), centred on the assembled rocket

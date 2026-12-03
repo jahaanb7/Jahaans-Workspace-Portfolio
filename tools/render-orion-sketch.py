@@ -1,17 +1,21 @@
-"""Stills of the Orion concept sketch, made with the page's own code (js/orion-sketch.js, js/sketch/).
+"""Stills of the Orion figure, made with the page's own code (js/orion-figure.js, js/sketch/).
 
     python3 tools/render-orion-sketch.py
 
 Opens tools/harness/orion-sketch-still.html in Chrome (Playwright for Python, `channel='chrome'`),
 answering every request from this folder, so no server is needed. Writes:
 
-    assets/images/orion-concept.webp         the finished render (fallback for phones, reduced motion, no JS)
-    assets/images/orion-concept-sketch.webp  the finished marker sketch
+    assets/images/orion-exploded-wide.webp   the render taken apart (fallback for reduced motion, no JS)
+    assets/images/orion-exploded-tall.webp   the same, nearly upright, for phones
+    data/orion-figure-anchors.json           where the part numbers sit on those two (then build-catalogue)
+    assets/images/orion-concept.webp         the assembled render (project card)
+    assets/images/orion-concept-sketch.webp  the finished marker sketch (portfolio PDF)
     assets/images/og-orion.jpg               1200 x 630 render for link previews (og:image)
 
 Needs: pip install playwright, Google Chrome, cwebp and ImageMagick (magick).
 """
 import base64
+import json
 import mimetypes
 import subprocess
 import tempfile
@@ -21,7 +25,6 @@ from urllib.parse import unquote, urlparse
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-W, H = 1600, 900
 
 
 def serve(route):
@@ -34,30 +37,36 @@ def serve(route):
 
 def main():
     mimetypes.add_type('text/javascript', '.js')
+    anchors = {}
     with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
         b = p.chromium.launch(channel='chrome', args=['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-webgl'])
-        pg = b.new_page(viewport={'width': W, 'height': H})
+        pg = b.new_page(viewport={'width': 1600, 'height': 1200})
         pg.on('pageerror', lambda e: print('page error:', e))
         pg.route('**/*', serve)
-        pg.goto(f'http://orion.test/tools/harness/orion-sketch-still.html?w={W}&h={H}')
-        pg.wait_for_function('window.READY', timeout=60000)
-        for name, out in (('real', 'orion-concept.webp'), ('sketch', 'orion-concept-sketch.webp')):
-            data = pg.evaluate(f"window.STILL('{name}')")
-            png = Path(tmp) / f'{name}.png'
-            png.write_bytes(base64.b64decode(data.split(',', 1)[1]))
+
+        def shoot(query, name, out, w, h, fmt='webp'):
+            pg.set_viewport_size({'width': w, 'height': h})
+            pg.goto(f'http://orion.test/tools/harness/orion-sketch-still.html?w={w}&h={h}{query}')
+            pg.wait_for_function('window.READY', timeout=60000)
+            png = Path(tmp) / f'{Path(out).stem}.png'
+            png.write_bytes(base64.b64decode(pg.evaluate(f"window.STILL('{name}')").split(',', 1)[1]))
             dst = ROOT / 'assets/images' / out
-            subprocess.run(['cwebp', '-quiet', '-q', '84', '-m', '6', str(png), '-o', str(dst)], check=True)
+            if fmt == 'webp':
+                subprocess.run(['cwebp', '-quiet', '-q', '82', '-m', '6', str(png), '-o', str(dst)], check=True)
+            else:
+                subprocess.run(['magick', str(png), '-strip', '-quality', '86', str(dst)], check=True)
             print(f'{dst.relative_to(ROOT)}  {dst.stat().st_size // 1024} KB')
-        # link preview: the finished render at 1200 x 630
-        pg.set_viewport_size({'width': 1200, 'height': 630})
-        pg.goto('http://orion.test/tools/harness/orion-sketch-still.html?w=1200&h=630')
-        pg.wait_for_function('window.READY', timeout=60000)
-        png = Path(tmp) / 'og.png'
-        png.write_bytes(base64.b64decode(pg.evaluate("window.STILL('real')").split(',', 1)[1]))
-        dst = ROOT / 'assets/images/og-orion.jpg'
-        subprocess.run(['magick', str(png), '-strip', '-quality', '86', str(dst)], check=True)
-        print(f'{dst.relative_to(ROOT)}  {dst.stat().st_size // 1024} KB')
+
+        for key, query, w, h in (('wide', '&explode=1&shown=720', 1600, 1200), ('tall', '&explode=1&tall=1&shown=358', 760, 1000)):
+            shoot(query, 'real', f'orion-exploded-{key}.webp', w, h)
+            anchors[key] = {'width': w, 'height': h, 'parts': pg.evaluate('window.MARKS()')}
+        shoot('', 'real', 'orion-concept.webp', 1600, 900)
+        shoot('', 'sketch', 'orion-concept-sketch.webp', 1600, 900)
+        shoot('', 'real', 'og-orion.jpg', 1200, 630, fmt='jpg')
         b.close()
+    out = ROOT / 'data/orion-figure-anchors.json'
+    out.write_text(json.dumps(anchors, indent=1) + '\n')
+    print(out.relative_to(ROOT))
 
 
 if __name__ == '__main__':

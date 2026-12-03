@@ -20,8 +20,8 @@ Downloaded once, resized and converted to WebP. `Galileo_moon_phases.jpg` (Commo
 | `assets/sketches/projection.svg`, `verlet.svg`, `arrow-*.svg`, `frame-*.svg` | `tools/make-sketches.mjs` (fixed seeds, so output is stable) |
 | `assets/sketches/article-slits.svg`, `article-psi.svg`, `article-cats.svg` | `tools/make-sketches.mjs`: hand-drawn illustrations for the Articles pages (fixed seeds) |
 | `assets/mesh/orion-concept.json` | `tools/make_orion_concept.py`: Jahaan's Orion CAD STLs (nose cone revolved from its measured profile; others simplified) plus planned parts modelled as simple solids and flagged `planned` |
-| `assets/images/hero-orion.png`, `orion-exploded-wide.webp`, `orion-exploded-tall.webp` | `tools/render-orion-frame.mjs` (js/orion-core.js) from that mesh |
-| `assets/images/orion-concept.webp`, `orion-concept-sketch.webp`, `og-orion.jpg` | `tools/render-orion-sketch.py` with the sketch-to-3d engine in `js/sketch/` |
+| `assets/images/hero-orion.png` | `tools/render-orion-frame.mjs` (js/orion-core.js) from that mesh |
+| `assets/images/orion-exploded-wide.webp`, `orion-exploded-tall.webp`, `orion-concept.webp`, `orion-concept-sketch.webp`, `og-orion.jpg` | `tools/render-orion-sketch.py` with the sketch-to-3d engine in `js/sketch/` |
 | `assets/images/orion-sch-*.webp` | `tools/make_orion_schematics.py`: Jahaan's KiCad sheets from the Orion repository, exported to SVG, recoloured and cropped (title block removed) |
 
 ## Code and fonts
@@ -31,7 +31,7 @@ Downloaded once, resized and converted to WebP. `Galileo_moon_phases.jpg` (Commo
 | Rough.js 4.6.6 (Preet Shihn) | MIT | `tools/vendor/` (build time only) |
 | Rough Notation 0.5.1 (Preet Shihn) | MIT | `assets/vendor/` |
 | three.js r180 (min builds and five addons: RoomEnvironment, Pass, LineMaterial, LineSegments2, LineSegmentsGeometry) | MIT, `assets/vendor/three-r180/LICENSE.txt` | `assets/vendor/three-r180/` |
-| sketch-to-3d engine (marker v1 look: `sketch.js`, `stage.js`, `player.js`) | MIT (sketch-to-3d contributors), `js/sketch/LICENSE.txt`; `stage.js` without file loaders, `player.js` with an off-screen pause and keyboard turning | `js/sketch/` |
+| sketch-to-3d engine (marker v1 look: `sketch.js`, `stage.js`) | MIT (sketch-to-3d contributors), `js/sketch/LICENSE.txt`; `stage.js` without file loaders, with tilt/zoom/lift view options | `js/sketch/` |
 | GSAP 3.12.5 and ScrollTrigger | GreenSock standard licence | `assets/vendor/` |
 | Lenis 1.1.20 | MIT (darkroom.engineering), `assets/vendor/lenis-LICENSE.txt` | `assets/vendor/` |
 | BlurText and Magnet effects | Adapted from react-bits (MIT, David Haz), rebuilt in vanilla JS on GSAP | `js/motion.js` |

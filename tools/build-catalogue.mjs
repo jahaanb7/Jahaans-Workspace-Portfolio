@@ -10,8 +10,9 @@
 //   <!-- catalogue:sketch:<file>:start --> ... :end -->        inline copy of assets/sketches/<file>.svg
 //   <!-- catalogue:notebook:start --> ... :end -->             experiment notebook (reading view markup);
 //                                                             the Articles pages come from data/notes.json
-//   <!-- catalogue:orion-parts:start --> ... :end -->          Orion exploded view: numbered parts and blurbs
-//                                                             (data/orion.json, markers from data/orion-explode-anchors.json)
+//   <!-- catalogue:orion-stills:start --> ... :end -->         Orion figure stills (wide, tall) with part numbers
+//                                                             (positions from data/orion-figure-anchors.json)
+//   <!-- catalogue:orion-parts:start --> ... :end -->          Orion parts: compact numbered list with notes (data/orion.json)
 //   <!-- catalogue:orion-sheets:start --> ... :end -->         Orion schematic sheets: tabs, images, callouts
 //                                                             (data/orion.json, positions from data/orion-sch-refs.json)
 import { readFile, writeFile } from 'node:fs/promises';
@@ -26,8 +27,7 @@ const { notes = [] } = await readJson('data/notes.json');
 const { experiments = [] } = await readJson('data/experiments.json');
 const skills = await readJson('data/skills.json');
 const orion = await readJson('data/orion.json');
-const orionAnchors = await readJson('data/orion-explode-anchors.json');
-const orionAnchorsTall = await readJson('data/orion-explode-anchors-tall.json');
+const orionStills = await readJson('data/orion-figure-anchors.json');
 const orionRefs = (await readJson('data/orion-sch-refs.json')).sheets;
 
 const esc = (s = '') => String(s)
@@ -248,35 +248,39 @@ function skillsHtml() {
 for (const p of orion.parts) {
   if (typeof p.planned !== 'boolean') throw new Error(`orion: part ${p.id} needs planned: true or false`);
   if (!p.planned && !p.source) throw new Error(`orion: part ${p.id} is in the CAD, so it needs a source`);
-  if (!orionAnchors.parts[p.id]) throw new Error(`orion: no anchor for ${p.id}; rerun tools/render-orion-frame.mjs (see DEVELOPING.md)`);
+  for (const k of ['wide', 'tall']) if (!orionStills[k]?.parts[p.id]) throw new Error(`orion: no ${k} still anchor for ${p.id}; rerun tools/render-orion-sketch.py (see DEVELOPING.md)`);
 }
 const nn = (i) => String(i + 1).padStart(2, '0');
 const partTag = (p) => (p.planned ? '<span class="ox-tag is-planned">planned</span>' : '<span class="ox-tag">in CAD</span>');
 
-// The static exploded stills (wide for tablets and up, tall for phones), each with the part numbers on top.
-// Hidden once the live view runs. Positions come from tools/render-orion-frame.mjs (ANCHORS=…).
+// The figure's stills (wide for tablets and up, tall for phones): the 3D render taken apart, with the part
+// numbers on top. Hidden once the live figure runs. Made by tools/render-orion-sketch.py, with the live code.
 function orionStillsHtml() {
-  const alt = `Orion taken apart along its axis, printed as a dithered drawing: ${orion.parts.map((p, i) => `${i + 1} ${p.name}${p.planned ? ' (planned)' : ''}`).join(', ')}.`;
-  return [['wide', orionAnchors], ['tall', orionAnchorsTall]].map(([k, A]) => `
-              <div class="ox-still ox-still-${k}">
-                <img src="assets/images/orion-exploded-${k}.webp" width="${A.width * 2}" height="${A.height * 2}" loading="lazy" decoding="async" alt="${k === 'wide' ? esc(alt) : ''}"${k === 'wide' ? '' : ' aria-hidden="true"'}>
-                ${orion.parts.map((p, i) => {
-    const [x, y] = A.parts[p.id];
-    return `<span class="ox-mark${i % 2 ? ' is-low' : ''}" style="--x:${x}%;--y:${y}%" aria-hidden="true">${nn(i)}</span>`;
-  }).join('')}
-              </div>`).join('');
+  const alt = `Concept render of Orion taken apart along its axis, cut away at the tail and under the nose: ${orion.parts.map((p, i) => `${i + 1} ${p.name}${p.planned ? ' (planned)' : ''}`).join(', ')}.`;
+  return ['wide', 'tall'].map((k) => {
+    const A = orionStills[k];
+    return `
+                  <div class="ox-still ox-still-${k}">
+                    <img src="assets/images/orion-exploded-${k}.webp" width="${A.width}" height="${A.height}" loading="lazy" decoding="async" alt="${k === 'wide' ? esc(alt) : ''}"${k === 'wide' ? '' : ' aria-hidden="true"'}>
+                    ${orion.parts.map((p, i) => {
+      const [x, y] = A.parts[p.id];
+      return `<span class="ox-mark" style="--x:${x}%;--y:${y}%" aria-hidden="true">${nn(i)}</span>`;
+    }).join('')}
+                  </div>`;
+  }).join('');
 }
 
-// The numbered list is the content: with JavaScript it becomes the labels of the live view.
+// The compact numbered list: the content without JavaScript, on phones and with reduced motion. The live
+// figure reads it for its labels and notes, then hides it.
 function orionPartsHtml() {
   const items = orion.parts.map((p, i) => `
-              <li class="ox-part" data-part="${esc(p.id)}"${p.planned ? ' data-planned' : ''}>
-                <span class="ox-label"><span class="ox-no">${nn(i)}</span><span class="ox-name">${esc(p.name)}</span>${partTag(p)}</span>
-                <p class="ox-blurb">${esc(p.blurb)}</p>
-              </li>`).join('');
+                <li class="ox-part" data-part="${esc(p.id)}"${p.planned ? ' data-planned' : ''}>
+                  <span class="ox-label"><span class="ox-no">${nn(i)}</span><span class="ox-name">${esc(p.name)}</span>${partTag(p)}</span>
+                  <p class="ox-blurb">${esc(p.blurb)}</p>
+                </li>`).join('');
   return `
-          <ol class="ox-parts" data-ox-parts aria-label="Parts, from the nose down">${items}
-          </ol>`;
+              <ol class="ox-parts" data-ox-parts aria-label="Parts, from the nose down">${items}
+              </ol>`;
 }
 
 function orionSheetsHtml() {

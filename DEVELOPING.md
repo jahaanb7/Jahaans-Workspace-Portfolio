@@ -24,11 +24,12 @@ js/pipeline.js              Rasterix pipeline stages; fluid frame slider and con
 js/notebook.js              Scratchbook: own page-turn engine (spreads / top-bound pad), contents, list view, keys, drag, swipe.
 js/workbench.js             Line studies plot in and note underlines (not used on the page right now).
 js/hero.js, orion-core.js   The opening: the Orion concept model printed live as a dither (2D canvas, no WebGL).
-js/orion-model.js           The concept model as a three.js object (used by the sketch and its stills).
-js/orion-sketch.js          Orion 01: marker sketch that draws itself, then wipes to the render (three.js).
-js/orion-explode.js         Orion 02: exploded view on orion-core: scroll or slider, numbered labels, notes, orbit.
-js/orion-sheets.js          Orion 03: schematic sheets: one at a time, marker/note links, full-size dialog.
-js/sketch/                  The sketch-to-3d engine (MIT), copied from the skill; stage.js minus the file loaders.
+js/orion-model.js           The concept model as a three.js object, and setExplode() (used by the figure and its stills).
+js/orion-figure.js          Orion's figure: marker sketch, wipe to the render, then the parts come apart on scroll
+                            (slider under 1024 px), numbered labels, notes in the side column, drag to orbit.
+js/orion-sheets.js          Orion's schematic sheets: one at a time, marker/note links, full-size dialog.
+js/sketch/                  The sketch-to-3d engine (MIT), copied from the skill: sketch.js, stage.js (no file
+                            loaders; frame/still take tilt, zoom and lift).
 js/sketch-draw.js           Sketches with the class sketch-draw draw themselves on when seen.
 js/fan.js                   The Rasterix print pile.
 js/motion.js                Scroll motion for tablets and desktops (GSAP + ScrollTrigger).
@@ -76,11 +77,11 @@ Allowed statuses: `Working prototype`, `In progress`, `Planned`, `Archived`. Onl
 
 ## How the interactive parts degrade
 
-- **No JavaScript:** every figure shows a static image, the prints sit side by side, the scratchbook shows its list view. Orion shows the concept render, the exploded still with numbers and the full part list, and all five schematic sheets one after another (each links to its full-size image).
-- **Reduced motion:** no scroll motion, pinning, plotting or opening sequence; article sketches are shown finished; the scratchbook changes pages instantly. Orion keeps the still render and the static exploded view with its list; sheets still switch.
+- **No JavaScript:** every figure shows a static image, the prints sit side by side, the scratchbook shows its list view. Orion shows the exploded concept render with numbers and the numbered part list, and all five schematic sheets one after another (each links to its full-size image).
+- **Reduced motion:** no scroll motion, pinning, plotting or opening sequence; article sketches are shown finished; the scratchbook changes pages instantly. Orion keeps the exploded still with numbers and the list; sheets still switch.
 - **Tablets (768 to 1023 px):** no scroll-linked motion; line studies still plot in when seen.
-- **Phones:** no scroll motion; every button, slider and tab works. Orion under 760 px: still render, tall exploded still with numbers and the list (no three.js is loaded).
-- **Orion on tablets (760 to 1023 px):** live sketch; exploded view driven by a slider instead of scroll.
+- **Phones:** no scroll motion; every button, slider and tab works. Orion under 760 px: the tall exploded still with numbers and the list (no three.js is loaded).
+- **Orion on tablets (760 to 1023 px):** the live figure above the schematics; a slider takes it apart instead of scroll.
 - **Scratchbook:** two-page spreads from 760 px of stage width (leaf turns on the spine), a top-bound pad below that. Page height follows the longest entry.
 
 ## Regenerate Orion
@@ -90,20 +91,17 @@ Needs a clone of the Orion repository, numpy, Chrome with Playwright for Python,
 ```bash
 # 1. the concept model (after changing parts or explode offsets in data/orion.json)
 python3 tools/make_orion_concept.py <path-to-Orion-repo>
-# 2. the dithered frames: opening fallback, and the exploded stills with their marker positions
+# 2. the opening's no-JavaScript frame (dithered)
 node tools/render-orion-frame.mjs
-W=700 H=300 TILT=-1.47 ANCHORS=data/orion-explode-anchors.json node tools/render-orion-frame.mjs /tmp/w.png paper
-W=380 H=760 TILT=-0.12 ANCHORS=data/orion-explode-anchors-tall.json node tools/render-orion-frame.mjs /tmp/t.png paper
-cwebp -lossless -z 9 /tmp/w.png -o assets/images/orion-exploded-wide.webp
-cwebp -lossless -z 9 /tmp/t.png -o assets/images/orion-exploded-tall.webp
-# 3. the sketch stills and the link-preview image
+# 3. the figure's stills (exploded wide and tall, with data/orion-figure-anchors.json for the numbers),
+#    the project-card render, the sketch still and the link-preview image
 python3 tools/render-orion-sketch.py
 # 4. schematics: export each sheet with KiCad's SVG export (default colours) into one folder, then
 python3 tools/make_orion_schematics.py <folder of SVG exports>
 node tools/build-catalogue.mjs
 ```
 
-Parts with `"planned": true` are modelled in `make_orion_concept.py` and must not have a CAD source; the catalogue script and the generator both refuse a mismatch. Keep `POSE` in `js/orion-explode.js` and the `paper` pose in `render-orion-frame.mjs` in step so the stills match the live view.
+Parts with `"planned": true` are modelled in `make_orion_concept.py` and must not have a CAD source; the catalogue script and the generator both refuse a mismatch. The stills use `MODEL`, `MODEL_TALL`, `STAGE` and `explodeRig()` from `js/orion-figure.js`, so they match the live figure; rerun step 3 after changing any of them.
 
 ## Refresh GitHub metadata
 
